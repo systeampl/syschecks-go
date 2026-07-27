@@ -11,10 +11,10 @@ type resourceSet struct {
 	Checks               *Checks
 	CloudStatus          *CloudStatus
 	ContactMethods       *ContactMethods
-	Default              *Default
 	Events               *Events
 	IncidentAnalytics    *IncidentAnalytics
 	Incidents            *Incidents
+	IntegrationKeys      *IntegrationKeys
 	Lifecycle            *Lifecycle
 	Maintenance          *Maintenance
 	Metrics              *Metrics
@@ -38,10 +38,10 @@ func newResourceSet(c *models.ClientWithResponses) resourceSet {
 		Checks:               &Checks{c: c},
 		CloudStatus:          &CloudStatus{c: c},
 		ContactMethods:       &ContactMethods{c: c},
-		Default:              &Default{c: c},
 		Events:               &Events{c: c},
 		IncidentAnalytics:    &IncidentAnalytics{c: c},
 		Incidents:            &Incidents{c: c},
+		IntegrationKeys:      &IntegrationKeys{c: c},
 		Lifecycle:            &Lifecycle{c: c},
 		Maintenance:          &Maintenance{c: c},
 		Metrics:              &Metrics{c: c},

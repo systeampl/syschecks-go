@@ -45,6 +45,13 @@ var handWritten = map[string]bool{
 	"GET /api/events": true,
 }
 
+// fullyDropped endpoints are excluded entirely (no method, no namespace). The
+// root/Home probe is not a resource operation and has no place in the SDK; this
+// also keeps parity with the Python SDK, which omits it.
+var fullyDropped = map[string]bool{
+	"GET /": true,
+}
+
 var (
 	corr     = regexp.MustCompile(`Corresponds with ([A-Z]+) (\S+) `)
 	success  = regexp.MustCompile(`^JSON2\d\d$`)
@@ -140,6 +147,9 @@ func main() {
 		}
 		mm := corr.FindStringSubmatch(fn.Doc.Text())
 		if mm == nil {
+			continue
+		}
+		if fullyDropped[mm[1]+" "+mm[2]] {
 			continue
 		}
 		base := strings.TrimSuffix(name, "WithResponse")

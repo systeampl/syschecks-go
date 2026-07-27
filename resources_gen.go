@@ -851,20 +851,6 @@ func (r *ContactMethods) VerifyContactMethod(ctx context.Context, methodId int, 
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-// Default groups the Default endpoints.
-type Default struct{ c *models.ClientWithResponses }
-
-func (r *Default) Home(ctx context.Context) (json.RawMessage, error) {
-	resp, err := r.c.HomeWithResponse(ctx)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
 // Events groups the Events endpoints.
 type Events struct{ c *models.ClientWithResponses }
 
@@ -1052,6 +1038,42 @@ func (r *Incidents) UnassignIncidentRole(ctx context.Context, orgId int, inciden
 
 func (r *Incidents) UnstarTimelineEvent(ctx context.Context, orgId int, incidentType string, refId int, activityId int) (json.RawMessage, error) {
 	resp, err := r.c.UnstarTimelineEventWithResponse(ctx, orgId, incidentType, refId, activityId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+// IntegrationKeys groups the IntegrationKeys endpoints.
+type IntegrationKeys struct{ c *models.ClientWithResponses }
+
+func (r *IntegrationKeys) CreateIntegrationKey(ctx context.Context, orgId int, body models.CreateIntegrationKeyJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.CreateIntegrationKeyWithResponse(ctx, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *IntegrationKeys) ListIntegrationKeys(ctx context.Context, orgId int) (json.RawMessage, error) {
+	resp, err := r.c.ListIntegrationKeysWithResponse(ctx, orgId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *IntegrationKeys) RevokeIntegrationKey(ctx context.Context, orgId int, keyId int) (json.RawMessage, error) {
+	resp, err := r.c.RevokeIntegrationKeyWithResponse(ctx, orgId, keyId)
 	if err != nil {
 		return nil, err
 	}

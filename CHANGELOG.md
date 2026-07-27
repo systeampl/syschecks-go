@@ -6,6 +6,18 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.0]
+
+### Added
+- `sc.IntegrationKeys` namespace — inbound integration key management
+  (`CreateIntegrationKey` / `ListIntegrationKeys` / `RevokeIntegrationKey`). This
+  customer-managed resource was previously excluded from the client spec by
+  mistake; it is now covered, restoring full parity with the Python SDK.
+
+### Changed
+- Removed the `Default.Home` root-probe method and the `Default` namespace — it is
+  not a resource operation and the Python SDK omits it.
+
 ## [0.1.1]
 
 ### Added

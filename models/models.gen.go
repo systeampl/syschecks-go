@@ -3149,6 +3149,9 @@ type AddIncidentNoteJSONRequestBody = NoteCreate
 // AssignIncidentRoleJSONRequestBody defines body for AssignIncidentRole for application/json ContentType.
 type AssignIncidentRoleJSONRequestBody = RoleAssignRequest
 
+// CreateIntegrationKeyJSONRequestBody defines body for CreateIntegrationKey for application/json ContentType.
+type CreateIntegrationKeyJSONRequestBody = IntegrationKeyCreate
+
 // UpsertLifecycleWatchJSONRequestBody defines body for UpsertLifecycleWatch for application/json ContentType.
 type UpsertLifecycleWatchJSONRequestBody = LifecycleWatchUpsert
 
@@ -4606,6 +4609,30 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/organizations/{org_id}/incidents/{incident_type}/{ref_id}/timeline/{activity_id}/star (the `StarTimelineEvent` operationId).
 	StarTimelineEvent(ctx context.Context, orgId int, incidentType string, refId int, activityId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListIntegrationKeys List Integration Keys
+	//
+	// Corresponds with GET /api/organizations/{org_id}/integration-keys (the `ListIntegrationKeys` operationId).
+	ListIntegrationKeys(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateIntegrationKeyWithBody Create Integration Key
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/organizations/{org_id}/integration-keys (the `CreateIntegrationKey` operationId).
+	CreateIntegrationKeyWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateIntegrationKey Create Integration Key
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/organizations/{org_id}/integration-keys (the `CreateIntegrationKey` operationId).
+	CreateIntegrationKey(ctx context.Context, orgId int, body CreateIntegrationKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeIntegrationKey Revoke Integration Key
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/integration-keys/{key_id} (the `RevokeIntegrationKey` operationId).
+	RevokeIntegrationKey(ctx context.Context, orgId int, keyId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListLifecycleWatches List org lifecycle watches
 	//
@@ -8707,6 +8734,70 @@ func (c *Client) UnstarTimelineEvent(ctx context.Context, orgId int, incidentTyp
 // Corresponds with POST /api/organizations/{org_id}/incidents/{incident_type}/{ref_id}/timeline/{activity_id}/star (the `StarTimelineEvent` operationId).
 func (c *Client) StarTimelineEvent(ctx context.Context, orgId int, incidentType string, refId int, activityId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewStarTimelineEventRequest(c.Server, orgId, incidentType, refId, activityId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListIntegrationKeys List Integration Keys
+//
+// Corresponds with GET /api/organizations/{org_id}/integration-keys (the `ListIntegrationKeys` operationId).
+func (c *Client) ListIntegrationKeys(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListIntegrationKeysRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateIntegrationKeyWithBody Create Integration Key
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/organizations/{org_id}/integration-keys (the `CreateIntegrationKey` operationId).
+func (c *Client) CreateIntegrationKeyWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateIntegrationKeyRequestWithBody(c.Server, orgId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateIntegrationKey Create Integration Key
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/organizations/{org_id}/integration-keys (the `CreateIntegrationKey` operationId).
+func (c *Client) CreateIntegrationKey(ctx context.Context, orgId int, body CreateIntegrationKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateIntegrationKeyRequest(c.Server, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeIntegrationKey Revoke Integration Key
+//
+// Corresponds with DELETE /api/organizations/{org_id}/integration-keys/{key_id} (the `RevokeIntegrationKey` operationId).
+func (c *Client) RevokeIntegrationKey(ctx context.Context, orgId int, keyId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeIntegrationKeyRequest(c.Server, orgId, keyId)
 	if err != nil {
 		return nil, err
 	}
@@ -18110,6 +18201,128 @@ func NewStarTimelineEventRequest(server string, orgId int, incidentType string, 
 	return req, nil
 }
 
+// NewListIntegrationKeysRequest constructs an http.Request for the ListIntegrationKeys method
+func NewListIntegrationKeysRequest(server string, orgId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/integration-keys", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateIntegrationKeyRequest calls the generic CreateIntegrationKey builder with application/json body
+func NewCreateIntegrationKeyRequest(server string, orgId int, body CreateIntegrationKeyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateIntegrationKeyRequestWithBody(server, orgId, "application/json", bodyReader)
+}
+
+// NewCreateIntegrationKeyRequestWithBody constructs an http.Request for the CreateIntegrationKey method, with any body, and a specified content type
+func NewCreateIntegrationKeyRequestWithBody(server string, orgId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/integration-keys", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRevokeIntegrationKeyRequest constructs an http.Request for the RevokeIntegrationKey method
+func NewRevokeIntegrationKeyRequest(server string, orgId int, keyId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "key_id", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/integration-keys/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListLifecycleWatchesRequest constructs an http.Request for the ListLifecycleWatches method
 func NewListLifecycleWatchesRequest(server string, orgId int) (*http.Request, error) {
 	var err error
@@ -26200,6 +26413,34 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/organizations/{org_id}/incidents/{incident_type}/{ref_id}/timeline/{activity_id}/star (the `StarTimelineEvent` operationId).
 	StarTimelineEventWithResponse(ctx context.Context, orgId int, incidentType string, refId int, activityId int, reqEditors ...RequestEditorFn) (*StarTimelineEventResponse, error)
 
+	// ListIntegrationKeysWithResponse List Integration Keys
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/organizations/{org_id}/integration-keys (the `ListIntegrationKeys` operationId).
+	ListIntegrationKeysWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*ListIntegrationKeysResponse, error)
+
+	// CreateIntegrationKeyWithBodyWithResponse Create Integration Key
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{org_id}/integration-keys (the `CreateIntegrationKey` operationId).
+	CreateIntegrationKeyWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateIntegrationKeyResponse, error)
+
+	// CreateIntegrationKeyWithResponse Create Integration Key
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{org_id}/integration-keys (the `CreateIntegrationKey` operationId).
+	CreateIntegrationKeyWithResponse(ctx context.Context, orgId int, body CreateIntegrationKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateIntegrationKeyResponse, error)
+
+	// RevokeIntegrationKeyWithResponse Revoke Integration Key
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/integration-keys/{key_id} (the `RevokeIntegrationKey` operationId).
+	RevokeIntegrationKeyWithResponse(ctx context.Context, orgId int, keyId int, reqEditors ...RequestEditorFn) (*RevokeIntegrationKeyResponse, error)
+
 	// ListLifecycleWatchesWithResponse List org lifecycle watches
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -33712,6 +33953,150 @@ func (r StarTimelineEventResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r StarTimelineEventResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListIntegrationKeysResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListIntegrationKeysResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListIntegrationKeysResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListIntegrationKeysResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListIntegrationKeysResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListIntegrationKeysResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListIntegrationKeysResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateIntegrationKeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateIntegrationKeyResponse) GetJSON201() *interface{} {
+	return r.JSON201
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateIntegrationKeyResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateIntegrationKeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateIntegrationKeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateIntegrationKeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateIntegrationKeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeIntegrationKeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RevokeIntegrationKeyResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RevokeIntegrationKeyResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeIntegrationKeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeIntegrationKeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeIntegrationKeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeIntegrationKeyResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -42878,6 +43263,58 @@ func (c *ClientWithResponses) StarTimelineEventWithResponse(ctx context.Context,
 	return ParseStarTimelineEventResponse(rsp)
 }
 
+// ListIntegrationKeysWithResponse List Integration Keys
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/organizations/{org_id}/integration-keys (the `ListIntegrationKeys` operationId).
+func (c *ClientWithResponses) ListIntegrationKeysWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*ListIntegrationKeysResponse, error) {
+	rsp, err := c.ListIntegrationKeys(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListIntegrationKeysResponse(rsp)
+}
+
+// CreateIntegrationKeyWithBodyWithResponse Create Integration Key
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{org_id}/integration-keys (the `CreateIntegrationKey` operationId).
+func (c *ClientWithResponses) CreateIntegrationKeyWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateIntegrationKeyResponse, error) {
+	rsp, err := c.CreateIntegrationKeyWithBody(ctx, orgId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateIntegrationKeyResponse(rsp)
+}
+
+// CreateIntegrationKeyWithResponse Create Integration Key
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{org_id}/integration-keys (the `CreateIntegrationKey` operationId).
+func (c *ClientWithResponses) CreateIntegrationKeyWithResponse(ctx context.Context, orgId int, body CreateIntegrationKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateIntegrationKeyResponse, error) {
+	rsp, err := c.CreateIntegrationKey(ctx, orgId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateIntegrationKeyResponse(rsp)
+}
+
+// RevokeIntegrationKeyWithResponse Revoke Integration Key
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/organizations/{org_id}/integration-keys/{key_id} (the `RevokeIntegrationKey` operationId).
+func (c *ClientWithResponses) RevokeIntegrationKeyWithResponse(ctx context.Context, orgId int, keyId int, reqEditors ...RequestEditorFn) (*RevokeIntegrationKeyResponse, error) {
+	rsp, err := c.RevokeIntegrationKey(ctx, orgId, keyId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeIntegrationKeyResponse(rsp)
+}
+
 // ListLifecycleWatchesWithResponse List org lifecycle watches
 //
 // Returns a wrapper object for the known response body format(s).
@@ -49648,6 +50085,105 @@ func ParseStarTimelineEventResponse(rsp *http.Response) (*StarTimelineEventRespo
 	}
 
 	response := &StarTimelineEventResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListIntegrationKeysResponse parses an HTTP response from a ListIntegrationKeysWithResponse call
+func ParseListIntegrationKeysResponse(rsp *http.Response) (*ListIntegrationKeysResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListIntegrationKeysResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateIntegrationKeyResponse parses an HTTP response from a CreateIntegrationKeyWithResponse call
+func ParseCreateIntegrationKeyResponse(rsp *http.Response) (*CreateIntegrationKeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateIntegrationKeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeIntegrationKeyResponse parses an HTTP response from a RevokeIntegrationKeyWithResponse call
+func ParseRevokeIntegrationKeyResponse(rsp *http.Response) (*RevokeIntegrationKeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeIntegrationKeyResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
