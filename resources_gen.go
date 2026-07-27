@@ -141,13 +141,13 @@ func (r *Checks) CloneCheck(ctx context.Context, checkId int) (*models.CheckResp
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Checks) CreateCheckSlo(ctx context.Context, checkId int, body models.CreateCheckSloJSONRequestBody) (json.RawMessage, error) {
+func (r *Checks) CreateCheckSlo(ctx context.Context, checkId int, body models.CreateCheckSloJSONRequestBody) (*models.SLOResponse, error) {
 	resp, err := r.c.CreateCheckSloWithResponse(ctx, checkId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -317,13 +317,13 @@ func (r *Checks) GetCheckSla(ctx context.Context, checkId int) (json.RawMessage,
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Checks) GetCheckSlo(ctx context.Context, checkId int) (json.RawMessage, error) {
+func (r *Checks) GetCheckSlo(ctx context.Context, checkId int) (*models.SLOStatusResponse, error) {
 	resp, err := r.c.GetCheckSloWithResponse(ctx, checkId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -405,13 +405,13 @@ func (r *Checks) GetOidcRealmStatuses(ctx context.Context, checkId int) (json.Ra
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Checks) GetSloSummary(ctx context.Context) (json.RawMessage, error) {
+func (r *Checks) GetSloSummary(ctx context.Context) (*models.SLOSummaryResponse, error) {
 	resp, err := r.c.GetSloSummaryWithResponse(ctx)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -427,13 +427,13 @@ func (r *Checks) ListChecks(ctx context.Context, params *models.ListChecksParams
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Checks) RefreshCheckSlo(ctx context.Context, checkId int, sloId int) (json.RawMessage, error) {
+func (r *Checks) RefreshCheckSlo(ctx context.Context, checkId int, sloId int) (*models.SLOStatusResponse, error) {
 	resp, err := r.c.RefreshCheckSloWithResponse(ctx, checkId, sloId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -548,13 +548,13 @@ func (r *Checks) UpdateCheckProviderDependency(ctx context.Context, checkId int,
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Checks) UpdateCheckSlo(ctx context.Context, checkId int, sloId int, body models.UpdateCheckSloJSONRequestBody) (json.RawMessage, error) {
+func (r *Checks) UpdateCheckSlo(ctx context.Context, checkId int, sloId int, body models.UpdateCheckSloJSONRequestBody) (*models.SLOResponse, error) {
 	resp, err := r.c.UpdateCheckSloWithResponse(ctx, checkId, sloId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -672,24 +672,24 @@ func (r *CloudStatus) GetCloudStatusDetail(ctx context.Context, provider string)
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *CloudStatus) GetEarlyWarnings(ctx context.Context) (json.RawMessage, error) {
+func (r *CloudStatus) GetEarlyWarnings(ctx context.Context) (*models.EarlyWarningsResponse, error) {
 	resp, err := r.c.GetEarlyWarningsWithResponse(ctx)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *CloudStatus) ListCloudStatuses(ctx context.Context) (json.RawMessage, error) {
+func (r *CloudStatus) ListCloudStatuses(ctx context.Context) (*[]models.CloudProviderStatusItem, error) {
 	resp, err := r.c.ListCloudStatusesWithResponse(ctx)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -1097,46 +1097,46 @@ func (r *Lifecycle) DeleteLifecycleWatch(ctx context.Context, orgId int, watchId
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Lifecycle) GetLifecycleCatalogue(ctx context.Context) (json.RawMessage, error) {
+func (r *Lifecycle) GetLifecycleCatalogue(ctx context.Context) (*[]models.LifecycleCatalogueItem, error) {
 	resp, err := r.c.GetLifecycleCatalogueWithResponse(ctx)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Lifecycle) GetLifecycleWatch(ctx context.Context, orgId int, watchId int) (json.RawMessage, error) {
+func (r *Lifecycle) GetLifecycleWatch(ctx context.Context, orgId int, watchId int) (*models.LifecycleWatchResponse, error) {
 	resp, err := r.c.GetLifecycleWatchWithResponse(ctx, orgId, watchId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Lifecycle) ListLifecycleEvents(ctx context.Context) (json.RawMessage, error) {
+func (r *Lifecycle) ListLifecycleEvents(ctx context.Context) (*[]models.LifecycleEventItem, error) {
 	resp, err := r.c.ListLifecycleEventsWithResponse(ctx)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Lifecycle) ListLifecycleWatches(ctx context.Context, orgId int) (json.RawMessage, error) {
+func (r *Lifecycle) ListLifecycleWatches(ctx context.Context, orgId int) (*[]models.LifecycleWatchResponse, error) {
 	resp, err := r.c.ListLifecycleWatchesWithResponse(ctx, orgId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -1428,24 +1428,24 @@ func (r *Oncall) CreateOverride(ctx context.Context, orgId int, scheduleId int, 
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Oncall) CreatePolicy(ctx context.Context, orgId int, body models.CreatePolicyJSONRequestBody) (json.RawMessage, error) {
+func (r *Oncall) CreatePolicy(ctx context.Context, orgId int, body models.CreatePolicyJSONRequestBody) (*models.EscalationPolicyResponse, error) {
 	resp, err := r.c.CreatePolicyWithResponse(ctx, orgId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Oncall) CreateSchedule(ctx context.Context, orgId int, body models.CreateScheduleJSONRequestBody) (json.RawMessage, error) {
+func (r *Oncall) CreateSchedule(ctx context.Context, orgId int, body models.CreateScheduleJSONRequestBody) (*models.OncallScheduleResponse, error) {
 	resp, err := r.c.CreateScheduleWithResponse(ctx, orgId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON201 != nil {
+		return resp.JSON201, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -1538,24 +1538,24 @@ func (r *Oncall) GetOncallHealth(ctx context.Context, orgId int, params *models.
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Oncall) GetPolicy(ctx context.Context, orgId int, policyId int) (json.RawMessage, error) {
+func (r *Oncall) GetPolicy(ctx context.Context, orgId int, policyId int) (*models.EscalationPolicyResponse, error) {
 	resp, err := r.c.GetPolicyWithResponse(ctx, orgId, policyId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Oncall) GetSchedule(ctx context.Context, orgId int, scheduleId int) (json.RawMessage, error) {
+func (r *Oncall) GetSchedule(ctx context.Context, orgId int, scheduleId int) (*models.OncallScheduleResponse, error) {
 	resp, err := r.c.GetScheduleWithResponse(ctx, orgId, scheduleId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -1604,24 +1604,24 @@ func (r *Oncall) ListCoverRequests(ctx context.Context, orgId int, scheduleId in
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Oncall) ListPolicies(ctx context.Context, orgId int, params *models.ListPoliciesParams) (json.RawMessage, error) {
+func (r *Oncall) ListPolicies(ctx context.Context, orgId int, params *models.ListPoliciesParams) (*[]models.EscalationPolicyResponse, error) {
 	resp, err := r.c.ListPoliciesWithResponse(ctx, orgId, params)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Oncall) ListSchedules(ctx context.Context, orgId int, params *models.ListSchedulesParams) (json.RawMessage, error) {
+func (r *Oncall) ListSchedules(ctx context.Context, orgId int, params *models.ListSchedulesParams) (*[]models.OncallScheduleResponse, error) {
 	resp, err := r.c.ListSchedulesWithResponse(ctx, orgId, params)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -1648,24 +1648,24 @@ func (r *Oncall) UpdateLayer(ctx context.Context, orgId int, scheduleId int, lay
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Oncall) UpdatePolicy(ctx context.Context, orgId int, policyId int, body models.UpdatePolicyJSONRequestBody) (json.RawMessage, error) {
+func (r *Oncall) UpdatePolicy(ctx context.Context, orgId int, policyId int, body models.UpdatePolicyJSONRequestBody) (*models.EscalationPolicyResponse, error) {
 	resp, err := r.c.UpdatePolicyWithResponse(ctx, orgId, policyId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Oncall) UpdateSchedule(ctx context.Context, orgId int, scheduleId int, body models.UpdateScheduleJSONRequestBody) (json.RawMessage, error) {
+func (r *Oncall) UpdateSchedule(ctx context.Context, orgId int, scheduleId int, body models.UpdateScheduleJSONRequestBody) (*models.OncallScheduleResponse, error) {
 	resp, err := r.c.UpdateScheduleWithResponse(ctx, orgId, scheduleId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2149,13 +2149,13 @@ func (r *Playbooks) CompleteManualStep(ctx context.Context, orgId int, execution
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Playbooks) CreatePlaybook(ctx context.Context, orgId int, body models.CreatePlaybookJSONRequestBody) (json.RawMessage, error) {
+func (r *Playbooks) CreatePlaybook(ctx context.Context, orgId int, body models.CreatePlaybookJSONRequestBody) (*models.PlaybookResponse, error) {
 	resp, err := r.c.CreatePlaybookWithResponse(ctx, orgId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON201 != nil {
+		return resp.JSON201, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2171,13 +2171,13 @@ func (r *Playbooks) DeletePlaybook(ctx context.Context, orgId int, playbookId in
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Playbooks) DuplicatePlaybook(ctx context.Context, orgId int, playbookId int) (json.RawMessage, error) {
+func (r *Playbooks) DuplicatePlaybook(ctx context.Context, orgId int, playbookId int) (*models.PlaybookResponse, error) {
 	resp, err := r.c.DuplicatePlaybookWithResponse(ctx, orgId, playbookId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON201 != nil {
+		return resp.JSON201, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2204,13 +2204,13 @@ func (r *Playbooks) GetExecution(ctx context.Context, orgId int, executionId int
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Playbooks) GetPlaybook(ctx context.Context, orgId int, playbookId int) (json.RawMessage, error) {
+func (r *Playbooks) GetPlaybook(ctx context.Context, orgId int, playbookId int) (*models.PlaybookResponse, error) {
 	resp, err := r.c.GetPlaybookWithResponse(ctx, orgId, playbookId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2226,24 +2226,24 @@ func (r *Playbooks) ListExecutions(ctx context.Context, orgId int, params *model
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Playbooks) ListPlaybooks(ctx context.Context, orgId int, params *models.ListPlaybooksParams) (json.RawMessage, error) {
+func (r *Playbooks) ListPlaybooks(ctx context.Context, orgId int, params *models.ListPlaybooksParams) (*[]models.PlaybookResponse, error) {
 	resp, err := r.c.ListPlaybooksWithResponse(ctx, orgId, params)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Playbooks) UpdatePlaybook(ctx context.Context, orgId int, playbookId int, body models.UpdatePlaybookJSONRequestBody) (json.RawMessage, error) {
+func (r *Playbooks) UpdatePlaybook(ctx context.Context, orgId int, playbookId int, body models.UpdatePlaybookJSONRequestBody) (*models.PlaybookResponse, error) {
 	resp, err := r.c.UpdatePlaybookWithResponse(ctx, orgId, playbookId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2502,13 +2502,13 @@ func (r *Services) AddDependency(ctx context.Context, orgId int, serviceId int, 
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Services) CreateService(ctx context.Context, orgId int, body models.CreateServiceJSONRequestBody) (json.RawMessage, error) {
+func (r *Services) CreateService(ctx context.Context, orgId int, body models.CreateServiceJSONRequestBody) (*models.ServiceResponse, error) {
 	resp, err := r.c.CreateServiceWithResponse(ctx, orgId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON201 != nil {
+		return resp.JSON201, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2524,24 +2524,24 @@ func (r *Services) DeleteService(ctx context.Context, orgId int, serviceId int) 
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Services) GetService(ctx context.Context, orgId int, serviceId int) (json.RawMessage, error) {
+func (r *Services) GetService(ctx context.Context, orgId int, serviceId int) (*models.ServiceDetailResponse, error) {
 	resp, err := r.c.GetServiceWithResponse(ctx, orgId, serviceId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Services) ListServices(ctx context.Context, orgId int) (json.RawMessage, error) {
+func (r *Services) ListServices(ctx context.Context, orgId int) (*[]models.ServiceListItemResponse, error) {
 	resp, err := r.c.ListServicesWithResponse(ctx, orgId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2557,13 +2557,13 @@ func (r *Services) RemoveDependency(ctx context.Context, orgId int, serviceId in
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Services) UpdateService(ctx context.Context, orgId int, serviceId int, body models.UpdateServiceJSONRequestBody) (json.RawMessage, error) {
+func (r *Services) UpdateService(ctx context.Context, orgId int, serviceId int, body models.UpdateServiceJSONRequestBody) (*models.ServiceResponse, error) {
 	resp, err := r.c.UpdateServiceWithResponse(ctx, orgId, serviceId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2772,13 +2772,13 @@ func (r *StatusPages) VerifyCustomDomain(ctx context.Context, pageId int) (json.
 // Teams groups the Teams endpoints.
 type Teams struct{ c *models.ClientWithResponses }
 
-func (r *Teams) AddTeamMember(ctx context.Context, orgId int, teamId int, body models.AddTeamMemberJSONRequestBody) (json.RawMessage, error) {
+func (r *Teams) AddTeamMember(ctx context.Context, orgId int, teamId int, body models.AddTeamMemberJSONRequestBody) (*models.TeamMemberResponse, error) {
 	resp, err := r.c.AddTeamMemberWithResponse(ctx, orgId, teamId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON201 != nil {
+		return resp.JSON201, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2794,13 +2794,13 @@ func (r *Teams) AssignTeamResources(ctx context.Context, orgId int, teamId int, 
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Teams) CreateTeam(ctx context.Context, orgId int, body models.CreateTeamJSONRequestBody) (json.RawMessage, error) {
+func (r *Teams) CreateTeam(ctx context.Context, orgId int, body models.CreateTeamJSONRequestBody) (*models.TeamResponse, error) {
 	resp, err := r.c.CreateTeamWithResponse(ctx, orgId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON201 != nil {
+		return resp.JSON201, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2816,13 +2816,13 @@ func (r *Teams) DeleteTeam(ctx context.Context, orgId int, teamId int) (json.Raw
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Teams) GetTeam(ctx context.Context, orgId int, teamId int) (json.RawMessage, error) {
+func (r *Teams) GetTeam(ctx context.Context, orgId int, teamId int) (*models.TeamDetailResponse, error) {
 	resp, err := r.c.GetTeamWithResponse(ctx, orgId, teamId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2838,13 +2838,13 @@ func (r *Teams) GetTeamResources(ctx context.Context, orgId int, teamId int) (js
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Teams) ListTeams(ctx context.Context, orgId int) (json.RawMessage, error) {
+func (r *Teams) ListTeams(ctx context.Context, orgId int) (*[]models.TeamWithCountsResponse, error) {
 	resp, err := r.c.ListTeamsWithResponse(ctx, orgId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2860,24 +2860,24 @@ func (r *Teams) RemoveTeamMember(ctx context.Context, orgId int, teamId int, use
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Teams) UpdateTeam(ctx context.Context, orgId int, teamId int, body models.UpdateTeamJSONRequestBody) (json.RawMessage, error) {
+func (r *Teams) UpdateTeam(ctx context.Context, orgId int, teamId int, body models.UpdateTeamJSONRequestBody) (*models.TeamResponse, error) {
 	resp, err := r.c.UpdateTeamWithResponse(ctx, orgId, teamId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Teams) UpdateTeamMemberRole(ctx context.Context, orgId int, teamId int, userId int, body models.UpdateTeamMemberRoleJSONRequestBody) (json.RawMessage, error) {
+func (r *Teams) UpdateTeamMemberRole(ctx context.Context, orgId int, teamId int, userId int, body models.UpdateTeamMemberRoleJSONRequestBody) (*models.TeamMemberResponse, error) {
 	resp, err := r.c.UpdateTeamMemberRoleWithResponse(ctx, orgId, teamId, userId, body)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }

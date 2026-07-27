@@ -1082,6 +1082,26 @@ type CheckoutResponse struct {
 	CheckoutUrl string `json:"checkout_url"`
 }
 
+// CloudIncident defines model for CloudIncident.
+type CloudIncident struct {
+	Region      *string `json:"region,omitempty"`
+	ServiceName *string `json:"service_name,omitempty"`
+	StartedAt   *string `json:"started_at,omitempty"`
+	Status      *string `json:"status,omitempty"`
+	Summary     *string `json:"summary,omitempty"`
+}
+
+// CloudProviderStatusItem defines model for CloudProviderStatusItem.
+type CloudProviderStatusItem struct {
+	Incidents             *[]CloudIncident          `json:"incidents,omitempty"`
+	LastChecked           *string                   `json:"last_checked,omitempty"`
+	Provider              string                    `json:"provider"`
+	ScheduledMaintenances *[]map[string]interface{} `json:"scheduled_maintenances,omitempty"`
+	SourceUrl             *string                   `json:"source_url,omitempty"`
+	Status                string                    `json:"status"`
+	Summary               *string                   `json:"summary,omitempty"`
+}
+
 // CloudSubscriptionUpsert defines model for CloudSubscriptionUpsert.
 type CloudSubscriptionUpsert struct {
 	NotifyOnDegraded *bool  `json:"notify_on_degraded,omitempty"`
@@ -1193,10 +1213,28 @@ type DnsMultiRecordConfig struct {
 	TimeoutPerRecord *int                    `json:"timeout_per_record,omitempty"`
 }
 
+// EarlyWarningsResponse defines model for EarlyWarningsResponse.
+type EarlyWarningsResponse struct {
+	EarlyWarnings *[]map[string]interface{} `json:"early_warnings,omitempty"`
+}
+
 // EscalationPolicyCreate defines model for EscalationPolicyCreate.
 type EscalationPolicyCreate struct {
 	Name  string                  `json:"name"`
 	Steps *[]EscalationStepSchema `json:"steps,omitempty"`
+}
+
+// EscalationPolicyResponse defines model for EscalationPolicyResponse.
+type EscalationPolicyResponse struct {
+	CreatedAt      *string                   `json:"created_at,omitempty"`
+	Id             int                       `json:"id"`
+	IsActive       bool                      `json:"is_active"`
+	Name           string                    `json:"name"`
+	OrganizationId int                       `json:"organization_id"`
+	Steps          *[]EscalationStepResponse `json:"steps,omitempty"`
+	TeamId         *int                      `json:"team_id,omitempty"`
+	TeamName       *string                   `json:"team_name,omitempty"`
+	UpdatedAt      *string                   `json:"updated_at,omitempty"`
 }
 
 // EscalationPolicyUpdate defines model for EscalationPolicyUpdate.
@@ -1204,6 +1242,21 @@ type EscalationPolicyUpdate struct {
 	IsActive *bool                   `json:"is_active,omitempty"`
 	Name     *string                 `json:"name,omitempty"`
 	Steps    *[]EscalationStepSchema `json:"steps,omitempty"`
+}
+
+// EscalationStepResponse defines model for EscalationStepResponse.
+type EscalationStepResponse struct {
+	DelayMinutes          int     `json:"delay_minutes"`
+	Id                    int     `json:"id"`
+	StepOrder             int     `json:"step_order"`
+	TargetChannelId       *int    `json:"target_channel_id,omitempty"`
+	TargetScheduleId      *int    `json:"target_schedule_id,omitempty"`
+	TargetType            string  `json:"target_type"`
+	TargetUserId          *int    `json:"target_user_id,omitempty"`
+	WebhookBodyTemplate   *string `json:"webhook_body_template,omitempty"`
+	WebhookMethod         *string `json:"webhook_method,omitempty"`
+	WebhookTimeoutSeconds *int    `json:"webhook_timeout_seconds,omitempty"`
+	WebhookUrl            *string `json:"webhook_url,omitempty"`
 }
 
 // EscalationStepSchema defines model for EscalationStepSchema.
@@ -1306,6 +1359,49 @@ type LayerUpdate struct {
 	StartTime    *string              `json:"start_time,omitempty"`
 	Timezone     *string              `json:"timezone,omitempty"`
 	Weekdays     *[]int               `json:"weekdays,omitempty"`
+}
+
+// LifecycleCatalogueItem defines model for LifecycleCatalogueItem.
+type LifecycleCatalogueItem struct {
+	Platform   *string `json:"platform,omitempty"`
+	ResourceId *string `json:"resource_id,omitempty"`
+	Vendor     *string `json:"vendor,omitempty"`
+}
+
+// LifecycleEventItem defines model for LifecycleEventItem.
+type LifecycleEventItem struct {
+	AnnouncedAt  *string     `json:"announced_at,omitempty"`
+	EffectiveAt  *string     `json:"effective_at,omitempty"`
+	EventType    *string     `json:"event_type,omitempty"`
+	Id           int         `json:"id"`
+	Platform     *string     `json:"platform,omitempty"`
+	Region       *string     `json:"region,omitempty"`
+	Replacements interface{} `json:"replacements,omitempty"`
+	ResourceId   *string     `json:"resource_id,omitempty"`
+	ResourceType *string     `json:"resource_type,omitempty"`
+	Severity     *string     `json:"severity,omitempty"`
+	SourceTitle  *string     `json:"source_title,omitempty"`
+	SourceUrl    *string     `json:"source_url,omitempty"`
+	Status       *string     `json:"status,omitempty"`
+	Vendor       *string     `json:"vendor,omitempty"`
+}
+
+// LifecycleWatchResponse defines model for LifecycleWatchResponse.
+type LifecycleWatchResponse struct {
+	ChannelIds     *[]int    `json:"channel_ids,omitempty"`
+	ChannelNames   *[]string `json:"channel_names,omitempty"`
+	CreatedAt      *string   `json:"created_at,omitempty"`
+	Id             int       `json:"id"`
+	Notify30d      bool      `json:"notify_30d"`
+	Notify7d       bool      `json:"notify_7d"`
+	Notify90d      bool      `json:"notify_90d"`
+	NotifyOnNew    bool      `json:"notify_on_new"`
+	OrganizationId int       `json:"organization_id"`
+	Platform       *string   `json:"platform,omitempty"`
+	ResourceId     *string   `json:"resource_id,omitempty"`
+	ResourceType   string    `json:"resource_type"`
+	UserId         int       `json:"user_id"`
+	Vendor         *string   `json:"vendor,omitempty"`
 }
 
 // LifecycleWatchUpsert defines model for LifecycleWatchUpsert.
@@ -1581,6 +1677,73 @@ type NotificationRuleItem struct {
 // NotificationRulesUpdate defines model for NotificationRulesUpdate.
 type NotificationRulesUpdate struct {
 	Rules []NotificationRuleItem `json:"rules"`
+}
+
+// OncallScheduleCurrentUserResponse defines model for OncallScheduleCurrentUserResponse.
+type OncallScheduleCurrentUserResponse struct {
+	Email    string  `json:"email"`
+	FullName *string `json:"full_name,omitempty"`
+	Id       int     `json:"id"`
+}
+
+// OncallScheduleLayerParticipantResponse defines model for OncallScheduleLayerParticipantResponse.
+type OncallScheduleLayerParticipantResponse struct {
+	Id       int `json:"id"`
+	Position int `json:"position"`
+	UserId   int `json:"user_id"`
+}
+
+// OncallScheduleLayerResponse defines model for OncallScheduleLayerResponse.
+type OncallScheduleLayerResponse struct {
+	EndTime      *string                                   `json:"end_time,omitempty"`
+	Id           int                                       `json:"id"`
+	IsActive     bool                                      `json:"is_active"`
+	Name         string                                    `json:"name"`
+	Participants *[]OncallScheduleLayerParticipantResponse `json:"participants,omitempty"`
+	Priority     int                                       `json:"priority"`
+	RotationType string                                    `json:"rotation_type"`
+	StartTime    *string                                   `json:"start_time,omitempty"`
+	Timezone     string                                    `json:"timezone"`
+	Weekdays     *[]int                                    `json:"weekdays,omitempty"`
+}
+
+// OncallScheduleOverrideResponse defines model for OncallScheduleOverrideResponse.
+type OncallScheduleOverrideResponse struct {
+	CreatedById int     `json:"created_by_id"`
+	EndTime     *string `json:"end_time,omitempty"`
+	Id          int     `json:"id"`
+	Reason      *string `json:"reason,omitempty"`
+	StartTime   *string `json:"start_time,omitempty"`
+	UserId      int     `json:"user_id"`
+}
+
+// OncallScheduleParticipantResponse defines model for OncallScheduleParticipantResponse.
+type OncallScheduleParticipantResponse struct {
+	EndTime   *string `json:"end_time,omitempty"`
+	Id        int     `json:"id"`
+	Position  int     `json:"position"`
+	StartTime *string `json:"start_time,omitempty"`
+	UserId    int     `json:"user_id"`
+	Weekdays  *[]int  `json:"weekdays,omitempty"`
+}
+
+// OncallScheduleResponse defines model for OncallScheduleResponse.
+type OncallScheduleResponse struct {
+	CreatedAt      *string                              `json:"created_at,omitempty"`
+	CreatedById    int                                  `json:"created_by_id"`
+	CurrentOncall  *OncallScheduleCurrentUserResponse   `json:"current_oncall,omitempty"`
+	Id             int                                  `json:"id"`
+	IsActive       bool                                 `json:"is_active"`
+	Layers         *[]OncallScheduleLayerResponse       `json:"layers,omitempty"`
+	Name           string                               `json:"name"`
+	OrganizationId int                                  `json:"organization_id"`
+	Overrides      *[]OncallScheduleOverrideResponse    `json:"overrides,omitempty"`
+	Participants   *[]OncallScheduleParticipantResponse `json:"participants,omitempty"`
+	RotationType   string                               `json:"rotation_type"`
+	TeamId         *int                                 `json:"team_id,omitempty"`
+	TeamName       *string                              `json:"team_name,omitempty"`
+	Timezone       string                               `json:"timezone"`
+	UpdatedAt      *string                              `json:"updated_at,omitempty"`
 }
 
 // OrgRole defines model for OrgRole.
@@ -2047,6 +2210,23 @@ type PlaybookCreate struct {
 	TriggerType                  string                  `json:"trigger_type"`
 }
 
+// PlaybookResponse defines model for PlaybookResponse.
+type PlaybookResponse struct {
+	CreatedAt                    string                  `json:"created_at"`
+	CreatedById                  int                     `json:"created_by_id"`
+	Description                  *string                 `json:"description"`
+	Id                           int                     `json:"id"`
+	IsActive                     bool                    `json:"is_active"`
+	Name                         string                  `json:"name"`
+	OrganizationId               int                     `json:"organization_id"`
+	ServiceId                    *int                    `json:"service_id"`
+	Steps                        []interface{}           `json:"steps"`
+	SuppressDefaultNotifications bool                    `json:"suppress_default_notifications"`
+	TriggerConditions            *map[string]interface{} `json:"trigger_conditions"`
+	TriggerType                  string                  `json:"trigger_type"`
+	UpdatedAt                    string                  `json:"updated_at"`
+}
+
 // PlaybookStepSchema defines model for PlaybookStepSchema.
 type PlaybookStepSchema struct {
 	ActionType     string                  `json:"action_type"`
@@ -2262,6 +2442,14 @@ type RoleAssignRequest struct {
 	UserId int    `json:"user_id"`
 }
 
+// SLOBudgetDetail defines model for SLOBudgetDetail.
+type SLOBudgetDetail struct {
+	ConsumedMinutes     float32 `json:"consumed_minutes"`
+	RemainingMinutes    float32 `json:"remaining_minutes"`
+	RemainingPercentage float32 `json:"remaining_percentage"`
+	TotalMinutes        float32 `json:"total_minutes"`
+}
+
 // SLOCreate defines model for SLOCreate.
 type SLOCreate struct {
 	BudgetWarnPct           *float32 `json:"budget_warn_pct,omitempty"`
@@ -2274,6 +2462,52 @@ type SLOCreate struct {
 	SliType                 *string  `json:"sli_type,omitempty"`
 	TargetPercentage        *float32 `json:"target_percentage,omitempty"`
 	WindowDays              *int     `json:"window_days,omitempty"`
+}
+
+// SLOResponse defines model for SLOResponse.
+type SLOResponse struct {
+	BudgetRemainingPct      *float32   `json:"budget_remaining_pct,omitempty"`
+	BudgetWarnPct           float32    `json:"budget_warn_pct"`
+	BurnRateAlertEnabled    bool       `json:"burn_rate_alert_enabled"`
+	BurnRateThreshold       float32    `json:"burn_rate_threshold"`
+	BurnRateWindowMinutes   int        `json:"burn_rate_window_minutes"`
+	CheckId                 int        `json:"check_id"`
+	CreatedAt               *time.Time `json:"created_at,omitempty"`
+	CurrentBurnRate         *float32   `json:"current_burn_rate,omitempty"`
+	CurrentUptimePct        *float32   `json:"current_uptime_pct,omitempty"`
+	Id                      int        `json:"id"`
+	IsActive                bool       `json:"is_active"`
+	LastComputedAt          *time.Time `json:"last_computed_at,omitempty"`
+	LatencyThresholdMs      *int       `json:"latency_threshold_ms,omitempty"`
+	NotifyOnBudgetExhausted bool       `json:"notify_on_budget_exhausted"`
+	NotifyOnBudgetWarn      bool       `json:"notify_on_budget_warn"`
+	SliType                 string     `json:"sli_type"`
+	TargetPercentage        float32    `json:"target_percentage"`
+	UpdatedAt               *time.Time `json:"updated_at,omitempty"`
+	WindowDays              int        `json:"window_days"`
+}
+
+// SLOStatusResponse defines model for SLOStatusResponse.
+type SLOStatusResponse struct {
+	Budget  *SLOBudgetDetail `json:"budget,omitempty"`
+	CheckId int              `json:"check_id"`
+	Slo     *SLOResponse     `json:"slo,omitempty"`
+}
+
+// SLOSummaryItem defines model for SLOSummaryItem.
+type SLOSummaryItem struct {
+	BudgetRemainingPct *float32 `json:"budget_remaining_pct,omitempty"`
+	CheckId            int      `json:"check_id"`
+	CheckName          string   `json:"check_name"`
+	CurrentUptimePct   *float32 `json:"current_uptime_pct,omitempty"`
+	SloMet             bool     `json:"slo_met"`
+	TargetPercentage   *float32 `json:"target_percentage,omitempty"`
+	WindowDays         *int     `json:"window_days,omitempty"`
+}
+
+// SLOSummaryResponse defines model for SLOSummaryResponse.
+type SLOSummaryResponse struct {
+	Checks []SLOSummaryItem `json:"checks"`
 }
 
 // SLOUpdate defines model for SLOUpdate.
@@ -2468,6 +2702,95 @@ type ServiceCreate struct {
 	Tier                   *string                 `json:"tier,omitempty"`
 }
 
+// ServiceDependencyRef defines model for ServiceDependencyRef.
+type ServiceDependencyRef struct {
+	Id        int     `json:"id"`
+	Name      *string `json:"name,omitempty"`
+	ServiceId int     `json:"service_id"`
+	Tier      *string `json:"tier,omitempty"`
+	Type      string  `json:"type"`
+}
+
+// ServiceDetailResponse defines model for ServiceDetailResponse.
+type ServiceDetailResponse struct {
+	ChecksCount          int                                `json:"checks_count"`
+	CreatedAt            *string                            `json:"created_at,omitempty"`
+	Dependencies         *[]ServiceDependencyRef            `json:"dependencies,omitempty"`
+	Dependents           *[]ServiceDependencyRef            `json:"dependents,omitempty"`
+	Description          *string                            `json:"description,omitempty"`
+	DocsUrl              *string                            `json:"docs_url,omitempty"`
+	EscalationPolicyId   *int                               `json:"escalation_policy_id,omitempty"`
+	EscalationPolicyName *string                            `json:"escalation_policy_name,omitempty"`
+	Id                   int                                `json:"id"`
+	IsActive             bool                               `json:"is_active"`
+	MetadataJson         *map[string]interface{}            `json:"metadata_json,omitempty"`
+	Name                 string                             `json:"name"`
+	NotificationChannels *[]ServiceNotificationChannelBrief `json:"notification_channels,omitempty"`
+	OrganizationId       int                                `json:"organization_id"`
+	OwnerTeamId          *int                               `json:"owner_team_id,omitempty"`
+	OwnerTeamName        *string                            `json:"owner_team_name,omitempty"`
+	RepoUrl              *string                            `json:"repo_url,omitempty"`
+	SlackChannel         *string                            `json:"slack_channel,omitempty"`
+	Slug                 string                             `json:"slug"`
+	Tier                 string                             `json:"tier"`
+	UpdatedAt            *string                            `json:"updated_at,omitempty"`
+}
+
+// ServiceListItemResponse defines model for ServiceListItemResponse.
+type ServiceListItemResponse struct {
+	ChecksCount          int                                `json:"checks_count"`
+	CreatedAt            *string                            `json:"created_at,omitempty"`
+	DegradedChecks       int                                `json:"degraded_checks"`
+	Description          *string                            `json:"description,omitempty"`
+	DocsUrl              *string                            `json:"docs_url,omitempty"`
+	DownChecks           int                                `json:"down_checks"`
+	EscalationPolicyId   *int                               `json:"escalation_policy_id,omitempty"`
+	EscalationPolicyName *string                            `json:"escalation_policy_name,omitempty"`
+	HealthStatus         string                             `json:"health_status"`
+	Id                   int                                `json:"id"`
+	IsActive             bool                               `json:"is_active"`
+	MetadataJson         *map[string]interface{}            `json:"metadata_json,omitempty"`
+	Name                 string                             `json:"name"`
+	NotificationChannels *[]ServiceNotificationChannelBrief `json:"notification_channels,omitempty"`
+	OrganizationId       int                                `json:"organization_id"`
+	OwnerTeamId          *int                               `json:"owner_team_id,omitempty"`
+	OwnerTeamName        *string                            `json:"owner_team_name,omitempty"`
+	RepoUrl              *string                            `json:"repo_url,omitempty"`
+	SlackChannel         *string                            `json:"slack_channel,omitempty"`
+	Slug                 string                             `json:"slug"`
+	Tier                 string                             `json:"tier"`
+	UpdatedAt            *string                            `json:"updated_at,omitempty"`
+}
+
+// ServiceNotificationChannelBrief defines model for ServiceNotificationChannelBrief.
+type ServiceNotificationChannelBrief struct {
+	ChannelType string `json:"channel_type"`
+	Id          int    `json:"id"`
+	Name        string `json:"name"`
+}
+
+// ServiceResponse defines model for ServiceResponse.
+type ServiceResponse struct {
+	CreatedAt            *string                            `json:"created_at,omitempty"`
+	Description          *string                            `json:"description,omitempty"`
+	DocsUrl              *string                            `json:"docs_url,omitempty"`
+	EscalationPolicyId   *int                               `json:"escalation_policy_id,omitempty"`
+	EscalationPolicyName *string                            `json:"escalation_policy_name,omitempty"`
+	Id                   int                                `json:"id"`
+	IsActive             bool                               `json:"is_active"`
+	MetadataJson         *map[string]interface{}            `json:"metadata_json,omitempty"`
+	Name                 string                             `json:"name"`
+	NotificationChannels *[]ServiceNotificationChannelBrief `json:"notification_channels,omitempty"`
+	OrganizationId       int                                `json:"organization_id"`
+	OwnerTeamId          *int                               `json:"owner_team_id,omitempty"`
+	OwnerTeamName        *string                            `json:"owner_team_name,omitempty"`
+	RepoUrl              *string                            `json:"repo_url,omitempty"`
+	SlackChannel         *string                            `json:"slack_channel,omitempty"`
+	Slug                 string                             `json:"slug"`
+	Tier                 string                             `json:"tier"`
+	UpdatedAt            *string                            `json:"updated_at,omitempty"`
+}
+
 // ServiceUpdate defines model for ServiceUpdate.
 type ServiceUpdate struct {
 	Description            *string                 `json:"description,omitempty"`
@@ -2604,10 +2927,73 @@ type TeamCreate struct {
 	Slug        *string `json:"slug,omitempty"`
 }
 
+// TeamDetailResponse defines model for TeamDetailResponse.
+type TeamDetailResponse struct {
+	CreatedAt           *string              `json:"created_at,omitempty"`
+	CreatedById         int                  `json:"created_by_id"`
+	Description         *string              `json:"description,omitempty"`
+	Id                  int                  `json:"id"`
+	IntegrationKeyCount int                  `json:"integration_key_count"`
+	IsActive            bool                 `json:"is_active"`
+	MemberCount         int                  `json:"member_count"`
+	Members             []TeamMemberResponse `json:"members"`
+	Name                string               `json:"name"`
+	OrganizationId      int                  `json:"organization_id"`
+	PolicyCount         int                  `json:"policy_count"`
+	ProjectCount        int                  `json:"project_count"`
+	ScheduleCount       int                  `json:"schedule_count"`
+	Slug                string               `json:"slug"`
+	UpdatedAt           *string              `json:"updated_at,omitempty"`
+}
+
+// TeamMemberResponse defines model for TeamMemberResponse.
+type TeamMemberResponse struct {
+	AddedAt   *string `json:"added_at,omitempty"`
+	AddedById *int    `json:"added_by_id,omitempty"`
+	Id        int     `json:"id"`
+	Role      string  `json:"role"`
+	TeamId    int     `json:"team_id"`
+	UserEmail *string `json:"user_email,omitempty"`
+	UserId    int     `json:"user_id"`
+	UserName  *string `json:"user_name,omitempty"`
+}
+
+// TeamResponse defines model for TeamResponse.
+type TeamResponse struct {
+	CreatedAt      *string `json:"created_at,omitempty"`
+	CreatedById    int     `json:"created_by_id"`
+	Description    *string `json:"description,omitempty"`
+	Id             int     `json:"id"`
+	IsActive       bool    `json:"is_active"`
+	MemberCount    int     `json:"member_count"`
+	Name           string  `json:"name"`
+	OrganizationId int     `json:"organization_id"`
+	Slug           string  `json:"slug"`
+	UpdatedAt      *string `json:"updated_at,omitempty"`
+}
+
 // TeamUpdate defines model for TeamUpdate.
 type TeamUpdate struct {
 	Description *string `json:"description,omitempty"`
 	Name        *string `json:"name,omitempty"`
+}
+
+// TeamWithCountsResponse defines model for TeamWithCountsResponse.
+type TeamWithCountsResponse struct {
+	CreatedAt           *string `json:"created_at,omitempty"`
+	CreatedById         int     `json:"created_by_id"`
+	Description         *string `json:"description,omitempty"`
+	Id                  int     `json:"id"`
+	IntegrationKeyCount int     `json:"integration_key_count"`
+	IsActive            bool    `json:"is_active"`
+	MemberCount         int     `json:"member_count"`
+	Name                string  `json:"name"`
+	OrganizationId      int     `json:"organization_id"`
+	PolicyCount         int     `json:"policy_count"`
+	ProjectCount        int     `json:"project_count"`
+	ScheduleCount       int     `json:"schedule_count"`
+	Slug                string  `json:"slug"`
+	UpdatedAt           *string `json:"updated_at,omitempty"`
 }
 
 // TestAlertRequest defines model for TestAlertRequest.
@@ -28178,11 +28564,11 @@ type GetSloSummaryResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *SLOSummaryResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetSloSummaryResponse) GetJSON200() *interface{} {
+func (r GetSloSummaryResponse) GetJSON200() *SLOSummaryResponse {
 	return r.JSON200
 }
 
@@ -29947,13 +30333,13 @@ type GetCheckSloResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *SLOStatusResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetCheckSloResponse) GetJSON200() *interface{} {
+func (r GetCheckSloResponse) GetJSON200() *SLOStatusResponse {
 	return r.JSON200
 }
 
@@ -29995,13 +30381,13 @@ type CreateCheckSloResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *SLOResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateCheckSloResponse) GetJSON200() *interface{} {
+func (r CreateCheckSloResponse) GetJSON200() *SLOResponse {
 	return r.JSON200
 }
 
@@ -30091,13 +30477,13 @@ type UpdateCheckSloResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *SLOResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateCheckSloResponse) GetJSON200() *interface{} {
+func (r UpdateCheckSloResponse) GetJSON200() *SLOResponse {
 	return r.JSON200
 }
 
@@ -30139,13 +30525,13 @@ type RefreshCheckSloResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *SLOStatusResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RefreshCheckSloResponse) GetJSON200() *interface{} {
+func (r RefreshCheckSloResponse) GetJSON200() *SLOStatusResponse {
 	return r.JSON200
 }
 
@@ -30427,11 +30813,11 @@ type ListCloudStatusesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]CloudProviderStatusItem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListCloudStatusesResponse) GetJSON200() *interface{} {
+func (r ListCloudStatusesResponse) GetJSON200() *[]CloudProviderStatusItem {
 	return r.JSON200
 }
 
@@ -30468,11 +30854,11 @@ type GetEarlyWarningsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *EarlyWarningsResponse
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetEarlyWarningsResponse) GetJSON200() *interface{} {
+func (r GetEarlyWarningsResponse) GetJSON200() *EarlyWarningsResponse {
 	return r.JSON200
 }
 
@@ -30728,11 +31114,11 @@ type GetLifecycleCatalogueResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]LifecycleCatalogueItem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetLifecycleCatalogueResponse) GetJSON200() *interface{} {
+func (r GetLifecycleCatalogueResponse) GetJSON200() *[]LifecycleCatalogueItem {
 	return r.JSON200
 }
 
@@ -30769,11 +31155,11 @@ type ListLifecycleEventsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]LifecycleEventItem
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListLifecycleEventsResponse) GetJSON200() *interface{} {
+func (r ListLifecycleEventsResponse) GetJSON200() *[]LifecycleEventItem {
 	return r.JSON200
 }
 
@@ -33058,13 +33444,13 @@ type ListPoliciesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]EscalationPolicyResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListPoliciesResponse) GetJSON200() *interface{} {
+func (r ListPoliciesResponse) GetJSON200() *[]EscalationPolicyResponse {
 	return r.JSON200
 }
 
@@ -33106,13 +33492,13 @@ type CreatePolicyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *EscalationPolicyResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreatePolicyResponse) GetJSON200() *interface{} {
+func (r CreatePolicyResponse) GetJSON200() *EscalationPolicyResponse {
 	return r.JSON200
 }
 
@@ -33202,13 +33588,13 @@ type GetPolicyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *EscalationPolicyResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPolicyResponse) GetJSON200() *interface{} {
+func (r GetPolicyResponse) GetJSON200() *EscalationPolicyResponse {
 	return r.JSON200
 }
 
@@ -33250,13 +33636,13 @@ type UpdatePolicyResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *EscalationPolicyResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdatePolicyResponse) GetJSON200() *interface{} {
+func (r UpdatePolicyResponse) GetJSON200() *EscalationPolicyResponse {
 	return r.JSON200
 }
 
@@ -34107,13 +34493,13 @@ type ListLifecycleWatchesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]LifecycleWatchResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListLifecycleWatchesResponse) GetJSON200() *interface{} {
+func (r ListLifecycleWatchesResponse) GetJSON200() *[]LifecycleWatchResponse {
 	return r.JSON200
 }
 
@@ -34244,13 +34630,13 @@ type GetLifecycleWatchResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *LifecycleWatchResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetLifecycleWatchResponse) GetJSON200() *interface{} {
+func (r GetLifecycleWatchResponse) GetJSON200() *LifecycleWatchResponse {
 	return r.JSON200
 }
 
@@ -34669,13 +35055,13 @@ type ListSchedulesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]OncallScheduleResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListSchedulesResponse) GetJSON200() *interface{} {
+func (r ListSchedulesResponse) GetJSON200() *[]OncallScheduleResponse {
 	return r.JSON200
 }
 
@@ -34717,13 +35103,13 @@ type CreateScheduleResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *interface{}
+	JSON201 *OncallScheduleResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateScheduleResponse) GetJSON201() *interface{} {
+func (r CreateScheduleResponse) GetJSON201() *OncallScheduleResponse {
 	return r.JSON201
 }
 
@@ -34813,13 +35199,13 @@ type GetScheduleResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *OncallScheduleResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetScheduleResponse) GetJSON200() *interface{} {
+func (r GetScheduleResponse) GetJSON200() *OncallScheduleResponse {
 	return r.JSON200
 }
 
@@ -34861,13 +35247,13 @@ type UpdateScheduleResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *OncallScheduleResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateScheduleResponse) GetJSON200() *interface{} {
+func (r UpdateScheduleResponse) GetJSON200() *OncallScheduleResponse {
 	return r.JSON200
 }
 
@@ -35677,13 +36063,13 @@ type ListPlaybooksResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]PlaybookResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListPlaybooksResponse) GetJSON200() *interface{} {
+func (r ListPlaybooksResponse) GetJSON200() *[]PlaybookResponse {
 	return r.JSON200
 }
 
@@ -35725,13 +36111,13 @@ type CreatePlaybookResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *interface{}
+	JSON201 *PlaybookResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreatePlaybookResponse) GetJSON201() *interface{} {
+func (r CreatePlaybookResponse) GetJSON201() *PlaybookResponse {
 	return r.JSON201
 }
 
@@ -35814,13 +36200,13 @@ type GetPlaybookResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *PlaybookResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPlaybookResponse) GetJSON200() *interface{} {
+func (r GetPlaybookResponse) GetJSON200() *PlaybookResponse {
 	return r.JSON200
 }
 
@@ -35862,13 +36248,13 @@ type UpdatePlaybookResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *PlaybookResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdatePlaybookResponse) GetJSON200() *interface{} {
+func (r UpdatePlaybookResponse) GetJSON200() *PlaybookResponse {
 	return r.JSON200
 }
 
@@ -35910,13 +36296,13 @@ type DuplicatePlaybookResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *interface{}
+	JSON201 *PlaybookResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r DuplicatePlaybookResponse) GetJSON201() *interface{} {
+func (r DuplicatePlaybookResponse) GetJSON201() *PlaybookResponse {
 	return r.JSON201
 }
 
@@ -36849,13 +37235,13 @@ type ListServicesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]ServiceListItemResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListServicesResponse) GetJSON200() *interface{} {
+func (r ListServicesResponse) GetJSON200() *[]ServiceListItemResponse {
 	return r.JSON200
 }
 
@@ -36897,13 +37283,13 @@ type CreateServiceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *interface{}
+	JSON201 *ServiceResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateServiceResponse) GetJSON201() *interface{} {
+func (r CreateServiceResponse) GetJSON201() *ServiceResponse {
 	return r.JSON201
 }
 
@@ -36993,13 +37379,13 @@ type GetServiceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *ServiceDetailResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetServiceResponse) GetJSON200() *interface{} {
+func (r GetServiceResponse) GetJSON200() *ServiceDetailResponse {
 	return r.JSON200
 }
 
@@ -37041,13 +37427,13 @@ type UpdateServiceResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *ServiceResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateServiceResponse) GetJSON200() *interface{} {
+func (r UpdateServiceResponse) GetJSON200() *ServiceResponse {
 	return r.JSON200
 }
 
@@ -37329,13 +37715,13 @@ type ListTeamsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]TeamWithCountsResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListTeamsResponse) GetJSON200() *interface{} {
+func (r ListTeamsResponse) GetJSON200() *[]TeamWithCountsResponse {
 	return r.JSON200
 }
 
@@ -37377,13 +37763,13 @@ type CreateTeamResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *interface{}
+	JSON201 *TeamResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateTeamResponse) GetJSON201() *interface{} {
+func (r CreateTeamResponse) GetJSON201() *TeamResponse {
 	return r.JSON201
 }
 
@@ -37466,13 +37852,13 @@ type GetTeamResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *TeamDetailResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetTeamResponse) GetJSON200() *interface{} {
+func (r GetTeamResponse) GetJSON200() *TeamDetailResponse {
 	return r.JSON200
 }
 
@@ -37514,13 +37900,13 @@ type UpdateTeamResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *TeamResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateTeamResponse) GetJSON200() *interface{} {
+func (r UpdateTeamResponse) GetJSON200() *TeamResponse {
 	return r.JSON200
 }
 
@@ -37562,13 +37948,13 @@ type AddTeamMemberResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *interface{}
+	JSON201 *TeamMemberResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r AddTeamMemberResponse) GetJSON201() *interface{} {
+func (r AddTeamMemberResponse) GetJSON201() *TeamMemberResponse {
 	return r.JSON201
 }
 
@@ -37651,13 +38037,13 @@ type UpdateTeamMemberRoleResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *TeamMemberResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateTeamMemberRoleResponse) GetJSON200() *interface{} {
+func (r UpdateTeamMemberRoleResponse) GetJSON200() *TeamMemberResponse {
 	return r.JSON200
 }
 
@@ -46166,7 +46552,7 @@ func ParseGetSloSummaryResponse(rsp *http.Response) (*GetSloSummaryResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest SLOSummaryResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -47380,7 +47766,7 @@ func ParseGetCheckSloResponse(rsp *http.Response) (*GetCheckSloResponse, error) 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest SLOStatusResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -47413,7 +47799,7 @@ func ParseCreateCheckSloResponse(rsp *http.Response) (*CreateCheckSloResponse, e
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest SLOResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -47479,7 +47865,7 @@ func ParseUpdateCheckSloResponse(rsp *http.Response) (*UpdateCheckSloResponse, e
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest SLOResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -47512,7 +47898,7 @@ func ParseRefreshCheckSloResponse(rsp *http.Response) (*RefreshCheckSloResponse,
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest SLOStatusResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -47710,7 +48096,7 @@ func ParseListCloudStatusesResponse(rsp *http.Response) (*ListCloudStatusesRespo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []CloudProviderStatusItem
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -47736,7 +48122,7 @@ func ParseGetEarlyWarningsResponse(rsp *http.Response) (*GetEarlyWarningsRespons
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest EarlyWarningsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -47906,7 +48292,7 @@ func ParseGetLifecycleCatalogueResponse(rsp *http.Response) (*GetLifecycleCatalo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []LifecycleCatalogueItem
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -47932,7 +48318,7 @@ func ParseListLifecycleEventsResponse(rsp *http.Response) (*ListLifecycleEventsR
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []LifecycleEventItem
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -49501,7 +49887,7 @@ func ParseListPoliciesResponse(rsp *http.Response) (*ListPoliciesResponse, error
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []EscalationPolicyResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -49534,7 +49920,7 @@ func ParseCreatePolicyResponse(rsp *http.Response) (*CreatePolicyResponse, error
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest EscalationPolicyResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -49600,7 +49986,7 @@ func ParseGetPolicyResponse(rsp *http.Response) (*GetPolicyResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest EscalationPolicyResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -49633,7 +50019,7 @@ func ParseUpdatePolicyResponse(rsp *http.Response) (*UpdatePolicyResponse, error
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest EscalationPolicyResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -50223,7 +50609,7 @@ func ParseListLifecycleWatchesResponse(rsp *http.Response) (*ListLifecycleWatche
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []LifecycleWatchResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -50318,7 +50704,7 @@ func ParseGetLifecycleWatchResponse(rsp *http.Response) (*GetLifecycleWatchRespo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest LifecycleWatchResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -50611,7 +50997,7 @@ func ParseListSchedulesResponse(rsp *http.Response) (*ListSchedulesResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []OncallScheduleResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -50644,7 +51030,7 @@ func ParseCreateScheduleResponse(rsp *http.Response) (*CreateScheduleResponse, e
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest interface{}
+		var dest OncallScheduleResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -50710,7 +51096,7 @@ func ParseGetScheduleResponse(rsp *http.Response) (*GetScheduleResponse, error) 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest OncallScheduleResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -50743,7 +51129,7 @@ func ParseUpdateScheduleResponse(rsp *http.Response) (*UpdateScheduleResponse, e
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest OncallScheduleResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -51304,7 +51690,7 @@ func ParseListPlaybooksResponse(rsp *http.Response) (*ListPlaybooksResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []PlaybookResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -51337,7 +51723,7 @@ func ParseCreatePlaybookResponse(rsp *http.Response) (*CreatePlaybookResponse, e
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest interface{}
+		var dest PlaybookResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -51399,7 +51785,7 @@ func ParseGetPlaybookResponse(rsp *http.Response) (*GetPlaybookResponse, error) 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest PlaybookResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -51432,7 +51818,7 @@ func ParseUpdatePlaybookResponse(rsp *http.Response) (*UpdatePlaybookResponse, e
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest PlaybookResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -51465,7 +51851,7 @@ func ParseDuplicatePlaybookResponse(rsp *http.Response) (*DuplicatePlaybookRespo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest interface{}
+		var dest PlaybookResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52113,7 +52499,7 @@ func ParseListServicesResponse(rsp *http.Response) (*ListServicesResponse, error
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []ServiceListItemResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52146,7 +52532,7 @@ func ParseCreateServiceResponse(rsp *http.Response) (*CreateServiceResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest interface{}
+		var dest ServiceResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52212,7 +52598,7 @@ func ParseGetServiceResponse(rsp *http.Response) (*GetServiceResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest ServiceDetailResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52245,7 +52631,7 @@ func ParseUpdateServiceResponse(rsp *http.Response) (*UpdateServiceResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest ServiceResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52443,7 +52829,7 @@ func ParseListTeamsResponse(rsp *http.Response) (*ListTeamsResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []TeamWithCountsResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52476,7 +52862,7 @@ func ParseCreateTeamResponse(rsp *http.Response) (*CreateTeamResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest interface{}
+		var dest TeamResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52538,7 +52924,7 @@ func ParseGetTeamResponse(rsp *http.Response) (*GetTeamResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest TeamDetailResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52571,7 +52957,7 @@ func ParseUpdateTeamResponse(rsp *http.Response) (*UpdateTeamResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest TeamResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52604,7 +52990,7 @@ func ParseAddTeamMemberResponse(rsp *http.Response) (*AddTeamMemberResponse, err
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest interface{}
+		var dest TeamMemberResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52666,7 +53052,7 @@ func ParseUpdateTeamMemberRoleResponse(rsp *http.Response) (*UpdateTeamMemberRol
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest TeamMemberResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

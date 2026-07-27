@@ -9,7 +9,7 @@ import (
 )
 
 // Version is the SDK release, sent as part of the User-Agent header.
-const Version = "0.2.0"
+const Version = "0.3.0"
 
 // Client is the entry point to the Syschecks API. Every endpoint hangs off a
 // resource namespace, e.g. c.Checks.ListChecks(ctx, nil).

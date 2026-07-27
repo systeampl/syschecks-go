@@ -6,6 +6,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.0]
+
+### Changed
+- Seven resources now return typed responses instead of `json.RawMessage`, after
+  the backend gained OpenAPI 200/201 schemas for them: `Teams`, `Services`,
+  `Oncall` (escalation policies + schedules), `Playbooks`, `Lifecycle` (watches)
+  and check SLOs. E.g. `GetTeam` → `*models.TeamDetailResponse`,
+  `GetPolicy` → `*models.EscalationPolicyResponse`. This is a breaking change to
+  those methods' return types.
+
 ## [0.2.0]
 
 ### Added
