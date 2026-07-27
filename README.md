@@ -96,12 +96,30 @@ Regenerate after a spec change:
 ./scripts/generate.sh path/to/spec.json
 ```
 
+## Streaming events
+
+The `/api/events` server-sent event stream is exposed as an iterator:
+
+```go
+stream, err := sc.Events.EventStream(ctx)
+if err != nil {
+	log.Fatal(err)
+}
+defer stream.Close()
+
+for stream.Next() {
+	fmt.Println(string(stream.Event())) // raw JSON of each event
+}
+if err := stream.Err(); err != nil {
+	log.Fatal(err)
+}
+```
+
 ## Stability
 
-`0.x` releases are alpha: the surface may change before `1.0`. Two endpoints are
-not on the facade yet — the multipart war-room attachment upload (reachable
-through the low-level `models` client) and server-sent event streaming
-(`/api/events`) — both planned for a later release.
+`0.x` releases are alpha: the surface may change before `1.0`. The multipart
+war-room attachment upload (`POST .../attachments`) is not on the facade yet;
+it is reachable through the low-level `models` client.
 
 ## Development
 

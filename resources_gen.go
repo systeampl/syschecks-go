@@ -868,17 +868,6 @@ func (r *Default) Home(ctx context.Context) (json.RawMessage, error) {
 // Events groups the Events endpoints.
 type Events struct{ c *models.ClientWithResponses }
 
-func (r *Events) EventStream(ctx context.Context) (json.RawMessage, error) {
-	resp, err := r.c.EventStreamWithResponse(ctx)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
 // IncidentAnalytics groups the IncidentAnalytics endpoints.
 type IncidentAnalytics struct{ c *models.ClientWithResponses }
 

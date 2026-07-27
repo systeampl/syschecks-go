@@ -35,6 +35,14 @@ type method struct {
 	params  []param // between ctx and reqEditors
 	retType string  // "*models.CheckResponse" or "json.RawMessage"
 	field   string  // success response field ("JSON200"); empty => raw
+	skipped bool    // hand-written elsewhere (e.g. SSE); keep the namespace, drop the method
+}
+
+// handWritten lists "METHOD path" endpoints implemented by hand instead of the
+// generated buffered call. The SSE stream would hang if buffered, so Events
+// gets a streaming EventStream in streaming.go.
+var handWritten = map[string]bool{
+	"GET /api/events": true,
 }
 
 var (
@@ -149,7 +157,7 @@ func main() {
 			}
 		}
 
-		m := method{base: base, tag: tagOf[mm[1]+" "+mm[2]], params: ps}
+		m := method{base: base, tag: tagOf[mm[1]+" "+mm[2]], params: ps, skipped: handWritten[mm[1]+" "+mm[2]]}
 		if sf, ok := successField[respType]; ok {
 			m.retType = qualify(sf.typ)
 			m.field = sf.field
@@ -188,6 +196,9 @@ func emitResources(outDir string, tags []string, byTag map[string][]method) {
 		b.WriteString(fmt.Sprintf("// %s groups the %s endpoints.\n", tag, tag))
 		b.WriteString(fmt.Sprintf("type %s struct{ c *models.ClientWithResponses }\n\n", tag))
 		for _, m := range byTag[tag] {
+			if m.skipped {
+				continue
+			}
 			writeMethod(&b, tag, m)
 		}
 	}

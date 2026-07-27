@@ -16,11 +16,12 @@ Initial release.
   covering 271 endpoints across 23 resource namespaces.
 - Bearer-token authentication, configurable HTTP client and per-request editors.
 - `*syschecks.Error` for unexpected (non-2xx) HTTP statuses.
+- `sc.Events.EventStream(ctx)` — a streaming reader over the `/api/events`
+  server-sent event stream.
 
 ### Known limitations
 - The war-room attachment upload (`POST .../attachments`, multipart) is not on
   the facade yet; it is reachable through the low-level `models` client.
-- Server-sent event streaming (`/api/events`) is not yet exposed.
 
 [Unreleased]: https://github.com/systeampl/syschecks-go/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/systeampl/syschecks-go/releases/tag/v0.1.0
