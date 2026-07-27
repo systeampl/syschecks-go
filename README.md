@@ -117,9 +117,9 @@ if err := stream.Err(); err != nil {
 
 ## Stability
 
-`0.x` releases are alpha: the surface may change before `1.0`. The multipart
-war-room attachment upload (`POST .../attachments`) is not on the facade yet;
-it is reachable through the low-level `models` client.
+`0.x` releases are alpha: the surface may change before `1.0`. The facade covers
+the full client API surface, including the multipart war-room attachment upload
+(`sc.WarRooms.UploadAttachment`).
 
 ## Development
 

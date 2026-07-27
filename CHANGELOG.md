@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.1.1]
+
+### Added
+- `sc.WarRooms.UploadAttachment(ctx, orgID, roomID, filename, content)` — the
+  multipart war-room attachment upload, completing facade coverage of the full
+  client API surface.
+
 ## [0.1.0]
 
 Initial release.
@@ -23,5 +30,6 @@ Initial release.
 - The war-room attachment upload (`POST .../attachments`, multipart) is not on
   the facade yet; it is reachable through the low-level `models` client.
 
-[Unreleased]: https://github.com/systeampl/syschecks-go/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/systeampl/syschecks-go/compare/v0.1.1...HEAD
+[0.1.1]: https://github.com/systeampl/syschecks-go/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/systeampl/syschecks-go/releases/tag/v0.1.0
