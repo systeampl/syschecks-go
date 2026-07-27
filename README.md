@@ -98,8 +98,10 @@ Regenerate after a spec change:
 
 ## Stability
 
-`0.x` releases are alpha: the surface may change before `1.0`. Server-sent event
-streaming (`/api/events`) is not yet exposed and is planned for a later release.
+`0.x` releases are alpha: the surface may change before `1.0`. Two endpoints are
+not on the facade yet — the multipart war-room attachment upload (reachable
+through the low-level `models` client) and server-sent event streaming
+(`/api/events`) — both planned for a later release.
 
 ## Development
 

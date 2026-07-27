@@ -11,11 +11,16 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Initial release.
 
 ### Added
-- Typed HTTP core and models generated from the curated Syschecks OpenAPI spec
-  (272 operations across 23 resource namespaces).
-- Fluent resource facade: `sc.<Resource>.<Operation>(ctx, ...)`.
+- Typed HTTP core and models generated from the curated Syschecks OpenAPI spec.
+- Fluent resource facade over the core: `sc.<Resource>.<Operation>(ctx, ...)`,
+  covering 271 endpoints across 23 resource namespaces.
 - Bearer-token authentication, configurable HTTP client and per-request editors.
 - `*syschecks.Error` for unexpected (non-2xx) HTTP statuses.
+
+### Known limitations
+- The war-room attachment upload (`POST .../attachments`, multipart) is not on
+  the facade yet; it is reachable through the low-level `models` client.
+- Server-sent event streaming (`/api/events`) is not yet exposed.
 
 [Unreleased]: https://github.com/systeampl/syschecks-go/compare/v0.1.0...HEAD
 [0.1.0]: https://github.com/systeampl/syschecks-go/releases/tag/v0.1.0
