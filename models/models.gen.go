@@ -12,7 +12,6 @@ import (
 	"net/http"
 	"net/url"
 	"strings"
-	"time"
 
 	"github.com/oapi-codegen/runtime"
 	openapi_types "github.com/oapi-codegen/runtime/types"
@@ -455,13 +454,13 @@ type AdminMembershipCreate struct {
 
 // AdminMembershipResponse Membership row for admin views.
 type AdminMembershipResponse struct {
-	AcceptedAt     *time.Time `json:"accepted_at,omitempty"`
-	Email          *string    `json:"email,omitempty"`
-	FullName       *string    `json:"full_name,omitempty"`
-	IsPending      bool       `json:"is_pending"`
-	OrganizationId int        `json:"organization_id"`
-	Role           OrgRole    `json:"role"`
-	UserId         int        `json:"user_id"`
+	AcceptedAt     *string `json:"accepted_at,omitempty"`
+	Email          *string `json:"email,omitempty"`
+	FullName       *string `json:"full_name,omitempty"`
+	IsPending      bool    `json:"is_pending"`
+	OrganizationId int     `json:"organization_id"`
+	Role           OrgRole `json:"role"`
+	UserId         int     `json:"user_id"`
 }
 
 // AdminOrganizationCreate Admin-only organization creation with explicit owner assignment.
@@ -542,7 +541,7 @@ type AuditLogListResponse struct {
 type AuditLogResponse struct {
 	// Action Actions that can be logged in audit trail.
 	Action         AuditAction             `json:"action"`
-	CreatedAt      time.Time               `json:"created_at"`
+	CreatedAt      string                  `json:"created_at"`
 	Details        *map[string]interface{} `json:"details,omitempty"`
 	Id             int                     `json:"id"`
 	IpAddress      *string                 `json:"ip_address,omitempty"`
@@ -780,7 +779,7 @@ type CheckLogResponse struct {
 	RunId        *string                 `json:"run_id,omitempty"`
 	StatusNew    CheckStatus             `json:"status_new"`
 	StatusOld    CheckStatus             `json:"status_old"`
-	Timestamp    time.Time               `json:"timestamp"`
+	Timestamp    string                  `json:"timestamp"`
 	TraceData    *map[string]interface{} `json:"trace_data,omitempty"`
 }
 
@@ -810,7 +809,7 @@ type CheckResponse struct {
 	ContentMatchEnabled        *bool                   `json:"content_match_enabled,omitempty"`
 	ContentMatchText           *string                 `json:"content_match_text,omitempty"`
 	ContentMatchType           *string                 `json:"content_match_type,omitempty"`
-	CreatedAt                  time.Time               `json:"created_at"`
+	CreatedAt                  string                  `json:"created_at"`
 	CronExpression             *string                 `json:"cron_expression,omitempty"`
 	CronTimezone               *string                 `json:"cron_timezone,omitempty"`
 	CurrentRunId               *string                 `json:"current_run_id,omitempty"`
@@ -854,7 +853,7 @@ type CheckResponse struct {
 	DomainAlertChannelIds      *string                 `json:"domain_alert_channel_ids,omitempty"`
 	DomainAlertDays            *string                 `json:"domain_alert_days,omitempty"`
 	DomainAlertEnabled         *bool                   `json:"domain_alert_enabled,omitempty"`
-	DomainExpiry               *time.Time              `json:"domain_expiry,omitempty"`
+	DomainExpiry               *string                 `json:"domain_expiry,omitempty"`
 	DomainRegistrar            *string                 `json:"domain_registrar,omitempty"`
 	EscalationPolicyId         *int                    `json:"escalation_policy_id,omitempty"`
 	ExpectedStatusCodes        *[]int                  `json:"expected_status_codes,omitempty"`
@@ -884,8 +883,8 @@ type CheckResponse struct {
 	Interval                   *int                    `json:"interval,omitempty"`
 	IsActive                   *bool                   `json:"is_active,omitempty"`
 	LastDuration               *int                    `json:"last_duration,omitempty"`
-	LastPing                   *time.Time              `json:"last_ping,omitempty"`
-	LastStart                  *time.Time              `json:"last_start,omitempty"`
+	LastPing                   *string                 `json:"last_ping,omitempty"`
+	LastStart                  *string                 `json:"last_start,omitempty"`
 	MailBlacklistServers       *string                 `json:"mail_blacklist_servers,omitempty"`
 	MailCheckBlacklist         *bool                   `json:"mail_check_blacklist,omitempty"`
 	MailCheckDkim              *bool                   `json:"mail_check_dkim,omitempty"`
@@ -943,7 +942,7 @@ type CheckResponse struct {
 	SslChainValid              *bool                   `json:"ssl_chain_valid,omitempty"`
 	SslCipherStrength          *int                    `json:"ssl_cipher_strength,omitempty"`
 	SslCipherSuite             *string                 `json:"ssl_cipher_suite,omitempty"`
-	SslExpiry                  *time.Time              `json:"ssl_expiry,omitempty"`
+	SslExpiry                  *string                 `json:"ssl_expiry,omitempty"`
 	SslHstsEnabled             *bool                   `json:"ssl_hsts_enabled,omitempty"`
 	SslHstsMaxAge              *int                    `json:"ssl_hsts_max_age,omitempty"`
 	SslIssuer                  *string                 `json:"ssl_issuer,omitempty"`
@@ -953,7 +952,7 @@ type CheckResponse struct {
 	Timeout                    *int                    `json:"timeout,omitempty"`
 	TracerouteOnTimeout        *bool                   `json:"traceroute_on_timeout,omitempty"`
 	Type                       *string                 `json:"type,omitempty"`
-	UpdatedAt                  time.Time               `json:"updated_at"`
+	UpdatedAt                  string                  `json:"updated_at"`
 	Url                        *string                 `json:"url,omitempty"`
 	UserId                     *int                    `json:"user_id,omitempty"`
 	Uuid                       string                  `json:"uuid"`
@@ -964,7 +963,7 @@ type CheckResultItem struct {
 	CheckId      int                     `json:"check_id"`
 	Details      *map[string]interface{} `json:"details,omitempty"`
 	ErrorMessage *string                 `json:"error_message,omitempty"`
-	ExecutedAt   *time.Time              `json:"executed_at,omitempty"`
+	ExecutedAt   *string                 `json:"executed_at,omitempty"`
 	ResponseTime *int                    `json:"response_time,omitempty"`
 	Status       string                  `json:"status"`
 }
@@ -1127,13 +1126,13 @@ type ContactMethodCreate struct {
 
 // ContactMethodResponse defines model for ContactMethodResponse.
 type ContactMethodResponse struct {
-	CreatedAt time.Time `json:"created_at"`
-	Enabled   bool      `json:"enabled"`
-	Id        int       `json:"id"`
-	Kind      string    `json:"kind"`
-	Label     *string   `json:"label"`
-	Value     *string   `json:"value"`
-	Verified  bool      `json:"verified"`
+	CreatedAt string  `json:"created_at"`
+	Enabled   bool    `json:"enabled"`
+	Id        int     `json:"id"`
+	Kind      string  `json:"kind"`
+	Label     *string `json:"label"`
+	Value     *string `json:"value"`
+	Verified  bool    `json:"verified"`
 }
 
 // ContactMethodUpdate defines model for ContactMethodUpdate.
@@ -1150,14 +1149,14 @@ type ContactMethodVerifyResponse struct {
 
 // CoverRequestCreate defines model for CoverRequestCreate.
 type CoverRequestCreate struct {
-	EndTime   time.Time `json:"end_time"`
-	Message   *string   `json:"message,omitempty"`
-	StartTime time.Time `json:"start_time"`
+	EndTime   string  `json:"end_time"`
+	Message   *string `json:"message,omitempty"`
+	StartTime string  `json:"start_time"`
 }
 
 // CreateChangeEventBody defines model for CreateChangeEventBody.
 type CreateChangeEventBody struct {
-	CreatedAt      *time.Time              `json:"created_at,omitempty"`
+	CreatedAt      *string                 `json:"created_at,omitempty"`
 	Description    *string                 `json:"description,omitempty"`
 	EventType      string                  `json:"event_type"`
 	Metadata       *map[string]interface{} `json:"metadata,omitempty"`
@@ -1284,23 +1283,23 @@ type EscalationStepSchema struct {
 
 // FeedbackResponse defines model for FeedbackResponse.
 type FeedbackResponse struct {
-	AdminNotes         *string    `json:"admin_notes"`
-	Category           string     `json:"category"`
-	CreatedAt          time.Time  `json:"created_at"`
-	DeckCardUrl        *string    `json:"deck_card_url,omitempty"`
-	Description        string     `json:"description"`
-	Id                 int        `json:"id"`
-	OrganizationId     *int       `json:"organization_id"`
-	PageUrl            *string    `json:"page_url"`
-	Priority           string     `json:"priority"`
-	ResolvedAt         *time.Time `json:"resolved_at"`
-	ScreenshotFilename *string    `json:"screenshot_filename,omitempty"`
-	Status             string     `json:"status"`
-	Title              string     `json:"title"`
-	UpdatedAt          time.Time  `json:"updated_at"`
-	UserAgent          *string    `json:"user_agent"`
-	UserEmail          *string    `json:"user_email,omitempty"`
-	UserId             int        `json:"user_id"`
+	AdminNotes         *string `json:"admin_notes"`
+	Category           string  `json:"category"`
+	CreatedAt          string  `json:"created_at"`
+	DeckCardUrl        *string `json:"deck_card_url,omitempty"`
+	Description        string  `json:"description"`
+	Id                 int     `json:"id"`
+	OrganizationId     *int    `json:"organization_id"`
+	PageUrl            *string `json:"page_url"`
+	Priority           string  `json:"priority"`
+	ResolvedAt         *string `json:"resolved_at"`
+	ScreenshotFilename *string `json:"screenshot_filename,omitempty"`
+	Status             string  `json:"status"`
+	Title              string  `json:"title"`
+	UpdatedAt          string  `json:"updated_at"`
+	UserAgent          *string `json:"user_agent"`
+	UserEmail          *string `json:"user_email,omitempty"`
+	UserId             int     `json:"user_id"`
 }
 
 // ForgotPasswordRequest Request for forgot password.
@@ -1468,9 +1467,9 @@ type MFASetupResponse struct {
 
 // MFAStatusResponse Response with current MFA status.
 type MFAStatusResponse struct {
-	BackupCodesRemaining *int       `json:"backup_codes_remaining,omitempty"`
-	EnabledAt            *time.Time `json:"enabled_at,omitempty"`
-	IsEnabled            bool       `json:"is_enabled"`
+	BackupCodesRemaining *int    `json:"backup_codes_remaining,omitempty"`
+	EnabledAt            *string `json:"enabled_at,omitempty"`
+	IsEnabled            bool    `json:"is_enabled"`
 }
 
 // MFAVerifyRequest Request body for MFA verification.
@@ -1483,23 +1482,23 @@ type MFAVerifyRequest struct {
 type MaintenanceWindowCreate struct {
 	CheckIds            *[]int                  `json:"check_ids,omitempty"`
 	Description         *string                 `json:"description,omitempty"`
-	EndTime             time.Time               `json:"end_time"`
+	EndTime             string                  `json:"end_time"`
 	IsRecurring         *bool                   `json:"is_recurring,omitempty"`
 	Name                string                  `json:"name"`
 	NotifyBeforeMinutes *int                    `json:"notify_before_minutes,omitempty"`
 	OrganizationId      *int                    `json:"organization_id,omitempty"`
 	ProjectIds          *[]int                  `json:"project_ids,omitempty"`
 	RecurrencePattern   *map[string]interface{} `json:"recurrence_pattern,omitempty"`
-	StartTime           time.Time               `json:"start_time"`
+	StartTime           string                  `json:"start_time"`
 	Timezone            *string                 `json:"timezone,omitempty"`
 }
 
 // MaintenanceWindowResponse defines model for MaintenanceWindowResponse.
 type MaintenanceWindowResponse struct {
 	CheckIds            *[]int                  `json:"check_ids,omitempty"`
-	CreatedAt           time.Time               `json:"created_at"`
+	CreatedAt           string                  `json:"created_at"`
 	Description         *string                 `json:"description,omitempty"`
-	EndTime             time.Time               `json:"end_time"`
+	EndTime             string                  `json:"end_time"`
 	Id                  int                     `json:"id"`
 	IsActive            bool                    `json:"is_active"`
 	IsRecurring         *bool                   `json:"is_recurring,omitempty"`
@@ -1508,9 +1507,9 @@ type MaintenanceWindowResponse struct {
 	OrganizationId      *int                    `json:"organization_id,omitempty"`
 	ProjectIds          *[]int                  `json:"project_ids,omitempty"`
 	RecurrencePattern   *map[string]interface{} `json:"recurrence_pattern,omitempty"`
-	StartTime           time.Time               `json:"start_time"`
+	StartTime           string                  `json:"start_time"`
 	Timezone            *string                 `json:"timezone,omitempty"`
-	UpdatedAt           time.Time               `json:"updated_at"`
+	UpdatedAt           string                  `json:"updated_at"`
 	UserId              int                     `json:"user_id"`
 }
 
@@ -1518,14 +1517,14 @@ type MaintenanceWindowResponse struct {
 type MaintenanceWindowUpdate struct {
 	CheckIds            *[]int                  `json:"check_ids,omitempty"`
 	Description         *string                 `json:"description,omitempty"`
-	EndTime             *time.Time              `json:"end_time,omitempty"`
+	EndTime             *string                 `json:"end_time,omitempty"`
 	IsActive            *bool                   `json:"is_active,omitempty"`
 	IsRecurring         *bool                   `json:"is_recurring,omitempty"`
 	Name                *string                 `json:"name,omitempty"`
 	NotifyBeforeMinutes *int                    `json:"notify_before_minutes,omitempty"`
 	ProjectIds          *[]int                  `json:"project_ids,omitempty"`
 	RecurrencePattern   *map[string]interface{} `json:"recurrence_pattern,omitempty"`
-	StartTime           *time.Time              `json:"start_time,omitempty"`
+	StartTime           *string                 `json:"start_time,omitempty"`
 	Timezone            *string                 `json:"timezone,omitempty"`
 }
 
@@ -1554,14 +1553,14 @@ type MemberRoleUpdate struct {
 
 // MembershipResponse defines model for MembershipResponse.
 type MembershipResponse struct {
-	AcceptedAt     *time.Time `json:"accepted_at,omitempty"`
-	Id             int        `json:"id"`
-	InvitedAt      time.Time  `json:"invited_at"`
-	InvitedById    *int       `json:"invited_by_id,omitempty"`
-	IsPending      bool       `json:"is_pending"`
-	OrganizationId int        `json:"organization_id"`
-	Role           *OrgRole   `json:"role,omitempty"`
-	UserId         *int       `json:"user_id,omitempty"`
+	AcceptedAt     *string  `json:"accepted_at,omitempty"`
+	Id             int      `json:"id"`
+	InvitedAt      string   `json:"invited_at"`
+	InvitedById    *int     `json:"invited_by_id,omitempty"`
+	IsPending      bool     `json:"is_pending"`
+	OrganizationId int      `json:"organization_id"`
+	Role           *OrgRole `json:"role,omitempty"`
+	UserId         *int     `json:"user_id,omitempty"`
 }
 
 // MembershipUpdate defines model for MembershipUpdate.
@@ -1571,16 +1570,16 @@ type MembershipUpdate struct {
 
 // MembershipWithUserResponse defines model for MembershipWithUserResponse.
 type MembershipWithUserResponse struct {
-	AcceptedAt     *time.Time `json:"accepted_at,omitempty"`
-	Id             int        `json:"id"`
-	InvitedAt      time.Time  `json:"invited_at"`
-	InvitedById    *int       `json:"invited_by_id,omitempty"`
-	IsPending      bool       `json:"is_pending"`
-	OrganizationId int        `json:"organization_id"`
-	Role           *OrgRole   `json:"role,omitempty"`
-	UserEmail      string     `json:"user_email"`
-	UserFullName   *string    `json:"user_full_name,omitempty"`
-	UserId         *int       `json:"user_id,omitempty"`
+	AcceptedAt     *string  `json:"accepted_at,omitempty"`
+	Id             int      `json:"id"`
+	InvitedAt      string   `json:"invited_at"`
+	InvitedById    *int     `json:"invited_by_id,omitempty"`
+	IsPending      bool     `json:"is_pending"`
+	OrganizationId int      `json:"organization_id"`
+	Role           *OrgRole `json:"role,omitempty"`
+	UserEmail      string   `json:"user_email"`
+	UserFullName   *string  `json:"user_full_name,omitempty"`
+	UserId         *int     `json:"user_id,omitempty"`
 }
 
 // MergeRequest defines model for MergeRequest.
@@ -1597,25 +1596,25 @@ type MetricsKeyCreate struct {
 
 // MetricsKeyCreatedResponse Response when creating a new key - includes the full key (shown only once!).
 type MetricsKeyCreatedResponse struct {
-	CreatedAt  time.Time  `json:"created_at"`
-	ExpiresAt  *time.Time `json:"expires_at,omitempty"`
-	Id         int        `json:"id"`
-	IsActive   bool       `json:"is_active"`
-	Key        string     `json:"key"`
-	KeyPrefix  string     `json:"key_prefix"`
-	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
-	Name       string     `json:"name"`
+	CreatedAt  string  `json:"created_at"`
+	ExpiresAt  *string `json:"expires_at,omitempty"`
+	Id         int     `json:"id"`
+	IsActive   bool    `json:"is_active"`
+	Key        string  `json:"key"`
+	KeyPrefix  string  `json:"key_prefix"`
+	LastUsedAt *string `json:"last_used_at,omitempty"`
+	Name       string  `json:"name"`
 }
 
 // MetricsKeyResponse Response schema for Metrics Key (without the raw key).
 type MetricsKeyResponse struct {
-	CreatedAt  time.Time  `json:"created_at"`
-	ExpiresAt  *time.Time `json:"expires_at,omitempty"`
-	Id         int        `json:"id"`
-	IsActive   bool       `json:"is_active"`
-	KeyPrefix  string     `json:"key_prefix"`
-	LastUsedAt *time.Time `json:"last_used_at,omitempty"`
-	Name       string     `json:"name"`
+	CreatedAt  string  `json:"created_at"`
+	ExpiresAt  *string `json:"expires_at,omitempty"`
+	Id         int     `json:"id"`
+	IsActive   bool    `json:"is_active"`
+	KeyPrefix  string  `json:"key_prefix"`
+	LastUsedAt *string `json:"last_used_at,omitempty"`
+	Name       string  `json:"name"`
 }
 
 // NoteCreate defines model for NoteCreate.
@@ -1646,14 +1645,14 @@ type NotificationChannelCreate struct {
 type NotificationChannelResponse struct {
 	ChannelType      ChannelType             `json:"channel_type"`
 	Config           *map[string]interface{} `json:"config,omitempty"`
-	CreatedAt        time.Time               `json:"created_at"`
+	CreatedAt        string                  `json:"created_at"`
 	Id               int                     `json:"id"`
 	IsActive         bool                    `json:"is_active"`
 	Name             string                  `json:"name"`
 	OrganizationId   *int                    `json:"organization_id,omitempty"`
 	OrganizationName *string                 `json:"organization_name,omitempty"`
 	OwnerEmail       *string                 `json:"owner_email,omitempty"`
-	UpdatedAt        time.Time               `json:"updated_at"`
+	UpdatedAt        string                  `json:"updated_at"`
 	UserId           int                     `json:"user_id"`
 }
 
@@ -1800,7 +1799,7 @@ type OrganizationSettingsResponse struct {
 	AllowedSsoProviders              *[]string               `json:"allowed_sso_providers,omitempty"`
 	ApiRateLimit                     *int                    `json:"api_rate_limit,omitempty"`
 	AutoPauseAfterFailures           *int                    `json:"auto_pause_after_failures,omitempty"`
-	CreatedAt                        time.Time               `json:"created_at"`
+	CreatedAt                        string                  `json:"created_at"`
 	CustomCss                        *string                 `json:"custom_css,omitempty"`
 	DateFormat                       *string                 `json:"date_format,omitempty"`
 	DefaultCheckInterval             *int                    `json:"default_check_interval,omitempty"`
@@ -1835,7 +1834,7 @@ type OrganizationSettingsResponse struct {
 	SsoJitProvisioning               *bool                   `json:"sso_jit_provisioning,omitempty"`
 	TimeFormat                       *string                 `json:"time_format,omitempty"`
 	Timezone                         *string                 `json:"timezone,omitempty"`
-	UpdatedAt                        time.Time               `json:"updated_at"`
+	UpdatedAt                        string                  `json:"updated_at"`
 	ViewersCanSeeLogs                *bool                   `json:"viewers_can_see_logs,omitempty"`
 	WarroomAutoDelayMinutes          *int                    `json:"warroom_auto_delay_minutes,omitempty"`
 	WarroomAutoEnabled               *bool                   `json:"warroom_auto_enabled,omitempty"`
@@ -1956,7 +1955,7 @@ type OrganizationUsageResponse struct {
 // OrganizationWithPlanResponse defines model for OrganizationWithPlanResponse.
 type OrganizationWithPlanResponse struct {
 	BillingEmail       *string                 `json:"billing_email,omitempty"`
-	CreatedAt          time.Time               `json:"created_at"`
+	CreatedAt          string                  `json:"created_at"`
 	CreatedById        *int                    `json:"created_by_id,omitempty"`
 	CurrentCheckCount  int                     `json:"current_check_count"`
 	CurrentMemberCount int                     `json:"current_member_count"`
@@ -1970,16 +1969,16 @@ type OrganizationWithPlanResponse struct {
 	PlanId             int                     `json:"plan_id"`
 	Slug               *string                 `json:"slug,omitempty"`
 	StripeCustomerId   *string                 `json:"stripe_customer_id,omitempty"`
-	UpdatedAt          time.Time               `json:"updated_at"`
+	UpdatedAt          string                  `json:"updated_at"`
 	UserRole           *string                 `json:"user_role,omitempty"`
 }
 
 // OverrideCreate defines model for OverrideCreate.
 type OverrideCreate struct {
-	EndTime   time.Time `json:"end_time"`
-	Reason    *string   `json:"reason,omitempty"`
-	StartTime time.Time `json:"start_time"`
-	UserId    int       `json:"user_id"`
+	EndTime   string  `json:"end_time"`
+	Reason    *string `json:"reason,omitempty"`
+	StartTime string  `json:"start_time"`
+	UserId    int     `json:"user_id"`
 }
 
 // PageSpeedPayload One page-speed measurement, as produced by the Go checker.
@@ -2007,8 +2006,8 @@ type PageSpeedPayload struct {
 // `executed_at` arrives tz-AWARE (the agent stamps local time.Now(), so the JSON carries an
 // RFC3339 offset). It is converted with to_naive_utc() at the boundary, never persisted as-is.
 type PageSpeedResultRequest struct {
-	CheckId    int        `json:"check_id"`
-	ExecutedAt *time.Time `json:"executed_at,omitempty"`
+	CheckId    int     `json:"check_id"`
+	ExecutedAt *string `json:"executed_at,omitempty"`
 
 	// Pagespeed One page-speed measurement, as produced by the Go checker.
 	//
@@ -2036,27 +2035,27 @@ type PersonalAccessTokenCreate struct {
 
 // PersonalAccessTokenCreatedResponse Response when creating a new token - includes the full token (shown only once!).
 type PersonalAccessTokenCreatedResponse struct {
-	CreatedAt   time.Time  `json:"created_at"`
-	ExpiresAt   *time.Time `json:"expires_at,omitempty"`
-	Id          int        `json:"id"`
-	LastUsedAt  *time.Time `json:"last_used_at,omitempty"`
-	LastUsedIp  *string    `json:"last_used_ip,omitempty"`
-	Name        string     `json:"name"`
-	OrgRole     *string    `json:"org_role,omitempty"`
-	Token       string     `json:"token"`
-	TokenPrefix string     `json:"token_prefix"`
+	CreatedAt   string  `json:"created_at"`
+	ExpiresAt   *string `json:"expires_at,omitempty"`
+	Id          int     `json:"id"`
+	LastUsedAt  *string `json:"last_used_at,omitempty"`
+	LastUsedIp  *string `json:"last_used_ip,omitempty"`
+	Name        string  `json:"name"`
+	OrgRole     *string `json:"org_role,omitempty"`
+	Token       string  `json:"token"`
+	TokenPrefix string  `json:"token_prefix"`
 }
 
 // PersonalAccessTokenResponse Response schema for Personal Access Token (without the raw token).
 type PersonalAccessTokenResponse struct {
-	CreatedAt   time.Time  `json:"created_at"`
-	ExpiresAt   *time.Time `json:"expires_at,omitempty"`
-	Id          int        `json:"id"`
-	LastUsedAt  *time.Time `json:"last_used_at,omitempty"`
-	LastUsedIp  *string    `json:"last_used_ip,omitempty"`
-	Name        string     `json:"name"`
-	OrgRole     *string    `json:"org_role,omitempty"`
-	TokenPrefix string     `json:"token_prefix"`
+	CreatedAt   string  `json:"created_at"`
+	ExpiresAt   *string `json:"expires_at,omitempty"`
+	Id          int     `json:"id"`
+	LastUsedAt  *string `json:"last_used_at,omitempty"`
+	LastUsedIp  *string `json:"last_used_ip,omitempty"`
+	Name        string  `json:"name"`
+	OrgRole     *string `json:"org_role,omitempty"`
+	TokenPrefix string  `json:"token_prefix"`
 }
 
 // PingType defines model for PingType.
@@ -2101,42 +2100,42 @@ type PlanCreate struct {
 
 // PlanResponse defines model for PlanResponse.
 type PlanResponse struct {
-	Allow2fa                 *bool     `json:"allow_2fa,omitempty"`
-	AllowCustomBranding      *bool     `json:"allow_custom_branding,omitempty"`
-	AllowIpWhitelist         *bool     `json:"allow_ip_whitelist,omitempty"`
-	AllowQuietHours          *bool     `json:"allow_quiet_hours,omitempty"`
-	AllowSso                 *bool     `json:"allow_sso,omitempty"`
-	ApiAccess                *bool     `json:"api_access,omitempty"`
-	ApiRateLimit             *int      `json:"api_rate_limit,omitempty"`
-	CreatedAt                time.Time `json:"created_at"`
-	CustomDnsServers         *bool     `json:"custom_dns_servers,omitempty"`
-	EmailCredits             *int      `json:"email_credits,omitempty"`
-	Id                       int       `json:"id"`
-	IsActive                 bool      `json:"is_active"`
-	IsPublic                 bool      `json:"is_public"`
-	LogRetentionDays         *int      `json:"log_retention_days,omitempty"`
-	MaxChecks                *int      `json:"max_checks,omitempty"`
-	MaxIncidentRetentionDays *int      `json:"max_incident_retention_days,omitempty"`
-	MaxLogRetentionDays      *int      `json:"max_log_retention_days,omitempty"`
-	MaxMetricsRetentionDays  *int      `json:"max_metrics_retention_days,omitempty"`
-	MaxNotificationChannels  *int      `json:"max_notification_channels,omitempty"`
-	MaxOrgTokens             *int      `json:"max_org_tokens,omitempty"`
-	MaxProjects              *int      `json:"max_projects,omitempty"`
-	MaxSessionTimeoutMinutes *int      `json:"max_session_timeout_minutes,omitempty"`
-	MaxTeamMembers           *int      `json:"max_team_members,omitempty"`
-	MaxUserTokens            *int      `json:"max_user_tokens,omitempty"`
-	MinCheckInterval         *int      `json:"min_check_interval,omitempty"`
-	MultiRecordDns           *bool     `json:"multi_record_dns,omitempty"`
-	Name                     string    `json:"name"`
-	PagespeedMaxLocations    *int      `json:"pagespeed_max_locations,omitempty"`
-	PagespeedMinInterval     *int      `json:"pagespeed_min_interval,omitempty"`
-	PriceMonthly             *float32  `json:"price_monthly,omitempty"`
-	PriceYearly              *float32  `json:"price_yearly,omitempty"`
-	SmsCredits               *int      `json:"sms_credits,omitempty"`
-	SslMonitoring            *bool     `json:"ssl_monitoring,omitempty"`
-	StripePriceId            *string   `json:"stripe_price_id,omitempty"`
-	Type                     PlanType  `json:"type"`
-	WhoisMonitoring          *bool     `json:"whois_monitoring,omitempty"`
+	Allow2fa                 *bool    `json:"allow_2fa,omitempty"`
+	AllowCustomBranding      *bool    `json:"allow_custom_branding,omitempty"`
+	AllowIpWhitelist         *bool    `json:"allow_ip_whitelist,omitempty"`
+	AllowQuietHours          *bool    `json:"allow_quiet_hours,omitempty"`
+	AllowSso                 *bool    `json:"allow_sso,omitempty"`
+	ApiAccess                *bool    `json:"api_access,omitempty"`
+	ApiRateLimit             *int     `json:"api_rate_limit,omitempty"`
+	CreatedAt                string   `json:"created_at"`
+	CustomDnsServers         *bool    `json:"custom_dns_servers,omitempty"`
+	EmailCredits             *int     `json:"email_credits,omitempty"`
+	Id                       int      `json:"id"`
+	IsActive                 bool     `json:"is_active"`
+	IsPublic                 bool     `json:"is_public"`
+	LogRetentionDays         *int     `json:"log_retention_days,omitempty"`
+	MaxChecks                *int     `json:"max_checks,omitempty"`
+	MaxIncidentRetentionDays *int     `json:"max_incident_retention_days,omitempty"`
+	MaxLogRetentionDays      *int     `json:"max_log_retention_days,omitempty"`
+	MaxMetricsRetentionDays  *int     `json:"max_metrics_retention_days,omitempty"`
+	MaxNotificationChannels  *int     `json:"max_notification_channels,omitempty"`
+	MaxOrgTokens             *int     `json:"max_org_tokens,omitempty"`
+	MaxProjects              *int     `json:"max_projects,omitempty"`
+	MaxSessionTimeoutMinutes *int     `json:"max_session_timeout_minutes,omitempty"`
+	MaxTeamMembers           *int     `json:"max_team_members,omitempty"`
+	MaxUserTokens            *int     `json:"max_user_tokens,omitempty"`
+	MinCheckInterval         *int     `json:"min_check_interval,omitempty"`
+	MultiRecordDns           *bool    `json:"multi_record_dns,omitempty"`
+	Name                     string   `json:"name"`
+	PagespeedMaxLocations    *int     `json:"pagespeed_max_locations,omitempty"`
+	PagespeedMinInterval     *int     `json:"pagespeed_min_interval,omitempty"`
+	PriceMonthly             *float32 `json:"price_monthly,omitempty"`
+	PriceYearly              *float32 `json:"price_yearly,omitempty"`
+	SmsCredits               *int     `json:"sms_credits,omitempty"`
+	SslMonitoring            *bool    `json:"ssl_monitoring,omitempty"`
+	StripePriceId            *string  `json:"stripe_price_id,omitempty"`
+	Type                     PlanType `json:"type"`
+	WhoisMonitoring          *bool    `json:"whois_monitoring,omitempty"`
 }
 
 // PlanType defines model for PlanType.
@@ -2305,7 +2304,7 @@ type ProjectMembershipCreate struct {
 
 // ProjectMembershipResponse defines model for ProjectMembershipResponse.
 type ProjectMembershipResponse struct {
-	AddedAt      time.Time   `json:"added_at"`
+	AddedAt      string      `json:"added_at"`
 	AddedByEmail *string     `json:"added_by_email,omitempty"`
 	AddedById    *int        `json:"added_by_id,omitempty"`
 	Id           int         `json:"id"`
@@ -2323,18 +2322,18 @@ type ProjectMembershipUpdate struct {
 
 // ProjectResponse defines model for ProjectResponse.
 type ProjectResponse struct {
-	AccessControlEnabled *bool      `json:"access_control_enabled,omitempty"`
-	CheckCount           *int       `json:"check_count,omitempty"`
-	CreatedAt            time.Time  `json:"created_at"`
-	Description          *string    `json:"description,omitempty"`
-	Id                   int        `json:"id"`
-	MemberCount          *int       `json:"member_count,omitempty"`
-	Name                 string     `json:"name"`
-	OrganizationId       *int       `json:"organization_id,omitempty"`
-	TeamId               *int       `json:"team_id,omitempty"`
-	TeamName             *string    `json:"team_name,omitempty"`
-	UpdatedAt            *time.Time `json:"updated_at,omitempty"`
-	UserId               int        `json:"user_id"`
+	AccessControlEnabled *bool   `json:"access_control_enabled,omitempty"`
+	CheckCount           *int    `json:"check_count,omitempty"`
+	CreatedAt            string  `json:"created_at"`
+	Description          *string `json:"description,omitempty"`
+	Id                   int     `json:"id"`
+	MemberCount          *int    `json:"member_count,omitempty"`
+	Name                 string  `json:"name"`
+	OrganizationId       *int    `json:"organization_id,omitempty"`
+	TeamId               *int    `json:"team_id,omitempty"`
+	TeamName             *string `json:"team_name,omitempty"`
+	UpdatedAt            *string `json:"updated_at,omitempty"`
+	UserId               int     `json:"user_id"`
 }
 
 // ProjectRole defines model for ProjectRole.
@@ -2405,15 +2404,15 @@ type ReportGenerateRequest struct {
 
 // ReportResponse defines model for ReportResponse.
 type ReportResponse struct {
-	CreatedAt     *time.Time `json:"created_at,omitempty"`
-	ExpiresAt     *time.Time `json:"expires_at,omitempty"`
-	FileSizeBytes *int       `json:"file_size_bytes,omitempty"`
-	Format        string     `json:"format"`
-	Period        string     `json:"period"`
-	Scope         string     `json:"scope"`
-	ScopeName     *string    `json:"scope_name,omitempty"`
-	Status        string     `json:"status"`
-	Uuid          string     `json:"uuid"`
+	CreatedAt     *string `json:"created_at,omitempty"`
+	ExpiresAt     *string `json:"expires_at,omitempty"`
+	FileSizeBytes *int    `json:"file_size_bytes,omitempty"`
+	Format        string  `json:"format"`
+	Period        string  `json:"period"`
+	Scope         string  `json:"scope"`
+	ScopeName     *string `json:"scope_name,omitempty"`
+	Status        string  `json:"status"`
+	Uuid          string  `json:"uuid"`
 }
 
 // ReportStatusResponse defines model for ReportStatusResponse.
@@ -2474,25 +2473,25 @@ type SLOCreate struct {
 
 // SLOResponse defines model for SLOResponse.
 type SLOResponse struct {
-	BudgetRemainingPct      *float32   `json:"budget_remaining_pct,omitempty"`
-	BudgetWarnPct           float32    `json:"budget_warn_pct"`
-	BurnRateAlertEnabled    bool       `json:"burn_rate_alert_enabled"`
-	BurnRateThreshold       float32    `json:"burn_rate_threshold"`
-	BurnRateWindowMinutes   int        `json:"burn_rate_window_minutes"`
-	CheckId                 int        `json:"check_id"`
-	CreatedAt               *time.Time `json:"created_at,omitempty"`
-	CurrentBurnRate         *float32   `json:"current_burn_rate,omitempty"`
-	CurrentUptimePct        *float32   `json:"current_uptime_pct,omitempty"`
-	Id                      int        `json:"id"`
-	IsActive                bool       `json:"is_active"`
-	LastComputedAt          *time.Time `json:"last_computed_at,omitempty"`
-	LatencyThresholdMs      *int       `json:"latency_threshold_ms,omitempty"`
-	NotifyOnBudgetExhausted bool       `json:"notify_on_budget_exhausted"`
-	NotifyOnBudgetWarn      bool       `json:"notify_on_budget_warn"`
-	SliType                 string     `json:"sli_type"`
-	TargetPercentage        float32    `json:"target_percentage"`
-	UpdatedAt               *time.Time `json:"updated_at,omitempty"`
-	WindowDays              int        `json:"window_days"`
+	BudgetRemainingPct      *float32 `json:"budget_remaining_pct,omitempty"`
+	BudgetWarnPct           float32  `json:"budget_warn_pct"`
+	BurnRateAlertEnabled    bool     `json:"burn_rate_alert_enabled"`
+	BurnRateThreshold       float32  `json:"burn_rate_threshold"`
+	BurnRateWindowMinutes   int      `json:"burn_rate_window_minutes"`
+	CheckId                 int      `json:"check_id"`
+	CreatedAt               *string  `json:"created_at,omitempty"`
+	CurrentBurnRate         *float32 `json:"current_burn_rate,omitempty"`
+	CurrentUptimePct        *float32 `json:"current_uptime_pct,omitempty"`
+	Id                      int      `json:"id"`
+	IsActive                bool     `json:"is_active"`
+	LastComputedAt          *string  `json:"last_computed_at,omitempty"`
+	LatencyThresholdMs      *int     `json:"latency_threshold_ms,omitempty"`
+	NotifyOnBudgetExhausted bool     `json:"notify_on_budget_exhausted"`
+	NotifyOnBudgetWarn      bool     `json:"notify_on_budget_warn"`
+	SliType                 string   `json:"sli_type"`
+	TargetPercentage        float32  `json:"target_percentage"`
+	UpdatedAt               *string  `json:"updated_at,omitempty"`
+	WindowDays              int      `json:"window_days"`
 }
 
 // SLOStatusResponse defines model for SLOStatusResponse.
@@ -2551,7 +2550,7 @@ type SSOProviderAdminResponse struct {
 	AuthorizeUrl     *string                 `json:"authorize_url,omitempty"`
 	AutoCreateUsers  *bool                   `json:"auto_create_users,omitempty"`
 	ClientId         *string                 `json:"client_id,omitempty"`
-	CreatedAt        time.Time               `json:"created_at"`
+	CreatedAt        string                  `json:"created_at"`
 	DiscoveryUrl     *string                 `json:"discovery_url,omitempty"`
 	Id               int                     `json:"id"`
 	IsEnabled        bool                    `json:"is_enabled"`
@@ -2564,7 +2563,7 @@ type SSOProviderAdminResponse struct {
 	Slug             string                  `json:"slug"`
 	TokenUrl         *string                 `json:"token_url,omitempty"`
 	Type             SSOProviderType         `json:"type"`
-	UpdatedAt        *time.Time              `json:"updated_at,omitempty"`
+	UpdatedAt        *string                 `json:"updated_at,omitempty"`
 	UserinfoUrl      *string                 `json:"userinfo_url,omitempty"`
 }
 
@@ -2661,23 +2660,23 @@ type ScheduledReportCreate struct {
 
 // ScheduledReportResponse defines model for ScheduledReportResponse.
 type ScheduledReportResponse struct {
-	CreatedAt       *time.Time `json:"created_at,omitempty"`
-	EmailRecipients string     `json:"email_recipients"`
-	Format          string     `json:"format"`
-	Id              int        `json:"id"`
-	IsActive        bool       `json:"is_active"`
-	LastError       *string    `json:"last_error,omitempty"`
-	LastRunAt       *time.Time `json:"last_run_at,omitempty"`
-	Name            string     `json:"name"`
-	NextRunAt       *time.Time `json:"next_run_at,omitempty"`
-	Period          string     `json:"period"`
-	Schedule        string     `json:"schedule"`
-	Scope           string     `json:"scope"`
-	ScopeCheckIds   *[]int     `json:"scope_check_ids,omitempty"`
-	ScopeId         int        `json:"scope_id"`
-	ScopeName       *string    `json:"scope_name,omitempty"`
-	SendHour        int        `json:"send_hour"`
-	SendWeekday     int        `json:"send_weekday"`
+	CreatedAt       *string `json:"created_at,omitempty"`
+	EmailRecipients string  `json:"email_recipients"`
+	Format          string  `json:"format"`
+	Id              int     `json:"id"`
+	IsActive        bool    `json:"is_active"`
+	LastError       *string `json:"last_error,omitempty"`
+	LastRunAt       *string `json:"last_run_at,omitempty"`
+	Name            string  `json:"name"`
+	NextRunAt       *string `json:"next_run_at,omitempty"`
+	Period          string  `json:"period"`
+	Schedule        string  `json:"schedule"`
+	Scope           string  `json:"scope"`
+	ScopeCheckIds   *[]int  `json:"scope_check_ids,omitempty"`
+	ScopeId         int     `json:"scope_id"`
+	ScopeName       *string `json:"scope_name,omitempty"`
+	SendHour        int     `json:"send_hour"`
+	SendWeekday     int     `json:"send_weekday"`
 }
 
 // ScheduledReportUpdate defines model for ScheduledReportUpdate.
@@ -2858,23 +2857,23 @@ type StatusPageCreate struct {
 
 // StatusPageResponse defines model for StatusPageResponse.
 type StatusPageResponse struct {
-	CheckIds               []int      `json:"check_ids"`
-	CreatedAt              time.Time  `json:"created_at"`
-	CustomDomain           *string    `json:"custom_domain"`
-	CustomDomainVerified   *bool      `json:"custom_domain_verified,omitempty"`
-	CustomDomainVerifiedAt *time.Time `json:"custom_domain_verified_at,omitempty"`
-	Description            *string    `json:"description"`
-	Id                     int        `json:"id"`
-	InboundMinSeverity     *string    `json:"inbound_min_severity,omitempty"`
-	IsActive               bool       `json:"is_active"`
-	IsPublic               bool       `json:"is_public"`
-	LogoUrl                *string    `json:"logo_url"`
-	Name                   string     `json:"name"`
-	OrganizationId         *int       `json:"organization_id,omitempty"`
-	ShowInboundIncidents   *bool      `json:"show_inbound_incidents,omitempty"`
-	Slug                   string     `json:"slug"`
-	UpdatedAt              time.Time  `json:"updated_at"`
-	UserId                 int        `json:"user_id"`
+	CheckIds               []int   `json:"check_ids"`
+	CreatedAt              string  `json:"created_at"`
+	CustomDomain           *string `json:"custom_domain"`
+	CustomDomainVerified   *bool   `json:"custom_domain_verified,omitempty"`
+	CustomDomainVerifiedAt *string `json:"custom_domain_verified_at,omitempty"`
+	Description            *string `json:"description"`
+	Id                     int     `json:"id"`
+	InboundMinSeverity     *string `json:"inbound_min_severity,omitempty"`
+	IsActive               bool    `json:"is_active"`
+	IsPublic               bool    `json:"is_public"`
+	LogoUrl                *string `json:"logo_url"`
+	Name                   string  `json:"name"`
+	OrganizationId         *int    `json:"organization_id,omitempty"`
+	ShowInboundIncidents   *bool   `json:"show_inbound_incidents,omitempty"`
+	Slug                   string  `json:"slug"`
+	UpdatedAt              string  `json:"updated_at"`
+	UserId                 int     `json:"user_id"`
 }
 
 // StatusPageUpdate defines model for StatusPageUpdate.
@@ -3052,7 +3051,7 @@ type UserResponse struct {
 	Bio                     *string                 `json:"bio,omitempty"`
 	Company                 *string                 `json:"company,omitempty"`
 	Country                 *string                 `json:"country,omitempty"`
-	CreatedAt               time.Time               `json:"created_at"`
+	CreatedAt               string                  `json:"created_at"`
 	Email                   openapi_types.Email     `json:"email"`
 	FullName                *string                 `json:"full_name,omitempty"`
 	HasCompletedOnboarding  *bool                   `json:"has_completed_onboarding,omitempty"`
@@ -3062,16 +3061,16 @@ type UserResponse struct {
 	IsSuspended             *bool                   `json:"is_suspended,omitempty"`
 	JobTitle                *string                 `json:"job_title,omitempty"`
 	Language                *string                 `json:"language,omitempty"`
-	LastLoginAt             *time.Time              `json:"last_login_at,omitempty"`
+	LastLoginAt             *string                 `json:"last_login_at,omitempty"`
 	LoginCount              *int                    `json:"login_count,omitempty"`
-	MfaEnabledAt            *time.Time              `json:"mfa_enabled_at,omitempty"`
+	MfaEnabledAt            *string                 `json:"mfa_enabled_at,omitempty"`
 	NotificationPreferences *map[string]interface{} `json:"notification_preferences,omitempty"`
 	Phone                   *string                 `json:"phone,omitempty"`
 	Role                    *UserRole               `json:"role,omitempty"`
-	SuspendedAt             *time.Time              `json:"suspended_at,omitempty"`
+	SuspendedAt             *string                 `json:"suspended_at,omitempty"`
 	SuspendedReason         *string                 `json:"suspended_reason,omitempty"`
 	Timezone                *string                 `json:"timezone,omitempty"`
-	UpdatedAt               time.Time               `json:"updated_at"`
+	UpdatedAt               string                  `json:"updated_at"`
 }
 
 // UserRole defines model for UserRole.
@@ -3079,9 +3078,9 @@ type UserRole string
 
 // UserSSOIdentityResponse User's linked SSO identity.
 type UserSSOIdentityResponse struct {
-	CreatedAt     time.Time       `json:"created_at"`
+	CreatedAt     string          `json:"created_at"`
 	Id            int             `json:"id"`
-	LastLoginAt   *time.Time      `json:"last_login_at,omitempty"`
+	LastLoginAt   *string         `json:"last_login_at,omitempty"`
 	LoginCount    *int            `json:"login_count,omitempty"`
 	ProviderEmail *string         `json:"provider_email,omitempty"`
 	ProviderId    int             `json:"provider_id"`
@@ -3238,9 +3237,9 @@ type GetCheckTimeseriesParams struct {
 
 // GetCheckTimeseriesRangeParams defines parameters for GetCheckTimeseriesRange.
 type GetCheckTimeseriesRangeParams struct {
-	StartTime time.Time `form:"start_time" json:"start_time"`
-	EndTime   time.Time `form:"end_time" json:"end_time"`
-	MaxPoints *int      `form:"max_points,omitempty" json:"max_points,omitempty"`
+	StartTime string `form:"start_time" json:"start_time"`
+	EndTime   string `form:"end_time" json:"end_time"`
+	MaxPoints *int   `form:"max_points,omitempty" json:"max_points,omitempty"`
 }
 
 // ListIncidentsParams defines parameters for ListIncidents.
@@ -3306,20 +3305,20 @@ type ListActionItemsParams struct {
 
 // GetOrganizationAuditLogsParams defines parameters for GetOrganizationAuditLogs.
 type GetOrganizationAuditLogsParams struct {
-	Page         *int       `form:"page,omitempty" json:"page,omitempty"`
-	PerPage      *int       `form:"per_page,omitempty" json:"per_page,omitempty"`
-	Action       *string    `form:"action,omitempty" json:"action,omitempty"`
-	UserId       *int       `form:"user_id,omitempty" json:"user_id,omitempty"`
-	ResourceType *string    `form:"resource_type,omitempty" json:"resource_type,omitempty"`
-	FromDate     *time.Time `form:"from_date,omitempty" json:"from_date,omitempty"`
-	ToDate       *time.Time `form:"to_date,omitempty" json:"to_date,omitempty"`
+	Page         *int    `form:"page,omitempty" json:"page,omitempty"`
+	PerPage      *int    `form:"per_page,omitempty" json:"per_page,omitempty"`
+	Action       *string `form:"action,omitempty" json:"action,omitempty"`
+	UserId       *int    `form:"user_id,omitempty" json:"user_id,omitempty"`
+	ResourceType *string `form:"resource_type,omitempty" json:"resource_type,omitempty"`
+	FromDate     *string `form:"from_date,omitempty" json:"from_date,omitempty"`
+	ToDate       *string `form:"to_date,omitempty" json:"to_date,omitempty"`
 }
 
 // ExportOrganizationAuditLogsParams defines parameters for ExportOrganizationAuditLogs.
 type ExportOrganizationAuditLogsParams struct {
-	FromDate *time.Time `form:"from_date,omitempty" json:"from_date,omitempty"`
-	ToDate   *time.Time `form:"to_date,omitempty" json:"to_date,omitempty"`
-	Format   *string    `form:"format,omitempty" json:"format,omitempty"`
+	FromDate *string `form:"from_date,omitempty" json:"from_date,omitempty"`
+	ToDate   *string `form:"to_date,omitempty" json:"to_date,omitempty"`
+	Format   *string `form:"format,omitempty" json:"format,omitempty"`
 }
 
 // GetOrganizationAuditStatsParams defines parameters for GetOrganizationAuditStats.
@@ -3329,12 +3328,12 @@ type GetOrganizationAuditStatsParams struct {
 
 // ListChangeEventsParams defines parameters for ListChangeEvents.
 type ListChangeEventsParams struct {
-	EventType   *string    `form:"event_type,omitempty" json:"event_type,omitempty"`
-	ServiceName *string    `form:"service_name,omitempty" json:"service_name,omitempty"`
-	FromDate    *time.Time `form:"from_date,omitempty" json:"from_date,omitempty"`
-	ToDate      *time.Time `form:"to_date,omitempty" json:"to_date,omitempty"`
-	Page        *int       `form:"page,omitempty" json:"page,omitempty"`
-	PerPage     *int       `form:"per_page,omitempty" json:"per_page,omitempty"`
+	EventType   *string `form:"event_type,omitempty" json:"event_type,omitempty"`
+	ServiceName *string `form:"service_name,omitempty" json:"service_name,omitempty"`
+	FromDate    *string `form:"from_date,omitempty" json:"from_date,omitempty"`
+	ToDate      *string `form:"to_date,omitempty" json:"to_date,omitempty"`
+	Page        *int    `form:"page,omitempty" json:"page,omitempty"`
+	PerPage     *int    `form:"per_page,omitempty" json:"per_page,omitempty"`
 }
 
 // ListPoliciesParams defines parameters for ListPolicies.
@@ -14920,7 +14919,7 @@ func NewGetCheckTimeseriesRangeRequest(server string, checkId int, params *GetCh
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_time", params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "start_time", params.StartTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 			return nil, err
 		} else {
 			for _, qp := range strings.Split(queryFrag, "&") {
@@ -14928,7 +14927,7 @@ func NewGetCheckTimeseriesRangeRequest(server string, checkId int, params *GetCh
 			}
 		}
 
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end_time", params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "end_time", params.EndTime, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 			return nil, err
 		} else {
 			for _, qp := range strings.Split(queryFrag, "&") {

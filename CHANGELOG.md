@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.2]
+
+### Fixed
+- Timestamps are now typed as `string` instead of `time.Time`. The API serializes
+  datetimes tz-naive (no `Z`/offset), which `time.Time` cannot unmarshal, so any
+  typed response containing a timestamp (projects, channels, ...) failed to decode.
+
 ## [0.3.1]
 
 ### Changed
