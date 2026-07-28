@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.1]
+
+### Changed
+- `Organizations.CreateOrgAgentRegistrationToken` now returns a typed
+  `*models.AgentRegistrationTokenResponse` instead of `json.RawMessage`.
+
 ## [0.3.0]
 
 ### Changed

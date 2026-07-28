@@ -513,6 +513,14 @@ type AgentRegisterRequest struct {
 	Version           *string `json:"version,omitempty"`
 }
 
+// AgentRegistrationTokenResponse defines model for AgentRegistrationTokenResponse.
+type AgentRegistrationTokenResponse struct {
+	ExpiresAt     string `json:"expires_at"`
+	InstallCurl   string `json:"install_curl"`
+	InstallDocker string `json:"install_docker"`
+	Token         string `json:"token"`
+}
+
 // AgentResultsRequest defines model for AgentResultsRequest.
 type AgentResultsRequest struct {
 	Results []CheckResultItem `json:"results"`
@@ -32512,13 +32520,13 @@ type CreateOrgAgentRegistrationTokenResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *interface{}
+	JSON201 *AgentRegistrationTokenResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateOrgAgentRegistrationTokenResponse) GetJSON201() *interface{} {
+func (r CreateOrgAgentRegistrationTokenResponse) GetJSON201() *AgentRegistrationTokenResponse {
 	return r.JSON201
 }
 
@@ -49243,7 +49251,7 @@ func ParseCreateOrgAgentRegistrationTokenResponse(rsp *http.Response) (*CreateOr
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest interface{}
+		var dest AgentRegistrationTokenResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

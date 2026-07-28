@@ -1728,13 +1728,13 @@ func (r *Organizations) BulkRemoveProjectMembers(ctx context.Context, orgId int,
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Organizations) CreateOrgAgentRegistrationToken(ctx context.Context, orgId int) (json.RawMessage, error) {
+func (r *Organizations) CreateOrgAgentRegistrationToken(ctx context.Context, orgId int) (*models.AgentRegistrationTokenResponse, error) {
 	resp, err := r.c.CreateOrgAgentRegistrationTokenWithResponse(ctx, orgId)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON201 != nil {
+		return resp.JSON201, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
