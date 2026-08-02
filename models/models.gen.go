@@ -1173,8 +1173,8 @@ type CreateRegistrationTokenRequest struct {
 	GeoLocationId     *int     `json:"geo_location_id,omitempty"`
 	LocationCode      *string  `json:"location_code,omitempty"`
 	LocationCountry   *string  `json:"location_country,omitempty"`
-	LocationLatitude  *float32 `json:"location_latitude,omitempty"`
-	LocationLongitude *float32 `json:"location_longitude,omitempty"`
+	LocationLatitude  *float64 `json:"location_latitude,omitempty"`
+	LocationLongitude *float64 `json:"location_longitude,omitempty"`
 	LocationName      *string  `json:"location_name,omitempty"`
 	LocationRegion    *string  `json:"location_region,omitempty"`
 	Mode              *string  `json:"mode,omitempty"`
@@ -1806,7 +1806,7 @@ type OrganizationSettingsResponse struct {
 	DefaultGracePeriod               *int                    `json:"default_grace_period,omitempty"`
 	DefaultMemberRole                *string                 `json:"default_member_role,omitempty"`
 	DefaultNotificationChannels      *[]int                  `json:"default_notification_channels,omitempty"`
-	DefaultSloTarget                 *float32                `json:"default_slo_target,omitempty"`
+	DefaultSloTarget                 *float64                `json:"default_slo_target,omitempty"`
 	DefaultSloWindowDays             *int                    `json:"default_slo_window_days,omitempty"`
 	DefaultTimeout                   *int                    `json:"default_timeout,omitempty"`
 	DomainExpiryWarningDays          *int                    `json:"domain_expiry_warning_days,omitempty"`
@@ -1871,7 +1871,7 @@ type OrganizationSettingsUpdate struct {
 	DefaultGracePeriod            *int                    `json:"default_grace_period,omitempty"`
 	DefaultMemberRole             *string                 `json:"default_member_role,omitempty"`
 	DefaultNotificationChannels   *[]int                  `json:"default_notification_channels,omitempty"`
-	DefaultSloTarget              *float32                `json:"default_slo_target,omitempty"`
+	DefaultSloTarget              *float64                `json:"default_slo_target,omitempty"`
 	DefaultSloWindowDays          *int                    `json:"default_slo_window_days,omitempty"`
 	DefaultTimeout                *int                    `json:"default_timeout,omitempty"`
 	DomainExpiryWarningDays       *int                    `json:"domain_expiry_warning_days,omitempty"`
@@ -1935,20 +1935,20 @@ type OrganizationUpdate struct {
 // OrganizationUsageResponse Current usage vs plan limits.
 type OrganizationUsageResponse struct {
 	ChannelsLimit         int                    `json:"channels_limit"`
-	ChannelsPercentage    float32                `json:"channels_percentage"`
+	ChannelsPercentage    float64                `json:"channels_percentage"`
 	ChannelsUsed          int                    `json:"channels_used"`
 	ChecksLimit           int                    `json:"checks_limit"`
-	ChecksPercentage      float32                `json:"checks_percentage"`
+	ChecksPercentage      float64                `json:"checks_percentage"`
 	ChecksUsed            int                    `json:"checks_used"`
 	Features              map[string]interface{} `json:"features"`
 	MembersLimit          int                    `json:"members_limit"`
-	MembersPercentage     float32                `json:"members_percentage"`
+	MembersPercentage     float64                `json:"members_percentage"`
 	MembersUsed           int                    `json:"members_used"`
 	MinInterval           int                    `json:"min_interval"`
 	PagespeedMaxLocations int                    `json:"pagespeed_max_locations"`
 	PagespeedMinInterval  int                    `json:"pagespeed_min_interval"`
 	ProjectsLimit         int                    `json:"projects_limit"`
-	ProjectsPercentage    float32                `json:"projects_percentage"`
+	ProjectsPercentage    float64                `json:"projects_percentage"`
 	ProjectsUsed          int                    `json:"projects_used"`
 }
 
@@ -2089,8 +2089,8 @@ type PlanCreate struct {
 	Name                     string   `json:"name"`
 	PagespeedMaxLocations    *int     `json:"pagespeed_max_locations,omitempty"`
 	PagespeedMinInterval     *int     `json:"pagespeed_min_interval,omitempty"`
-	PriceMonthly             *float32 `json:"price_monthly,omitempty"`
-	PriceYearly              *float32 `json:"price_yearly,omitempty"`
+	PriceMonthly             *float64 `json:"price_monthly,omitempty"`
+	PriceYearly              *float64 `json:"price_yearly,omitempty"`
 	SmsCredits               *int     `json:"sms_credits,omitempty"`
 	SslMonitoring            *bool    `json:"ssl_monitoring,omitempty"`
 	StripePriceId            *string  `json:"stripe_price_id,omitempty"`
@@ -2129,8 +2129,8 @@ type PlanResponse struct {
 	Name                     string   `json:"name"`
 	PagespeedMaxLocations    *int     `json:"pagespeed_max_locations,omitempty"`
 	PagespeedMinInterval     *int     `json:"pagespeed_min_interval,omitempty"`
-	PriceMonthly             *float32 `json:"price_monthly,omitempty"`
-	PriceYearly              *float32 `json:"price_yearly,omitempty"`
+	PriceMonthly             *float64 `json:"price_monthly,omitempty"`
+	PriceYearly              *float64 `json:"price_yearly,omitempty"`
 	SmsCredits               *int     `json:"sms_credits,omitempty"`
 	SslMonitoring            *bool    `json:"ssl_monitoring,omitempty"`
 	StripePriceId            *string  `json:"stripe_price_id,omitempty"`
@@ -2170,8 +2170,8 @@ type PlanUpdate struct {
 	Name                     *string   `json:"name,omitempty"`
 	PagespeedMaxLocations    *int      `json:"pagespeed_max_locations,omitempty"`
 	PagespeedMinInterval     *int      `json:"pagespeed_min_interval,omitempty"`
-	PriceMonthly             *float32  `json:"price_monthly,omitempty"`
-	PriceYearly              *float32  `json:"price_yearly,omitempty"`
+	PriceMonthly             *float64  `json:"price_monthly,omitempty"`
+	PriceYearly              *float64  `json:"price_yearly,omitempty"`
 	SmsCredits               *int      `json:"sms_credits,omitempty"`
 	SslMonitoring            *bool     `json:"ssl_monitoring,omitempty"`
 	StripePriceId            *string   `json:"stripe_price_id,omitempty"`
@@ -2451,37 +2451,37 @@ type RoleAssignRequest struct {
 
 // SLOBudgetDetail defines model for SLOBudgetDetail.
 type SLOBudgetDetail struct {
-	ConsumedMinutes     float32 `json:"consumed_minutes"`
-	RemainingMinutes    float32 `json:"remaining_minutes"`
-	RemainingPercentage float32 `json:"remaining_percentage"`
-	TotalMinutes        float32 `json:"total_minutes"`
+	ConsumedMinutes     float64 `json:"consumed_minutes"`
+	RemainingMinutes    float64 `json:"remaining_minutes"`
+	RemainingPercentage float64 `json:"remaining_percentage"`
+	TotalMinutes        float64 `json:"total_minutes"`
 }
 
 // SLOCreate defines model for SLOCreate.
 type SLOCreate struct {
-	BudgetWarnPct           *float32 `json:"budget_warn_pct,omitempty"`
+	BudgetWarnPct           *float64 `json:"budget_warn_pct,omitempty"`
 	BurnRateAlertEnabled    *bool    `json:"burn_rate_alert_enabled,omitempty"`
-	BurnRateThreshold       *float32 `json:"burn_rate_threshold,omitempty"`
+	BurnRateThreshold       *float64 `json:"burn_rate_threshold,omitempty"`
 	BurnRateWindowMinutes   *int     `json:"burn_rate_window_minutes,omitempty"`
 	LatencyThresholdMs      *int     `json:"latency_threshold_ms,omitempty"`
 	NotifyOnBudgetExhausted *bool    `json:"notify_on_budget_exhausted,omitempty"`
 	NotifyOnBudgetWarn      *bool    `json:"notify_on_budget_warn,omitempty"`
 	SliType                 *string  `json:"sli_type,omitempty"`
-	TargetPercentage        *float32 `json:"target_percentage,omitempty"`
+	TargetPercentage        *float64 `json:"target_percentage,omitempty"`
 	WindowDays              *int     `json:"window_days,omitempty"`
 }
 
 // SLOResponse defines model for SLOResponse.
 type SLOResponse struct {
-	BudgetRemainingPct      *float32 `json:"budget_remaining_pct,omitempty"`
-	BudgetWarnPct           float32  `json:"budget_warn_pct"`
+	BudgetRemainingPct      *float64 `json:"budget_remaining_pct,omitempty"`
+	BudgetWarnPct           float64  `json:"budget_warn_pct"`
 	BurnRateAlertEnabled    bool     `json:"burn_rate_alert_enabled"`
-	BurnRateThreshold       float32  `json:"burn_rate_threshold"`
+	BurnRateThreshold       float64  `json:"burn_rate_threshold"`
 	BurnRateWindowMinutes   int      `json:"burn_rate_window_minutes"`
 	CheckId                 int      `json:"check_id"`
 	CreatedAt               *string  `json:"created_at,omitempty"`
-	CurrentBurnRate         *float32 `json:"current_burn_rate,omitempty"`
-	CurrentUptimePct        *float32 `json:"current_uptime_pct,omitempty"`
+	CurrentBurnRate         *float64 `json:"current_burn_rate,omitempty"`
+	CurrentUptimePct        *float64 `json:"current_uptime_pct,omitempty"`
 	Id                      int      `json:"id"`
 	IsActive                bool     `json:"is_active"`
 	LastComputedAt          *string  `json:"last_computed_at,omitempty"`
@@ -2489,7 +2489,7 @@ type SLOResponse struct {
 	NotifyOnBudgetExhausted bool     `json:"notify_on_budget_exhausted"`
 	NotifyOnBudgetWarn      bool     `json:"notify_on_budget_warn"`
 	SliType                 string   `json:"sli_type"`
-	TargetPercentage        float32  `json:"target_percentage"`
+	TargetPercentage        float64  `json:"target_percentage"`
 	UpdatedAt               *string  `json:"updated_at,omitempty"`
 	WindowDays              int      `json:"window_days"`
 }
@@ -2503,12 +2503,12 @@ type SLOStatusResponse struct {
 
 // SLOSummaryItem defines model for SLOSummaryItem.
 type SLOSummaryItem struct {
-	BudgetRemainingPct *float32 `json:"budget_remaining_pct,omitempty"`
+	BudgetRemainingPct *float64 `json:"budget_remaining_pct,omitempty"`
 	CheckId            int      `json:"check_id"`
 	CheckName          string   `json:"check_name"`
-	CurrentUptimePct   *float32 `json:"current_uptime_pct,omitempty"`
+	CurrentUptimePct   *float64 `json:"current_uptime_pct,omitempty"`
 	SloMet             bool     `json:"slo_met"`
-	TargetPercentage   *float32 `json:"target_percentage,omitempty"`
+	TargetPercentage   *float64 `json:"target_percentage,omitempty"`
 	WindowDays         *int     `json:"window_days,omitempty"`
 }
 
@@ -2519,15 +2519,15 @@ type SLOSummaryResponse struct {
 
 // SLOUpdate defines model for SLOUpdate.
 type SLOUpdate struct {
-	BudgetWarnPct           *float32 `json:"budget_warn_pct,omitempty"`
+	BudgetWarnPct           *float64 `json:"budget_warn_pct,omitempty"`
 	BurnRateAlertEnabled    *bool    `json:"burn_rate_alert_enabled,omitempty"`
-	BurnRateThreshold       *float32 `json:"burn_rate_threshold,omitempty"`
+	BurnRateThreshold       *float64 `json:"burn_rate_threshold,omitempty"`
 	BurnRateWindowMinutes   *int     `json:"burn_rate_window_minutes,omitempty"`
 	IsActive                *bool    `json:"is_active,omitempty"`
 	LatencyThresholdMs      *int     `json:"latency_threshold_ms,omitempty"`
 	NotifyOnBudgetExhausted *bool    `json:"notify_on_budget_exhausted,omitempty"`
 	NotifyOnBudgetWarn      *bool    `json:"notify_on_budget_warn,omitempty"`
-	TargetPercentage        *float32 `json:"target_percentage,omitempty"`
+	TargetPercentage        *float64 `json:"target_percentage,omitempty"`
 	WindowDays              *int     `json:"window_days,omitempty"`
 }
 

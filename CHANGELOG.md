@@ -6,6 +6,12 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.3]
+
+### Fixed
+- Numeric fields are now `float64` instead of `float32`. float32 truncated the
+  API's full-precision values (e.g. 14.4 -> 14.399999), which broke round-trips.
+
 ## [0.3.2]
 
 ### Fixed
