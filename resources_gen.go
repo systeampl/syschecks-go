@@ -416,13 +416,13 @@ func (r *Checks) GetSloSummary(ctx context.Context) (*models.SLOSummaryResponse,
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Checks) ListChecks(ctx context.Context, params *models.ListChecksParams) (json.RawMessage, error) {
+func (r *Checks) ListChecks(ctx context.Context, params *models.ListChecksParams) (*[]models.CheckResponse, error) {
 	resp, err := r.c.ListChecksWithResponse(ctx, params)
 	if err != nil {
 		return nil, err
 	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -2455,8 +2455,8 @@ func (r *Reports) ListReports(ctx context.Context) (*[]models.ReportResponse, er
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Reports) ListScheduledReports(ctx context.Context) (*[]models.ScheduledReportResponse, error) {
-	resp, err := r.c.ListScheduledReportsWithResponse(ctx)
+func (r *Reports) ListScheduledReports(ctx context.Context, params *models.ListScheduledReportsParams) (*[]models.ScheduledReportResponse, error) {
+	resp, err := r.c.ListScheduledReportsWithResponse(ctx, params)
 	if err != nil {
 		return nil, err
 	}

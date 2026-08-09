@@ -80,7 +80,9 @@ func TestUnexpectedStatusReturnsError(t *testing.T) {
 	}
 }
 
-func TestUntypedEndpointReturnsRawJSON(t *testing.T) {
+func TestTypedListChecksReturnsParsedModels(t *testing.T) {
+	// ListChecks gained a typed 200 response in the OpenAPI spec, so the facade
+	// now returns parsed models instead of raw JSON.
 	const payload = `[{"id":1,"name":"a"},{"id":2,"name":"b"}]`
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -89,16 +91,37 @@ func TestUntypedEndpointReturnsRawJSON(t *testing.T) {
 	defer srv.Close()
 
 	sc := mustClient(t, srv.URL)
-	raw, err := sc.Checks.ListChecks(context.Background(), nil)
+	checks, err := sc.Checks.ListChecks(context.Background(), nil)
 	if err != nil {
 		t.Fatalf("ListChecks: %v", err)
 	}
-	var out []map[string]any
+	if checks == nil || len(*checks) != 2 {
+		t.Fatalf("got %v checks, want 2 parsed CheckResponse items", checks)
+	}
+	if (*checks)[0].Id != 1 || (*checks)[1].Name != "b" {
+		t.Errorf("parsed models do not match payload: %+v", *checks)
+	}
+}
+
+func TestUntypedEndpointReturnsRawJSON(t *testing.T) {
+	const payload = `{"total":3,"open":2}`
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(payload))
+	}))
+	defer srv.Close()
+
+	sc := mustClient(t, srv.URL)
+	raw, err := sc.ActionItems.GetActionItemsSummary(context.Background(), 1)
+	if err != nil {
+		t.Fatalf("GetActionItemsSummary: %v", err)
+	}
+	var out map[string]any
 	if err := json.Unmarshal(raw, &out); err != nil {
 		t.Fatalf("raw payload is not valid JSON: %v", err)
 	}
-	if len(out) != 2 {
-		t.Errorf("got %d checks, want 2", len(out))
+	if out["total"] != float64(3) {
+		t.Errorf("raw payload mismatch: %v", out)
 	}
 }
 

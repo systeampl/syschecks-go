@@ -656,105 +656,109 @@ type CheckChannelAssignment struct {
 
 // CheckCreate defines model for CheckCreate.
 type CheckCreate struct {
-	AlertAfterFailures         *int                    `json:"alert_after_failures,omitempty"`
-	ApiScenarioSecrets         *map[string]interface{} `json:"api_scenario_secrets,omitempty"`
-	ApiScenarioSteps           *map[string]interface{} `json:"api_scenario_steps,omitempty"`
-	AssignedAgentId            *int                    `json:"assigned_agent_id,omitempty"`
-	AssignedAgentIds           *[]int                  `json:"assigned_agent_ids,omitempty"`
-	AuthBearerToken            *string                 `json:"auth_bearer_token,omitempty"`
-	AuthMethod                 *AuthMethod             `json:"auth_method,omitempty"`
-	AuthPassword               *string                 `json:"auth_password,omitempty"`
-	AuthUsername               *string                 `json:"auth_username,omitempty"`
-	CheckSourceCritical        *map[string]interface{} `json:"check_source_critical,omitempty"`
-	ContentMatchCaseSensitive  *bool                   `json:"content_match_case_sensitive,omitempty"`
-	ContentMatchEnabled        *bool                   `json:"content_match_enabled,omitempty"`
-	ContentMatchText           *string                 `json:"content_match_text,omitempty"`
-	ContentMatchType           *string                 `json:"content_match_type,omitempty"`
-	CronExpression             *string                 `json:"cron_expression,omitempty"`
-	CronTimezone               *string                 `json:"cron_timezone,omitempty"`
-	DbExpectedResult           *string                 `json:"db_expected_result,omitempty"`
-	DbHost                     *string                 `json:"db_host,omitempty"`
-	DbName                     *string                 `json:"db_name,omitempty"`
-	DbPassword                 *string                 `json:"db_password,omitempty"`
-	DbPort                     *int                    `json:"db_port,omitempty"`
-	DbQuery                    *string                 `json:"db_query,omitempty"`
-	DbSslEnabled               *bool                   `json:"db_ssl_enabled,omitempty"`
-	DbType                     *string                 `json:"db_type,omitempty"`
-	DbUsername                 *string                 `json:"db_username,omitempty"`
-	Description                *string                 `json:"description,omitempty"`
-	DnsDkimSelector            *string                 `json:"dns_dkim_selector,omitempty"`
-	DnsExpectedIps             *[]string               `json:"dns_expected_ips,omitempty"`
-	DnsExpectedValue           *string                 `json:"dns_expected_value,omitempty"`
-	DnsHijackAlertChannelIds   *string                 `json:"dns_hijack_alert_channel_ids,omitempty"`
-	DnsHijackAlertEnabled      *bool                   `json:"dns_hijack_alert_enabled,omitempty"`
-	DnsMultiRecordEnabled      *bool                   `json:"dns_multi_record_enabled,omitempty"`
-	DnsRecordType              *string                 `json:"dns_record_type,omitempty"`
-	DnsRecordsConfig           *map[string]interface{} `json:"dns_records_config,omitempty"`
-	DnsServer                  *string                 `json:"dns_server,omitempty"`
-	DnsSoaAlertOnChange        *bool                   `json:"dns_soa_alert_on_change,omitempty"`
-	DnsTxtMonitoringEnabled    *bool                   `json:"dns_txt_monitoring_enabled,omitempty"`
-	ExpectedStatusCodes        *[]int                  `json:"expected_status_codes,omitempty"`
-	FlapDetectionEnabled       *bool                   `json:"flap_detection_enabled,omitempty"`
-	FlapThreshold              *int                    `json:"flap_threshold,omitempty"`
-	FlapWindowMinutes          *int                    `json:"flap_window_minutes,omitempty"`
-	FtpPassive                 *bool                   `json:"ftp_passive,omitempty"`
-	FtpPassword                *string                 `json:"ftp_password,omitempty"`
-	FtpPath                    *string                 `json:"ftp_path,omitempty"`
-	FtpProtocol                *string                 `json:"ftp_protocol,omitempty"`
-	FtpUsername                *string                 `json:"ftp_username,omitempty"`
-	GeoMonitoringEnabled       *bool                   `json:"geo_monitoring_enabled,omitempty"`
-	GracePeriod                *int                    `json:"grace_period,omitempty"`
-	Host                       *string                 `json:"host,omitempty"`
-	HttpBody                   *string                 `json:"http_body,omitempty"`
-	HttpBodyType               *string                 `json:"http_body_type,omitempty"`
-	HttpFollowRedirects        *bool                   `json:"http_follow_redirects,omitempty"`
-	HttpFormCheckAfterLoginUrl *string                 `json:"http_form_check_after_login_url,omitempty"`
-	HttpFormLoginData          *map[string]interface{} `json:"http_form_login_data,omitempty"`
-	HttpFormLoginEnabled       *bool                   `json:"http_form_login_enabled,omitempty"`
-	HttpFormLoginSuccessText   *string                 `json:"http_form_login_success_text,omitempty"`
-	HttpFormLoginUrl           *string                 `json:"http_form_login_url,omitempty"`
-	HttpHeaders                *map[string]interface{} `json:"http_headers,omitempty"`
-	HttpMethod                 *string                 `json:"http_method,omitempty"`
-	Interval                   *int                    `json:"interval,omitempty"`
-	IsActive                   *bool                   `json:"is_active,omitempty"`
-	MailBlacklistServers       *string                 `json:"mail_blacklist_servers,omitempty"`
-	MailCheckBlacklist         *bool                   `json:"mail_check_blacklist,omitempty"`
-	MailCheckDkim              *bool                   `json:"mail_check_dkim,omitempty"`
-	MailCheckDmarc             *bool                   `json:"mail_check_dmarc,omitempty"`
-	MailCheckPtr               *bool                   `json:"mail_check_ptr,omitempty"`
-	MailCheckSpf               *bool                   `json:"mail_check_spf,omitempty"`
-	MailDkimSelectors          *string                 `json:"mail_dkim_selectors,omitempty"`
-	MailDomain                 *string                 `json:"mail_domain,omitempty"`
-	MailImapEnabled            *bool                   `json:"mail_imap_enabled,omitempty"`
-	MailImapPort               *int                    `json:"mail_imap_port,omitempty"`
-	MailImapSsl                *bool                   `json:"mail_imap_ssl,omitempty"`
-	MailPop3Enabled            *bool                   `json:"mail_pop3_enabled,omitempty"`
-	MailPop3Port               *int                    `json:"mail_pop3_port,omitempty"`
-	MailPop3Ssl                *bool                   `json:"mail_pop3_ssl,omitempty"`
-	MailSmtpEnabled            *bool                   `json:"mail_smtp_enabled,omitempty"`
-	MailSmtpOpenRelay          *bool                   `json:"mail_smtp_open_relay,omitempty"`
-	MailSmtpPort               *int                    `json:"mail_smtp_port,omitempty"`
-	MailSmtpStarttls           *bool                   `json:"mail_smtp_starttls,omitempty"`
-	Name                       string                  `json:"name"`
-	OidcConfig                 *map[string]interface{} `json:"oidc_config,omitempty"`
-	OwnerUserId                *int                    `json:"owner_user_id,omitempty"`
-	PagespeedBudgetLoadMs      *int                    `json:"pagespeed_budget_load_ms,omitempty"`
-	PagespeedBudgetScore       *int                    `json:"pagespeed_budget_score,omitempty"`
-	PagespeedBudgetSizeKb      *int                    `json:"pagespeed_budget_size_kb,omitempty"`
-	PagespeedEnabled           *bool                   `json:"pagespeed_enabled,omitempty"`
-	PagespeedExcludedLocations *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
-	PagespeedInterval          *int                    `json:"pagespeed_interval,omitempty"`
-	PingCount                  *int                    `json:"ping_count,omitempty"`
-	Port                       *int                    `json:"port,omitempty"`
-	ProjectId                  int                     `json:"project_id"`
-	ResponseAssertions         *[]interface{}          `json:"response_assertions,omitempty"`
-	RunbookUrl                 *string                 `json:"runbook_url,omitempty"`
-	ScheduleType               *ScheduleType           `json:"schedule_type,omitempty"`
-	SslVerify                  *bool                   `json:"ssl_verify,omitempty"`
-	Timeout                    *int                    `json:"timeout,omitempty"`
-	TracerouteOnTimeout        *bool                   `json:"traceroute_on_timeout,omitempty"`
-	Type                       *string                 `json:"type,omitempty"`
-	Url                        *string                 `json:"url,omitempty"`
+	AlertAfterFailures           *int                    `json:"alert_after_failures,omitempty"`
+	ApiScenarioSecrets           *map[string]interface{} `json:"api_scenario_secrets,omitempty"`
+	ApiScenarioSteps             *map[string]interface{} `json:"api_scenario_steps,omitempty"`
+	AssignedAgentId              *int                    `json:"assigned_agent_id,omitempty"`
+	AssignedAgentIds             *[]int                  `json:"assigned_agent_ids,omitempty"`
+	AuthBearerToken              *string                 `json:"auth_bearer_token,omitempty"`
+	AuthMethod                   *AuthMethod             `json:"auth_method,omitempty"`
+	AuthPassword                 *string                 `json:"auth_password,omitempty"`
+	AuthUsername                 *string                 `json:"auth_username,omitempty"`
+	CheckSourceCritical          *map[string]interface{} `json:"check_source_critical,omitempty"`
+	ContentChangeEnabled         *bool                   `json:"content_change_enabled,omitempty"`
+	ContentChangeSeverity        *string                 `json:"content_change_severity,omitempty"`
+	ContentIgnorePatterns        *[]string               `json:"content_ignore_patterns,omitempty"`
+	ContentMatchCaseSensitive    *bool                   `json:"content_match_case_sensitive,omitempty"`
+	ContentMatchEnabled          *bool                   `json:"content_match_enabled,omitempty"`
+	ContentMatchText             *string                 `json:"content_match_text,omitempty"`
+	ContentMatchType             *string                 `json:"content_match_type,omitempty"`
+	CronExpression               *string                 `json:"cron_expression,omitempty"`
+	CronTimezone                 *string                 `json:"cron_timezone,omitempty"`
+	DbExpectedResult             *string                 `json:"db_expected_result,omitempty"`
+	DbHost                       *string                 `json:"db_host,omitempty"`
+	DbName                       *string                 `json:"db_name,omitempty"`
+	DbPassword                   *string                 `json:"db_password,omitempty"`
+	DbPort                       *int                    `json:"db_port,omitempty"`
+	DbQuery                      *string                 `json:"db_query,omitempty"`
+	DbSslEnabled                 *bool                   `json:"db_ssl_enabled,omitempty"`
+	DbType                       *string                 `json:"db_type,omitempty"`
+	DbUsername                   *string                 `json:"db_username,omitempty"`
+	Description                  *string                 `json:"description,omitempty"`
+	DnsDkimSelector              *string                 `json:"dns_dkim_selector,omitempty"`
+	DnsExpectedIps               *[]string               `json:"dns_expected_ips,omitempty"`
+	DnsExpectedValue             *string                 `json:"dns_expected_value,omitempty"`
+	DnsHijackAlertChannelIds     *string                 `json:"dns_hijack_alert_channel_ids,omitempty"`
+	DnsHijackAlertEnabled        *bool                   `json:"dns_hijack_alert_enabled,omitempty"`
+	DnsMultiRecordEnabled        *bool                   `json:"dns_multi_record_enabled,omitempty"`
+	DnsRecordType                *string                 `json:"dns_record_type,omitempty"`
+	DnsRecordsConfig             *map[string]interface{} `json:"dns_records_config,omitempty"`
+	DnsServer                    *string                 `json:"dns_server,omitempty"`
+	DnsSoaAlertOnChange          *bool                   `json:"dns_soa_alert_on_change,omitempty"`
+	DnsTxtMonitoringEnabled      *bool                   `json:"dns_txt_monitoring_enabled,omitempty"`
+	ExpectedStatusCodes          *[]int                  `json:"expected_status_codes,omitempty"`
+	FlapDetectionEnabled         *bool                   `json:"flap_detection_enabled,omitempty"`
+	FlapThreshold                *int                    `json:"flap_threshold,omitempty"`
+	FlapWindowMinutes            *int                    `json:"flap_window_minutes,omitempty"`
+	FtpPassive                   *bool                   `json:"ftp_passive,omitempty"`
+	FtpPassword                  *string                 `json:"ftp_password,omitempty"`
+	FtpPath                      *string                 `json:"ftp_path,omitempty"`
+	FtpProtocol                  *string                 `json:"ftp_protocol,omitempty"`
+	FtpUsername                  *string                 `json:"ftp_username,omitempty"`
+	GeoContentConsistencyEnabled *bool                   `json:"geo_content_consistency_enabled,omitempty"`
+	GeoMonitoringEnabled         *bool                   `json:"geo_monitoring_enabled,omitempty"`
+	GracePeriod                  *int                    `json:"grace_period,omitempty"`
+	Host                         *string                 `json:"host,omitempty"`
+	HttpBody                     *string                 `json:"http_body,omitempty"`
+	HttpBodyType                 *string                 `json:"http_body_type,omitempty"`
+	HttpFollowRedirects          *bool                   `json:"http_follow_redirects,omitempty"`
+	HttpFormCheckAfterLoginUrl   *string                 `json:"http_form_check_after_login_url,omitempty"`
+	HttpFormLoginData            *map[string]interface{} `json:"http_form_login_data,omitempty"`
+	HttpFormLoginEnabled         *bool                   `json:"http_form_login_enabled,omitempty"`
+	HttpFormLoginSuccessText     *string                 `json:"http_form_login_success_text,omitempty"`
+	HttpFormLoginUrl             *string                 `json:"http_form_login_url,omitempty"`
+	HttpHeaders                  *map[string]interface{} `json:"http_headers,omitempty"`
+	HttpMethod                   *string                 `json:"http_method,omitempty"`
+	Interval                     *int                    `json:"interval,omitempty"`
+	IsActive                     *bool                   `json:"is_active,omitempty"`
+	MailBlacklistServers         *string                 `json:"mail_blacklist_servers,omitempty"`
+	MailCheckBlacklist           *bool                   `json:"mail_check_blacklist,omitempty"`
+	MailCheckDkim                *bool                   `json:"mail_check_dkim,omitempty"`
+	MailCheckDmarc               *bool                   `json:"mail_check_dmarc,omitempty"`
+	MailCheckPtr                 *bool                   `json:"mail_check_ptr,omitempty"`
+	MailCheckSpf                 *bool                   `json:"mail_check_spf,omitempty"`
+	MailDkimSelectors            *string                 `json:"mail_dkim_selectors,omitempty"`
+	MailDomain                   *string                 `json:"mail_domain,omitempty"`
+	MailImapEnabled              *bool                   `json:"mail_imap_enabled,omitempty"`
+	MailImapPort                 *int                    `json:"mail_imap_port,omitempty"`
+	MailImapSsl                  *bool                   `json:"mail_imap_ssl,omitempty"`
+	MailPop3Enabled              *bool                   `json:"mail_pop3_enabled,omitempty"`
+	MailPop3Port                 *int                    `json:"mail_pop3_port,omitempty"`
+	MailPop3Ssl                  *bool                   `json:"mail_pop3_ssl,omitempty"`
+	MailSmtpEnabled              *bool                   `json:"mail_smtp_enabled,omitempty"`
+	MailSmtpOpenRelay            *bool                   `json:"mail_smtp_open_relay,omitempty"`
+	MailSmtpPort                 *int                    `json:"mail_smtp_port,omitempty"`
+	MailSmtpStarttls             *bool                   `json:"mail_smtp_starttls,omitempty"`
+	Name                         string                  `json:"name"`
+	OidcConfig                   *map[string]interface{} `json:"oidc_config,omitempty"`
+	OwnerUserId                  *int                    `json:"owner_user_id,omitempty"`
+	PagespeedBudgetLoadMs        *int                    `json:"pagespeed_budget_load_ms,omitempty"`
+	PagespeedBudgetScore         *int                    `json:"pagespeed_budget_score,omitempty"`
+	PagespeedBudgetSizeKb        *int                    `json:"pagespeed_budget_size_kb,omitempty"`
+	PagespeedEnabled             *bool                   `json:"pagespeed_enabled,omitempty"`
+	PagespeedExcludedLocations   *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
+	PagespeedInterval            *int                    `json:"pagespeed_interval,omitempty"`
+	PingCount                    *int                    `json:"ping_count,omitempty"`
+	Port                         *int                    `json:"port,omitempty"`
+	ProjectId                    int                     `json:"project_id"`
+	ResponseAssertions           *[]interface{}          `json:"response_assertions,omitempty"`
+	RunbookUrl                   *string                 `json:"runbook_url,omitempty"`
+	ScheduleType                 *ScheduleType           `json:"schedule_type,omitempty"`
+	SslVerify                    *bool                   `json:"ssl_verify,omitempty"`
+	Timeout                      *int                    `json:"timeout,omitempty"`
+	TracerouteOnTimeout          *bool                   `json:"traceroute_on_timeout,omitempty"`
+	Type                         *string                 `json:"type,omitempty"`
+	Url                          *string                 `json:"url,omitempty"`
 }
 
 // CheckLogPaginatedResponse Paginated response for check logs with infinite scroll support.
@@ -791,171 +795,174 @@ type CheckPreferencesUpdate struct {
 
 // CheckResponse defines model for CheckResponse.
 type CheckResponse struct {
-	AgentLocationStatuses      *map[string]interface{} `json:"agent_location_statuses,omitempty"`
-	AlertAfterFailures         *int                    `json:"alert_after_failures,omitempty"`
-	ApiScenarioSecretKeys      *[]string               `json:"api_scenario_secret_keys,omitempty"`
-	ApiScenarioSecrets         *map[string]interface{} `json:"api_scenario_secrets,omitempty"`
-	ApiScenarioSteps           *map[string]interface{} `json:"api_scenario_steps,omitempty"`
-	AssignedAgentId            *int                    `json:"assigned_agent_id,omitempty"`
-	AssignedAgentIds           *[]int                  `json:"assigned_agent_ids,omitempty"`
-	AssignedAgentMode          *string                 `json:"assigned_agent_mode,omitempty"`
-	AssignedAgentName          *string                 `json:"assigned_agent_name,omitempty"`
-	AuthBearerToken            *string                 `json:"auth_bearer_token,omitempty"`
-	AuthMethod                 *AuthMethod             `json:"auth_method,omitempty"`
-	AuthPassword               *string                 `json:"auth_password,omitempty"`
-	AuthUsername               *string                 `json:"auth_username,omitempty"`
-	CheckSourceCritical        *map[string]interface{} `json:"check_source_critical,omitempty"`
-	ContentMatchCaseSensitive  *bool                   `json:"content_match_case_sensitive,omitempty"`
-	ContentMatchEnabled        *bool                   `json:"content_match_enabled,omitempty"`
-	ContentMatchText           *string                 `json:"content_match_text,omitempty"`
-	ContentMatchType           *string                 `json:"content_match_type,omitempty"`
-	CreatedAt                  string                  `json:"created_at"`
-	CronExpression             *string                 `json:"cron_expression,omitempty"`
-	CronTimezone               *string                 `json:"cron_timezone,omitempty"`
-	CurrentRunId               *string                 `json:"current_run_id,omitempty"`
-	DbExpectedResult           *string                 `json:"db_expected_result,omitempty"`
-	DbHost                     *string                 `json:"db_host,omitempty"`
-	DbName                     *string                 `json:"db_name,omitempty"`
-	DbPassword                 *string                 `json:"db_password,omitempty"`
-	DbPort                     *int                    `json:"db_port,omitempty"`
-	DbQuery                    *string                 `json:"db_query,omitempty"`
-	DbSslEnabled               *bool                   `json:"db_ssl_enabled,omitempty"`
-	DbType                     *string                 `json:"db_type,omitempty"`
-	DbUsername                 *string                 `json:"db_username,omitempty"`
-	Description                *string                 `json:"description,omitempty"`
-	DnsApprovedSnapshot        *map[string]interface{} `json:"dns_approved_snapshot,omitempty"`
-	DnsChangeAlertChannelIds   *string                 `json:"dns_change_alert_channel_ids,omitempty"`
-	DnsChangeDetectionEnabled  *bool                   `json:"dns_change_detection_enabled,omitempty"`
-	DnsDkimRecord              *string                 `json:"dns_dkim_record,omitempty"`
-	DnsDkimSelector            *string                 `json:"dns_dkim_selector,omitempty"`
-	DnsDkimValid               *bool                   `json:"dns_dkim_valid,omitempty"`
-	DnsDmarcPolicy             *string                 `json:"dns_dmarc_policy,omitempty"`
-	DnsDmarcRecord             *string                 `json:"dns_dmarc_record,omitempty"`
-	DnsDnssecEnabled           *bool                   `json:"dns_dnssec_enabled,omitempty"`
-	DnsExpectedIps             *[]string               `json:"dns_expected_ips,omitempty"`
-	DnsExpectedValue           *string                 `json:"dns_expected_value,omitempty"`
-	DnsHijackAlertChannelIds   *string                 `json:"dns_hijack_alert_channel_ids,omitempty"`
-	DnsHijackAlertEnabled      *bool                   `json:"dns_hijack_alert_enabled,omitempty"`
-	DnsMultiRecordEnabled      *bool                   `json:"dns_multi_record_enabled,omitempty"`
-	DnsRecordType              *string                 `json:"dns_record_type,omitempty"`
-	DnsRecordsConfig           *map[string]interface{} `json:"dns_records_config,omitempty"`
-	DnsRecordsResults          *map[string]interface{} `json:"dns_records_results,omitempty"`
-	DnsServer                  *string                 `json:"dns_server,omitempty"`
-	DnsSoaAlertOnChange        *bool                   `json:"dns_soa_alert_on_change,omitempty"`
-	DnsSoaExpire               *int                    `json:"dns_soa_expire,omitempty"`
-	DnsSoaPrimaryNs            *string                 `json:"dns_soa_primary_ns,omitempty"`
-	DnsSoaRefresh              *int                    `json:"dns_soa_refresh,omitempty"`
-	DnsSoaRetry                *int                    `json:"dns_soa_retry,omitempty"`
-	DnsSoaSerial               *int                    `json:"dns_soa_serial,omitempty"`
-	DnsSpfRecord               *string                 `json:"dns_spf_record,omitempty"`
-	DnsSpfValid                *bool                   `json:"dns_spf_valid,omitempty"`
-	DnsTxtMonitoringEnabled    *bool                   `json:"dns_txt_monitoring_enabled,omitempty"`
-	DomainAlertChannelIds      *string                 `json:"domain_alert_channel_ids,omitempty"`
-	DomainAlertDays            *string                 `json:"domain_alert_days,omitempty"`
-	DomainAlertEnabled         *bool                   `json:"domain_alert_enabled,omitempty"`
-	DomainExpiry               *string                 `json:"domain_expiry,omitempty"`
-	DomainRegistrar            *string                 `json:"domain_registrar,omitempty"`
-	EscalationPolicyId         *int                    `json:"escalation_policy_id,omitempty"`
-	ExpectedStatusCodes        *[]int                  `json:"expected_status_codes,omitempty"`
-	FlapDetectionEnabled       *bool                   `json:"flap_detection_enabled,omitempty"`
-	FlapThreshold              *int                    `json:"flap_threshold,omitempty"`
-	FlapWindowMinutes          *int                    `json:"flap_window_minutes,omitempty"`
-	FtpPassive                 *bool                   `json:"ftp_passive,omitempty"`
-	FtpPassword                *string                 `json:"ftp_password,omitempty"`
-	FtpPath                    *string                 `json:"ftp_path,omitempty"`
-	FtpProtocol                *string                 `json:"ftp_protocol,omitempty"`
-	FtpUsername                *string                 `json:"ftp_username,omitempty"`
-	GeoExcludedLocations       *[]int                  `json:"geo_excluded_locations,omitempty"`
-	GeoMonitoringEnabled       *bool                   `json:"geo_monitoring_enabled,omitempty"`
-	GracePeriod                *int                    `json:"grace_period,omitempty"`
-	Host                       *string                 `json:"host,omitempty"`
-	HttpBody                   *string                 `json:"http_body,omitempty"`
-	HttpBodyType               *string                 `json:"http_body_type,omitempty"`
-	HttpFollowRedirects        *bool                   `json:"http_follow_redirects,omitempty"`
-	HttpFormCheckAfterLoginUrl *string                 `json:"http_form_check_after_login_url,omitempty"`
-	HttpFormLoginData          *map[string]interface{} `json:"http_form_login_data,omitempty"`
-	HttpFormLoginEnabled       *bool                   `json:"http_form_login_enabled,omitempty"`
-	HttpFormLoginSuccessText   *string                 `json:"http_form_login_success_text,omitempty"`
-	HttpFormLoginUrl           *string                 `json:"http_form_login_url,omitempty"`
-	HttpHeaders                *map[string]interface{} `json:"http_headers,omitempty"`
-	HttpMethod                 *string                 `json:"http_method,omitempty"`
-	Id                         int                     `json:"id"`
-	Interval                   *int                    `json:"interval,omitempty"`
-	IsActive                   *bool                   `json:"is_active,omitempty"`
-	LastDuration               *int                    `json:"last_duration,omitempty"`
-	LastPing                   *string                 `json:"last_ping,omitempty"`
-	LastStart                  *string                 `json:"last_start,omitempty"`
-	MailBlacklistServers       *string                 `json:"mail_blacklist_servers,omitempty"`
-	MailCheckBlacklist         *bool                   `json:"mail_check_blacklist,omitempty"`
-	MailCheckDkim              *bool                   `json:"mail_check_dkim,omitempty"`
-	MailCheckDmarc             *bool                   `json:"mail_check_dmarc,omitempty"`
-	MailCheckPtr               *bool                   `json:"mail_check_ptr,omitempty"`
-	MailCheckSpf               *bool                   `json:"mail_check_spf,omitempty"`
-	MailDkimSelectors          *string                 `json:"mail_dkim_selectors,omitempty"`
-	MailDomain                 *string                 `json:"mail_domain,omitempty"`
-	MailGrade                  *string                 `json:"mail_grade,omitempty"`
-	MailImapEnabled            *bool                   `json:"mail_imap_enabled,omitempty"`
-	MailImapPort               *int                    `json:"mail_imap_port,omitempty"`
-	MailImapSsl                *bool                   `json:"mail_imap_ssl,omitempty"`
-	MailPop3Enabled            *bool                   `json:"mail_pop3_enabled,omitempty"`
-	MailPop3Port               *int                    `json:"mail_pop3_port,omitempty"`
-	MailPop3Ssl                *bool                   `json:"mail_pop3_ssl,omitempty"`
-	MailResults                *map[string]interface{} `json:"mail_results,omitempty"`
-	MailScore                  *int                    `json:"mail_score,omitempty"`
-	MailSmtpEnabled            *bool                   `json:"mail_smtp_enabled,omitempty"`
-	MailSmtpOpenRelay          *bool                   `json:"mail_smtp_open_relay,omitempty"`
-	MailSmtpPort               *int                    `json:"mail_smtp_port,omitempty"`
-	MailSmtpStarttls           *bool                   `json:"mail_smtp_starttls,omitempty"`
-	Name                       string                  `json:"name"`
-	OidcConfig                 *map[string]interface{} `json:"oidc_config,omitempty"`
-	OidcRealmStatuses          *map[string]interface{} `json:"oidc_realm_statuses,omitempty"`
-	OrganizationId             *int                    `json:"organization_id,omitempty"`
-	OrganizationName           *string                 `json:"organization_name,omitempty"`
-	OwnerEmail                 *string                 `json:"owner_email,omitempty"`
-	PagespeedBudgetLoadMs      *int                    `json:"pagespeed_budget_load_ms,omitempty"`
-	PagespeedBudgetScore       *int                    `json:"pagespeed_budget_score,omitempty"`
-	PagespeedBudgetSizeKb      *int                    `json:"pagespeed_budget_size_kb,omitempty"`
-	PagespeedEnabled           *bool                   `json:"pagespeed_enabled,omitempty"`
-	PagespeedExcludedLocations *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
-	PagespeedGrade             *string                 `json:"pagespeed_grade,omitempty"`
-	PagespeedInterval          *int                    `json:"pagespeed_interval,omitempty"`
-	PagespeedResults           *map[string]interface{} `json:"pagespeed_results,omitempty"`
-	PagespeedScore             *int                    `json:"pagespeed_score,omitempty"`
-	PingCount                  *int                    `json:"ping_count,omitempty"`
-	Port                       *int                    `json:"port,omitempty"`
-	ProjectId                  *int                    `json:"project_id,omitempty"`
-	ProjectName                *string                 `json:"project_name,omitempty"`
-	ResponseAssertions         *[]interface{}          `json:"response_assertions,omitempty"`
-	ResponseTime               *int                    `json:"response_time,omitempty"`
-	RunbookUrl                 *string                 `json:"runbook_url,omitempty"`
-	ScheduleType               *ScheduleType           `json:"schedule_type,omitempty"`
-	SecurityHeadersGrade       *string                 `json:"security_headers_grade,omitempty"`
-	SecurityHeadersScore       *int                    `json:"security_headers_score,omitempty"`
-	SslAlertChannelIds         *string                 `json:"ssl_alert_channel_ids,omitempty"`
-	SslAlertDays               *string                 `json:"ssl_alert_days,omitempty"`
-	SslAlertEnabled            *bool                   `json:"ssl_alert_enabled,omitempty"`
-	SslCaaHasRecord            *bool                   `json:"ssl_caa_has_record,omitempty"`
-	SslCaaRecords              *string                 `json:"ssl_caa_records,omitempty"`
-	SslCaaStatus               *string                 `json:"ssl_caa_status,omitempty"`
-	SslCaaValid                *bool                   `json:"ssl_caa_valid,omitempty"`
-	SslChainError              *string                 `json:"ssl_chain_error,omitempty"`
-	SslChainValid              *bool                   `json:"ssl_chain_valid,omitempty"`
-	SslCipherStrength          *int                    `json:"ssl_cipher_strength,omitempty"`
-	SslCipherSuite             *string                 `json:"ssl_cipher_suite,omitempty"`
-	SslExpiry                  *string                 `json:"ssl_expiry,omitempty"`
-	SslHstsEnabled             *bool                   `json:"ssl_hsts_enabled,omitempty"`
-	SslHstsMaxAge              *int                    `json:"ssl_hsts_max_age,omitempty"`
-	SslIssuer                  *string                 `json:"ssl_issuer,omitempty"`
-	SslTlsVersion              *string                 `json:"ssl_tls_version,omitempty"`
-	SslVerify                  *bool                   `json:"ssl_verify,omitempty"`
-	Status                     CheckStatus             `json:"status"`
-	Timeout                    *int                    `json:"timeout,omitempty"`
-	TracerouteOnTimeout        *bool                   `json:"traceroute_on_timeout,omitempty"`
-	Type                       *string                 `json:"type,omitempty"`
-	UpdatedAt                  string                  `json:"updated_at"`
-	Url                        *string                 `json:"url,omitempty"`
-	UserId                     *int                    `json:"user_id,omitempty"`
-	Uuid                       string                  `json:"uuid"`
+	AgentLocationStatuses        *map[string]interface{} `json:"agent_location_statuses,omitempty"`
+	AlertAfterFailures           *int                    `json:"alert_after_failures,omitempty"`
+	ApiScenarioSecretKeys        *[]string               `json:"api_scenario_secret_keys,omitempty"`
+	ApiScenarioSecrets           *map[string]interface{} `json:"api_scenario_secrets,omitempty"`
+	ApiScenarioSteps             *map[string]interface{} `json:"api_scenario_steps,omitempty"`
+	AssignedAgentId              *int                    `json:"assigned_agent_id,omitempty"`
+	AssignedAgentIds             *[]int                  `json:"assigned_agent_ids,omitempty"`
+	AssignedAgentMode            *string                 `json:"assigned_agent_mode,omitempty"`
+	AssignedAgentName            *string                 `json:"assigned_agent_name,omitempty"`
+	AuthBearerToken              *string                 `json:"auth_bearer_token,omitempty"`
+	AuthMethod                   *AuthMethod             `json:"auth_method,omitempty"`
+	AuthPassword                 *string                 `json:"auth_password,omitempty"`
+	AuthUsername                 *string                 `json:"auth_username,omitempty"`
+	CheckSourceCritical          *map[string]interface{} `json:"check_source_critical,omitempty"`
+	ContentChangeEnabled         *bool                   `json:"content_change_enabled,omitempty"`
+	ContentChangeSeverity        *string                 `json:"content_change_severity,omitempty"`
+	ContentIgnorePatterns        *[]string               `json:"content_ignore_patterns,omitempty"`
+	ContentMatchCaseSensitive    *bool                   `json:"content_match_case_sensitive,omitempty"`
+	ContentMatchEnabled          *bool                   `json:"content_match_enabled,omitempty"`
+	ContentMatchText             *string                 `json:"content_match_text,omitempty"`
+	ContentMatchType             *string                 `json:"content_match_type,omitempty"`
+	CreatedAt                    string                  `json:"created_at"`
+	CronExpression               *string                 `json:"cron_expression,omitempty"`
+	CronTimezone                 *string                 `json:"cron_timezone,omitempty"`
+	CurrentRunId                 *string                 `json:"current_run_id,omitempty"`
+	DbExpectedResult             *string                 `json:"db_expected_result,omitempty"`
+	DbHost                       *string                 `json:"db_host,omitempty"`
+	DbName                       *string                 `json:"db_name,omitempty"`
+	DbPassword                   *string                 `json:"db_password,omitempty"`
+	DbPort                       *int                    `json:"db_port,omitempty"`
+	DbQuery                      *string                 `json:"db_query,omitempty"`
+	DbSslEnabled                 *bool                   `json:"db_ssl_enabled,omitempty"`
+	DbType                       *string                 `json:"db_type,omitempty"`
+	DbUsername                   *string                 `json:"db_username,omitempty"`
+	Description                  *string                 `json:"description,omitempty"`
+	DnsApprovedSnapshot          *map[string]interface{} `json:"dns_approved_snapshot,omitempty"`
+	DnsChangeAlertChannelIds     *string                 `json:"dns_change_alert_channel_ids,omitempty"`
+	DnsChangeDetectionEnabled    *bool                   `json:"dns_change_detection_enabled,omitempty"`
+	DnsDkimRecord                *string                 `json:"dns_dkim_record,omitempty"`
+	DnsDkimSelector              *string                 `json:"dns_dkim_selector,omitempty"`
+	DnsDkimValid                 *bool                   `json:"dns_dkim_valid,omitempty"`
+	DnsDmarcPolicy               *string                 `json:"dns_dmarc_policy,omitempty"`
+	DnsDmarcRecord               *string                 `json:"dns_dmarc_record,omitempty"`
+	DnsDnssecEnabled             *bool                   `json:"dns_dnssec_enabled,omitempty"`
+	DnsExpectedIps               *[]string               `json:"dns_expected_ips,omitempty"`
+	DnsExpectedValue             *string                 `json:"dns_expected_value,omitempty"`
+	DnsHijackAlertChannelIds     *string                 `json:"dns_hijack_alert_channel_ids,omitempty"`
+	DnsHijackAlertEnabled        *bool                   `json:"dns_hijack_alert_enabled,omitempty"`
+	DnsMultiRecordEnabled        *bool                   `json:"dns_multi_record_enabled,omitempty"`
+	DnsRecordType                *string                 `json:"dns_record_type,omitempty"`
+	DnsRecordsConfig             *map[string]interface{} `json:"dns_records_config,omitempty"`
+	DnsRecordsResults            *map[string]interface{} `json:"dns_records_results,omitempty"`
+	DnsServer                    *string                 `json:"dns_server,omitempty"`
+	DnsSoaAlertOnChange          *bool                   `json:"dns_soa_alert_on_change,omitempty"`
+	DnsSoaExpire                 *int                    `json:"dns_soa_expire,omitempty"`
+	DnsSoaPrimaryNs              *string                 `json:"dns_soa_primary_ns,omitempty"`
+	DnsSoaRefresh                *int                    `json:"dns_soa_refresh,omitempty"`
+	DnsSoaRetry                  *int                    `json:"dns_soa_retry,omitempty"`
+	DnsSoaSerial                 *int                    `json:"dns_soa_serial,omitempty"`
+	DnsSpfRecord                 *string                 `json:"dns_spf_record,omitempty"`
+	DnsSpfValid                  *bool                   `json:"dns_spf_valid,omitempty"`
+	DnsTxtMonitoringEnabled      *bool                   `json:"dns_txt_monitoring_enabled,omitempty"`
+	DomainAlertChannelIds        *string                 `json:"domain_alert_channel_ids,omitempty"`
+	DomainAlertDays              *string                 `json:"domain_alert_days,omitempty"`
+	DomainAlertEnabled           *bool                   `json:"domain_alert_enabled,omitempty"`
+	DomainExpiry                 *string                 `json:"domain_expiry,omitempty"`
+	DomainRegistrar              *string                 `json:"domain_registrar,omitempty"`
+	EscalationPolicyId           *int                    `json:"escalation_policy_id,omitempty"`
+	ExpectedStatusCodes          *[]int                  `json:"expected_status_codes,omitempty"`
+	FlapDetectionEnabled         *bool                   `json:"flap_detection_enabled,omitempty"`
+	FlapThreshold                *int                    `json:"flap_threshold,omitempty"`
+	FlapWindowMinutes            *int                    `json:"flap_window_minutes,omitempty"`
+	FtpPassive                   *bool                   `json:"ftp_passive,omitempty"`
+	FtpPassword                  *string                 `json:"ftp_password,omitempty"`
+	FtpPath                      *string                 `json:"ftp_path,omitempty"`
+	FtpProtocol                  *string                 `json:"ftp_protocol,omitempty"`
+	FtpUsername                  *string                 `json:"ftp_username,omitempty"`
+	GeoContentConsistencyEnabled *bool                   `json:"geo_content_consistency_enabled,omitempty"`
+	GeoExcludedLocations         *[]int                  `json:"geo_excluded_locations,omitempty"`
+	GeoMonitoringEnabled         *bool                   `json:"geo_monitoring_enabled,omitempty"`
+	GracePeriod                  *int                    `json:"grace_period,omitempty"`
+	Host                         *string                 `json:"host,omitempty"`
+	HttpBody                     *string                 `json:"http_body,omitempty"`
+	HttpBodyType                 *string                 `json:"http_body_type,omitempty"`
+	HttpFollowRedirects          *bool                   `json:"http_follow_redirects,omitempty"`
+	HttpFormCheckAfterLoginUrl   *string                 `json:"http_form_check_after_login_url,omitempty"`
+	HttpFormLoginEnabled         *bool                   `json:"http_form_login_enabled,omitempty"`
+	HttpFormLoginSuccessText     *string                 `json:"http_form_login_success_text,omitempty"`
+	HttpFormLoginUrl             *string                 `json:"http_form_login_url,omitempty"`
+	HttpHeaders                  *map[string]interface{} `json:"http_headers,omitempty"`
+	HttpMethod                   *string                 `json:"http_method,omitempty"`
+	Id                           int                     `json:"id"`
+	Interval                     *int                    `json:"interval,omitempty"`
+	IsActive                     *bool                   `json:"is_active,omitempty"`
+	LastDuration                 *int                    `json:"last_duration,omitempty"`
+	LastPing                     *string                 `json:"last_ping,omitempty"`
+	LastStart                    *string                 `json:"last_start,omitempty"`
+	MailBlacklistServers         *string                 `json:"mail_blacklist_servers,omitempty"`
+	MailCheckBlacklist           *bool                   `json:"mail_check_blacklist,omitempty"`
+	MailCheckDkim                *bool                   `json:"mail_check_dkim,omitempty"`
+	MailCheckDmarc               *bool                   `json:"mail_check_dmarc,omitempty"`
+	MailCheckPtr                 *bool                   `json:"mail_check_ptr,omitempty"`
+	MailCheckSpf                 *bool                   `json:"mail_check_spf,omitempty"`
+	MailDkimSelectors            *string                 `json:"mail_dkim_selectors,omitempty"`
+	MailDomain                   *string                 `json:"mail_domain,omitempty"`
+	MailGrade                    *string                 `json:"mail_grade,omitempty"`
+	MailImapEnabled              *bool                   `json:"mail_imap_enabled,omitempty"`
+	MailImapPort                 *int                    `json:"mail_imap_port,omitempty"`
+	MailImapSsl                  *bool                   `json:"mail_imap_ssl,omitempty"`
+	MailPop3Enabled              *bool                   `json:"mail_pop3_enabled,omitempty"`
+	MailPop3Port                 *int                    `json:"mail_pop3_port,omitempty"`
+	MailPop3Ssl                  *bool                   `json:"mail_pop3_ssl,omitempty"`
+	MailResults                  *map[string]interface{} `json:"mail_results,omitempty"`
+	MailScore                    *int                    `json:"mail_score,omitempty"`
+	MailSmtpEnabled              *bool                   `json:"mail_smtp_enabled,omitempty"`
+	MailSmtpOpenRelay            *bool                   `json:"mail_smtp_open_relay,omitempty"`
+	MailSmtpPort                 *int                    `json:"mail_smtp_port,omitempty"`
+	MailSmtpStarttls             *bool                   `json:"mail_smtp_starttls,omitempty"`
+	Name                         string                  `json:"name"`
+	OidcConfig                   *map[string]interface{} `json:"oidc_config,omitempty"`
+	OidcRealmStatuses            *map[string]interface{} `json:"oidc_realm_statuses,omitempty"`
+	OrganizationId               *int                    `json:"organization_id,omitempty"`
+	OrganizationName             *string                 `json:"organization_name,omitempty"`
+	OwnerEmail                   *string                 `json:"owner_email,omitempty"`
+	PagespeedBudgetLoadMs        *int                    `json:"pagespeed_budget_load_ms,omitempty"`
+	PagespeedBudgetScore         *int                    `json:"pagespeed_budget_score,omitempty"`
+	PagespeedBudgetSizeKb        *int                    `json:"pagespeed_budget_size_kb,omitempty"`
+	PagespeedEnabled             *bool                   `json:"pagespeed_enabled,omitempty"`
+	PagespeedExcludedLocations   *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
+	PagespeedGrade               *string                 `json:"pagespeed_grade,omitempty"`
+	PagespeedInterval            *int                    `json:"pagespeed_interval,omitempty"`
+	PagespeedResults             *map[string]interface{} `json:"pagespeed_results,omitempty"`
+	PagespeedScore               *int                    `json:"pagespeed_score,omitempty"`
+	PingCount                    *int                    `json:"ping_count,omitempty"`
+	Port                         *int                    `json:"port,omitempty"`
+	ProjectId                    *int                    `json:"project_id,omitempty"`
+	ProjectName                  *string                 `json:"project_name,omitempty"`
+	ResponseAssertions           *[]interface{}          `json:"response_assertions,omitempty"`
+	ResponseTime                 *int                    `json:"response_time,omitempty"`
+	RunbookUrl                   *string                 `json:"runbook_url,omitempty"`
+	ScheduleType                 *ScheduleType           `json:"schedule_type,omitempty"`
+	SecurityHeadersGrade         *string                 `json:"security_headers_grade,omitempty"`
+	SecurityHeadersScore         *int                    `json:"security_headers_score,omitempty"`
+	SslAlertChannelIds           *string                 `json:"ssl_alert_channel_ids,omitempty"`
+	SslAlertDays                 *string                 `json:"ssl_alert_days,omitempty"`
+	SslAlertEnabled              *bool                   `json:"ssl_alert_enabled,omitempty"`
+	SslCaaHasRecord              *bool                   `json:"ssl_caa_has_record,omitempty"`
+	SslCaaRecords                *string                 `json:"ssl_caa_records,omitempty"`
+	SslCaaStatus                 *string                 `json:"ssl_caa_status,omitempty"`
+	SslCaaValid                  *bool                   `json:"ssl_caa_valid,omitempty"`
+	SslChainError                *string                 `json:"ssl_chain_error,omitempty"`
+	SslChainValid                *bool                   `json:"ssl_chain_valid,omitempty"`
+	SslCipherStrength            *int                    `json:"ssl_cipher_strength,omitempty"`
+	SslCipherSuite               *string                 `json:"ssl_cipher_suite,omitempty"`
+	SslExpiry                    *string                 `json:"ssl_expiry,omitempty"`
+	SslHstsEnabled               *bool                   `json:"ssl_hsts_enabled,omitempty"`
+	SslHstsMaxAge                *int                    `json:"ssl_hsts_max_age,omitempty"`
+	SslIssuer                    *string                 `json:"ssl_issuer,omitempty"`
+	SslTlsVersion                *string                 `json:"ssl_tls_version,omitempty"`
+	SslVerify                    *bool                   `json:"ssl_verify,omitempty"`
+	Status                       CheckStatus             `json:"status"`
+	Timeout                      *int                    `json:"timeout,omitempty"`
+	TracerouteOnTimeout          *bool                   `json:"traceroute_on_timeout,omitempty"`
+	Type                         *string                 `json:"type,omitempty"`
+	UpdatedAt                    string                  `json:"updated_at"`
+	Url                          *string                 `json:"url,omitempty"`
+	UserId                       *int                    `json:"user_id,omitempty"`
+	Uuid                         string                  `json:"uuid"`
 }
 
 // CheckResultItem defines model for CheckResultItem.
@@ -973,109 +980,113 @@ type CheckStatus string
 
 // CheckUpdate defines model for CheckUpdate.
 type CheckUpdate struct {
-	AlertAfterFailures         *int                    `json:"alert_after_failures,omitempty"`
-	ApiScenarioSecrets         *map[string]interface{} `json:"api_scenario_secrets,omitempty"`
-	ApiScenarioSteps           *map[string]interface{} `json:"api_scenario_steps,omitempty"`
-	AssignedAgentId            *int                    `json:"assigned_agent_id,omitempty"`
-	AssignedAgentIds           *[]int                  `json:"assigned_agent_ids,omitempty"`
-	AuthBearerToken            *string                 `json:"auth_bearer_token,omitempty"`
-	AuthMethod                 *AuthMethod             `json:"auth_method,omitempty"`
-	AuthPassword               *string                 `json:"auth_password,omitempty"`
-	AuthUsername               *string                 `json:"auth_username,omitempty"`
-	CheckSourceCritical        *map[string]interface{} `json:"check_source_critical,omitempty"`
-	ContentMatchCaseSensitive  *bool                   `json:"content_match_case_sensitive,omitempty"`
-	ContentMatchEnabled        *bool                   `json:"content_match_enabled,omitempty"`
-	ContentMatchText           *string                 `json:"content_match_text,omitempty"`
-	ContentMatchType           *string                 `json:"content_match_type,omitempty"`
-	CronExpression             *string                 `json:"cron_expression,omitempty"`
-	CronTimezone               *string                 `json:"cron_timezone,omitempty"`
-	DbExpectedResult           *string                 `json:"db_expected_result,omitempty"`
-	DbHost                     *string                 `json:"db_host,omitempty"`
-	DbName                     *string                 `json:"db_name,omitempty"`
-	DbPassword                 *string                 `json:"db_password,omitempty"`
-	DbPort                     *int                    `json:"db_port,omitempty"`
-	DbQuery                    *string                 `json:"db_query,omitempty"`
-	DbSslEnabled               *bool                   `json:"db_ssl_enabled,omitempty"`
-	DbType                     *string                 `json:"db_type,omitempty"`
-	DbUsername                 *string                 `json:"db_username,omitempty"`
-	Description                *string                 `json:"description,omitempty"`
-	DnsChangeAlertChannelIds   *string                 `json:"dns_change_alert_channel_ids,omitempty"`
-	DnsChangeDetectionEnabled  *bool                   `json:"dns_change_detection_enabled,omitempty"`
-	DnsDkimSelector            *string                 `json:"dns_dkim_selector,omitempty"`
-	DnsDnssecEnabled           *bool                   `json:"dns_dnssec_enabled,omitempty"`
-	DnsExpectedIps             *[]string               `json:"dns_expected_ips,omitempty"`
-	DnsExpectedValue           *string                 `json:"dns_expected_value,omitempty"`
-	DnsHijackAlertChannelIds   *string                 `json:"dns_hijack_alert_channel_ids,omitempty"`
-	DnsHijackAlertEnabled      *bool                   `json:"dns_hijack_alert_enabled,omitempty"`
-	DnsMultiRecordEnabled      *bool                   `json:"dns_multi_record_enabled,omitempty"`
-	DnsRecordType              *string                 `json:"dns_record_type,omitempty"`
-	DnsRecordsConfig           *map[string]interface{} `json:"dns_records_config,omitempty"`
-	DnsServer                  *string                 `json:"dns_server,omitempty"`
-	DnsSoaAlertOnChange        *bool                   `json:"dns_soa_alert_on_change,omitempty"`
-	DnsTxtMonitoringEnabled    *bool                   `json:"dns_txt_monitoring_enabled,omitempty"`
-	EscalationPolicyId         *int                    `json:"escalation_policy_id,omitempty"`
-	ExpectedStatusCodes        *[]int                  `json:"expected_status_codes,omitempty"`
-	FlapDetectionEnabled       *bool                   `json:"flap_detection_enabled,omitempty"`
-	FlapThreshold              *int                    `json:"flap_threshold,omitempty"`
-	FlapWindowMinutes          *int                    `json:"flap_window_minutes,omitempty"`
-	FtpPassive                 *bool                   `json:"ftp_passive,omitempty"`
-	FtpPassword                *string                 `json:"ftp_password,omitempty"`
-	FtpPath                    *string                 `json:"ftp_path,omitempty"`
-	FtpProtocol                *string                 `json:"ftp_protocol,omitempty"`
-	FtpUsername                *string                 `json:"ftp_username,omitempty"`
-	GeoExcludedLocations       *[]int                  `json:"geo_excluded_locations,omitempty"`
-	GeoMonitoringEnabled       *bool                   `json:"geo_monitoring_enabled,omitempty"`
-	GracePeriod                *int                    `json:"grace_period,omitempty"`
-	Host                       *string                 `json:"host,omitempty"`
-	HttpBody                   *string                 `json:"http_body,omitempty"`
-	HttpBodyType               *string                 `json:"http_body_type,omitempty"`
-	HttpFollowRedirects        *bool                   `json:"http_follow_redirects,omitempty"`
-	HttpFormCheckAfterLoginUrl *string                 `json:"http_form_check_after_login_url,omitempty"`
-	HttpFormLoginData          *map[string]interface{} `json:"http_form_login_data,omitempty"`
-	HttpFormLoginEnabled       *bool                   `json:"http_form_login_enabled,omitempty"`
-	HttpFormLoginSuccessText   *string                 `json:"http_form_login_success_text,omitempty"`
-	HttpFormLoginUrl           *string                 `json:"http_form_login_url,omitempty"`
-	HttpHeaders                *map[string]interface{} `json:"http_headers,omitempty"`
-	HttpMethod                 *string                 `json:"http_method,omitempty"`
-	Interval                   *int                    `json:"interval,omitempty"`
-	IsActive                   *bool                   `json:"is_active,omitempty"`
-	MailBlacklistServers       *string                 `json:"mail_blacklist_servers,omitempty"`
-	MailCheckBlacklist         *bool                   `json:"mail_check_blacklist,omitempty"`
-	MailCheckDkim              *bool                   `json:"mail_check_dkim,omitempty"`
-	MailCheckDmarc             *bool                   `json:"mail_check_dmarc,omitempty"`
-	MailCheckPtr               *bool                   `json:"mail_check_ptr,omitempty"`
-	MailCheckSpf               *bool                   `json:"mail_check_spf,omitempty"`
-	MailDkimSelectors          *string                 `json:"mail_dkim_selectors,omitempty"`
-	MailDomain                 *string                 `json:"mail_domain,omitempty"`
-	MailImapEnabled            *bool                   `json:"mail_imap_enabled,omitempty"`
-	MailImapPort               *int                    `json:"mail_imap_port,omitempty"`
-	MailImapSsl                *bool                   `json:"mail_imap_ssl,omitempty"`
-	MailPop3Enabled            *bool                   `json:"mail_pop3_enabled,omitempty"`
-	MailPop3Port               *int                    `json:"mail_pop3_port,omitempty"`
-	MailPop3Ssl                *bool                   `json:"mail_pop3_ssl,omitempty"`
-	MailSmtpEnabled            *bool                   `json:"mail_smtp_enabled,omitempty"`
-	MailSmtpOpenRelay          *bool                   `json:"mail_smtp_open_relay,omitempty"`
-	MailSmtpPort               *int                    `json:"mail_smtp_port,omitempty"`
-	MailSmtpStarttls           *bool                   `json:"mail_smtp_starttls,omitempty"`
-	Name                       *string                 `json:"name,omitempty"`
-	OidcConfig                 *map[string]interface{} `json:"oidc_config,omitempty"`
-	PagespeedBudgetLoadMs      *int                    `json:"pagespeed_budget_load_ms,omitempty"`
-	PagespeedBudgetScore       *int                    `json:"pagespeed_budget_score,omitempty"`
-	PagespeedBudgetSizeKb      *int                    `json:"pagespeed_budget_size_kb,omitempty"`
-	PagespeedEnabled           *bool                   `json:"pagespeed_enabled,omitempty"`
-	PagespeedExcludedLocations *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
-	PagespeedInterval          *int                    `json:"pagespeed_interval,omitempty"`
-	PingCount                  *int                    `json:"ping_count,omitempty"`
-	Port                       *int                    `json:"port,omitempty"`
-	ProjectId                  *int                    `json:"project_id,omitempty"`
-	ResponseAssertions         *[]interface{}          `json:"response_assertions,omitempty"`
-	RunbookUrl                 *string                 `json:"runbook_url,omitempty"`
-	ScheduleType               *ScheduleType           `json:"schedule_type,omitempty"`
-	SslVerify                  *bool                   `json:"ssl_verify,omitempty"`
-	Timeout                    *int                    `json:"timeout,omitempty"`
-	TracerouteOnTimeout        *bool                   `json:"traceroute_on_timeout,omitempty"`
-	Type                       *string                 `json:"type,omitempty"`
-	Url                        *string                 `json:"url,omitempty"`
+	AlertAfterFailures           *int                    `json:"alert_after_failures,omitempty"`
+	ApiScenarioSecrets           *map[string]interface{} `json:"api_scenario_secrets,omitempty"`
+	ApiScenarioSteps             *map[string]interface{} `json:"api_scenario_steps,omitempty"`
+	AssignedAgentId              *int                    `json:"assigned_agent_id,omitempty"`
+	AssignedAgentIds             *[]int                  `json:"assigned_agent_ids,omitempty"`
+	AuthBearerToken              *string                 `json:"auth_bearer_token,omitempty"`
+	AuthMethod                   *AuthMethod             `json:"auth_method,omitempty"`
+	AuthPassword                 *string                 `json:"auth_password,omitempty"`
+	AuthUsername                 *string                 `json:"auth_username,omitempty"`
+	CheckSourceCritical          *map[string]interface{} `json:"check_source_critical,omitempty"`
+	ContentChangeEnabled         *bool                   `json:"content_change_enabled,omitempty"`
+	ContentChangeSeverity        *string                 `json:"content_change_severity,omitempty"`
+	ContentIgnorePatterns        *[]string               `json:"content_ignore_patterns,omitempty"`
+	ContentMatchCaseSensitive    *bool                   `json:"content_match_case_sensitive,omitempty"`
+	ContentMatchEnabled          *bool                   `json:"content_match_enabled,omitempty"`
+	ContentMatchText             *string                 `json:"content_match_text,omitempty"`
+	ContentMatchType             *string                 `json:"content_match_type,omitempty"`
+	CronExpression               *string                 `json:"cron_expression,omitempty"`
+	CronTimezone                 *string                 `json:"cron_timezone,omitempty"`
+	DbExpectedResult             *string                 `json:"db_expected_result,omitempty"`
+	DbHost                       *string                 `json:"db_host,omitempty"`
+	DbName                       *string                 `json:"db_name,omitempty"`
+	DbPassword                   *string                 `json:"db_password,omitempty"`
+	DbPort                       *int                    `json:"db_port,omitempty"`
+	DbQuery                      *string                 `json:"db_query,omitempty"`
+	DbSslEnabled                 *bool                   `json:"db_ssl_enabled,omitempty"`
+	DbType                       *string                 `json:"db_type,omitempty"`
+	DbUsername                   *string                 `json:"db_username,omitempty"`
+	Description                  *string                 `json:"description,omitempty"`
+	DnsChangeAlertChannelIds     *string                 `json:"dns_change_alert_channel_ids,omitempty"`
+	DnsChangeDetectionEnabled    *bool                   `json:"dns_change_detection_enabled,omitempty"`
+	DnsDkimSelector              *string                 `json:"dns_dkim_selector,omitempty"`
+	DnsDnssecEnabled             *bool                   `json:"dns_dnssec_enabled,omitempty"`
+	DnsExpectedIps               *[]string               `json:"dns_expected_ips,omitempty"`
+	DnsExpectedValue             *string                 `json:"dns_expected_value,omitempty"`
+	DnsHijackAlertChannelIds     *string                 `json:"dns_hijack_alert_channel_ids,omitempty"`
+	DnsHijackAlertEnabled        *bool                   `json:"dns_hijack_alert_enabled,omitempty"`
+	DnsMultiRecordEnabled        *bool                   `json:"dns_multi_record_enabled,omitempty"`
+	DnsRecordType                *string                 `json:"dns_record_type,omitempty"`
+	DnsRecordsConfig             *map[string]interface{} `json:"dns_records_config,omitempty"`
+	DnsServer                    *string                 `json:"dns_server,omitempty"`
+	DnsSoaAlertOnChange          *bool                   `json:"dns_soa_alert_on_change,omitempty"`
+	DnsTxtMonitoringEnabled      *bool                   `json:"dns_txt_monitoring_enabled,omitempty"`
+	EscalationPolicyId           *int                    `json:"escalation_policy_id,omitempty"`
+	ExpectedStatusCodes          *[]int                  `json:"expected_status_codes,omitempty"`
+	FlapDetectionEnabled         *bool                   `json:"flap_detection_enabled,omitempty"`
+	FlapThreshold                *int                    `json:"flap_threshold,omitempty"`
+	FlapWindowMinutes            *int                    `json:"flap_window_minutes,omitempty"`
+	FtpPassive                   *bool                   `json:"ftp_passive,omitempty"`
+	FtpPassword                  *string                 `json:"ftp_password,omitempty"`
+	FtpPath                      *string                 `json:"ftp_path,omitempty"`
+	FtpProtocol                  *string                 `json:"ftp_protocol,omitempty"`
+	FtpUsername                  *string                 `json:"ftp_username,omitempty"`
+	GeoContentConsistencyEnabled *bool                   `json:"geo_content_consistency_enabled,omitempty"`
+	GeoExcludedLocations         *[]int                  `json:"geo_excluded_locations,omitempty"`
+	GeoMonitoringEnabled         *bool                   `json:"geo_monitoring_enabled,omitempty"`
+	GracePeriod                  *int                    `json:"grace_period,omitempty"`
+	Host                         *string                 `json:"host,omitempty"`
+	HttpBody                     *string                 `json:"http_body,omitempty"`
+	HttpBodyType                 *string                 `json:"http_body_type,omitempty"`
+	HttpFollowRedirects          *bool                   `json:"http_follow_redirects,omitempty"`
+	HttpFormCheckAfterLoginUrl   *string                 `json:"http_form_check_after_login_url,omitempty"`
+	HttpFormLoginData            *map[string]interface{} `json:"http_form_login_data,omitempty"`
+	HttpFormLoginEnabled         *bool                   `json:"http_form_login_enabled,omitempty"`
+	HttpFormLoginSuccessText     *string                 `json:"http_form_login_success_text,omitempty"`
+	HttpFormLoginUrl             *string                 `json:"http_form_login_url,omitempty"`
+	HttpHeaders                  *map[string]interface{} `json:"http_headers,omitempty"`
+	HttpMethod                   *string                 `json:"http_method,omitempty"`
+	Interval                     *int                    `json:"interval,omitempty"`
+	IsActive                     *bool                   `json:"is_active,omitempty"`
+	MailBlacklistServers         *string                 `json:"mail_blacklist_servers,omitempty"`
+	MailCheckBlacklist           *bool                   `json:"mail_check_blacklist,omitempty"`
+	MailCheckDkim                *bool                   `json:"mail_check_dkim,omitempty"`
+	MailCheckDmarc               *bool                   `json:"mail_check_dmarc,omitempty"`
+	MailCheckPtr                 *bool                   `json:"mail_check_ptr,omitempty"`
+	MailCheckSpf                 *bool                   `json:"mail_check_spf,omitempty"`
+	MailDkimSelectors            *string                 `json:"mail_dkim_selectors,omitempty"`
+	MailDomain                   *string                 `json:"mail_domain,omitempty"`
+	MailImapEnabled              *bool                   `json:"mail_imap_enabled,omitempty"`
+	MailImapPort                 *int                    `json:"mail_imap_port,omitempty"`
+	MailImapSsl                  *bool                   `json:"mail_imap_ssl,omitempty"`
+	MailPop3Enabled              *bool                   `json:"mail_pop3_enabled,omitempty"`
+	MailPop3Port                 *int                    `json:"mail_pop3_port,omitempty"`
+	MailPop3Ssl                  *bool                   `json:"mail_pop3_ssl,omitempty"`
+	MailSmtpEnabled              *bool                   `json:"mail_smtp_enabled,omitempty"`
+	MailSmtpOpenRelay            *bool                   `json:"mail_smtp_open_relay,omitempty"`
+	MailSmtpPort                 *int                    `json:"mail_smtp_port,omitempty"`
+	MailSmtpStarttls             *bool                   `json:"mail_smtp_starttls,omitempty"`
+	Name                         *string                 `json:"name,omitempty"`
+	OidcConfig                   *map[string]interface{} `json:"oidc_config,omitempty"`
+	PagespeedBudgetLoadMs        *int                    `json:"pagespeed_budget_load_ms,omitempty"`
+	PagespeedBudgetScore         *int                    `json:"pagespeed_budget_score,omitempty"`
+	PagespeedBudgetSizeKb        *int                    `json:"pagespeed_budget_size_kb,omitempty"`
+	PagespeedEnabled             *bool                   `json:"pagespeed_enabled,omitempty"`
+	PagespeedExcludedLocations   *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
+	PagespeedInterval            *int                    `json:"pagespeed_interval,omitempty"`
+	PingCount                    *int                    `json:"ping_count,omitempty"`
+	Port                         *int                    `json:"port,omitempty"`
+	ProjectId                    *int                    `json:"project_id,omitempty"`
+	ResponseAssertions           *[]interface{}          `json:"response_assertions,omitempty"`
+	RunbookUrl                   *string                 `json:"runbook_url,omitempty"`
+	ScheduleType                 *ScheduleType           `json:"schedule_type,omitempty"`
+	SslVerify                    *bool                   `json:"ssl_verify,omitempty"`
+	Timeout                      *int                    `json:"timeout,omitempty"`
+	TracerouteOnTimeout          *bool                   `json:"traceroute_on_timeout,omitempty"`
+	Type                         *string                 `json:"type,omitempty"`
+	Url                          *string                 `json:"url,omitempty"`
 }
 
 // CheckoutRequest defines model for CheckoutRequest.
@@ -3425,6 +3436,11 @@ type ListMessagesParams struct {
 // UnfurlLinkParams defines parameters for UnfurlLink.
 type UnfurlLinkParams struct {
 	Url string `form:"url" json:"url"`
+}
+
+// ListScheduledReportsParams defines parameters for ListScheduledReports.
+type ListScheduledReportsParams struct {
+	OrgId *int `form:"org_id,omitempty" json:"org_id,omitempty"`
 }
 
 // ListStatusPagesParams defines parameters for ListStatusPages.
@@ -6144,8 +6160,14 @@ type ClientInterface interface {
 	//
 	// List user's scheduled reports.
 	//
+	// With ``org_id`` the list is confined to that organization, so the UI's org
+	// switcher behaves like everywhere else. Without it (the "All Organizations"
+	// view) every report of the user is returned — including rows whose
+	// organization was deleted (FK SET NULL), which would otherwise be invisible
+	// and undeletable.
+	//
 	// Corresponds with GET /api/reports/scheduled (the `ListScheduledReports` operationId).
-	ListScheduledReports(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+	ListScheduledReports(ctx context.Context, params *ListScheduledReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CreateScheduledReportWithBody Create Scheduled Report
 	//
@@ -11948,9 +11970,15 @@ func (c *Client) GenerateReport(ctx context.Context, body GenerateReportJSONRequ
 //
 // List user's scheduled reports.
 //
+// With “org_id“ the list is confined to that organization, so the UI's org
+// switcher behaves like everywhere else. Without it (the "All Organizations"
+// view) every report of the user is returned — including rows whose
+// organization was deleted (FK SET NULL), which would otherwise be invisible
+// and undeletable.
+//
 // Corresponds with GET /api/reports/scheduled (the `ListScheduledReports` operationId).
-func (c *Client) ListScheduledReports(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListScheduledReportsRequest(c.Server)
+func (c *Client) ListScheduledReports(ctx context.Context, params *ListScheduledReportsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListScheduledReportsRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -24332,7 +24360,7 @@ func NewGenerateReportRequestWithBody(server string, contentType string, body io
 }
 
 // NewListScheduledReportsRequest constructs an http.Request for the ListScheduledReports method
-func NewListScheduledReportsRequest(server string) (*http.Request, error) {
+func NewListScheduledReportsRequest(server string, params *ListScheduledReportsParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -24348,6 +24376,33 @@ func NewListScheduledReportsRequest(server string) (*http.Request, error) {
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.OrgId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "org_id", *params.OrgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -28099,10 +28154,16 @@ type ClientWithResponsesInterface interface {
 	//
 	// List user's scheduled reports.
 	//
+	// With ``org_id`` the list is confined to that organization, so the UI's org
+	// switcher behaves like everywhere else. Without it (the "All Organizations"
+	// view) every report of the user is returned — including rows whose
+	// organization was deleted (FK SET NULL), which would otherwise be invisible
+	// and undeletable.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/reports/scheduled (the `ListScheduledReports` operationId).
-	ListScheduledReportsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScheduledReportsResponse, error)
+	ListScheduledReportsWithResponse(ctx context.Context, params *ListScheduledReportsParams, reqEditors ...RequestEditorFn) (*ListScheduledReportsResponse, error)
 
 	// CreateScheduledReportWithBodyWithResponse Create Scheduled Report
 	//
@@ -28475,13 +28536,13 @@ type ListChecksResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *[]CheckResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListChecksResponse) GetJSON200() *interface{} {
+func (r ListChecksResponse) GetJSON200() *[]CheckResponse {
 	return r.JSON200
 }
 
@@ -40108,11 +40169,18 @@ type ListScheduledReportsResponse struct {
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
 	JSON200 *[]ScheduledReportResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
 func (r ListScheduledReportsResponse) GetJSON200() *[]ScheduledReportResponse {
 	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListScheduledReportsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
 }
 
 // GetBody returns the raw response body bytes
@@ -45951,11 +46019,17 @@ func (c *ClientWithResponses) GenerateReportWithResponse(ctx context.Context, bo
 //
 // List user's scheduled reports.
 //
+// With “org_id“ the list is confined to that organization, so the UI's org
+// switcher behaves like everywhere else. Without it (the "All Organizations"
+// view) every report of the user is returned — including rows whose
+// organization was deleted (FK SET NULL), which would otherwise be invisible
+// and undeletable.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/reports/scheduled (the `ListScheduledReports` operationId).
-func (c *ClientWithResponses) ListScheduledReportsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListScheduledReportsResponse, error) {
-	rsp, err := c.ListScheduledReports(ctx, reqEditors...)
+func (c *ClientWithResponses) ListScheduledReportsWithResponse(ctx context.Context, params *ListScheduledReportsParams, reqEditors ...RequestEditorFn) (*ListScheduledReportsResponse, error) {
+	rsp, err := c.ListScheduledReports(ctx, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -46493,7 +46567,7 @@ func ParseListChecksResponse(rsp *http.Response) (*ListChecksResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest []CheckResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -54476,6 +54550,13 @@ func ParseListScheduledReportsResponse(rsp *http.Response) (*ListScheduledReport
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
 
 	}
 
