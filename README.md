@@ -48,7 +48,7 @@ func main() {
 ```
 
 Every endpoint is a method on its resource namespace (`sc.<Resource>.<Operation>`),
-mirroring Stripe / Anthropic-style SDKs. Path parameters are positional; query
+mirroring Stripe-style SDKs. Path parameters are positional; query
 filters and request bodies are typed values from the `models` package.
 
 Endpoints with a typed response return that type (`*models.CheckResponse`);
