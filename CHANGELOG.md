@@ -6,6 +6,26 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.0]
+
+### Added
+- Selector-scoped content matching (DOM assertions) on `CheckCreate`, `CheckUpdate`
+  and `CheckResponse`: `content_match_selector`, `content_match_extract` and
+  `content_match_attribute`. `content_match_type` additionally accepts `equals`,
+  `exists` and `not_exists`; those three require a selector, as does any use of
+  `content_match_extract`/`content_match_attribute` (enforced by the API).
+- `Checks.AcknowledgeCheckSlo` for `POST /api/checks/{check_id}/slo/acknowledge`.
+
+## [0.4.0]
+
+### Changed
+- **Breaking:** `Checks.ListChecks` returns `*[]models.CheckResponse` instead of
+  `json.RawMessage`. Consumers decoding the raw payload themselves must drop that step.
+
+### Added
+- Content monitoring fields: `content_change_enabled`, `content_change_severity`,
+  `content_ignore_patterns`, `geo_content_consistency_enabled`.
+
 ## [0.3.3]
 
 ### Fixed

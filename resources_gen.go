@@ -97,6 +97,17 @@ func (r *ChangeEvents) ListChangeEvents(ctx context.Context, orgId int, params *
 // Checks groups the Checks endpoints.
 type Checks struct{ c *models.ClientWithResponses }
 
+func (r *Checks) AcknowledgeCheckSlo(ctx context.Context, checkId int) (json.RawMessage, error) {
+	resp, err := r.c.AcknowledgeCheckSloWithResponse(ctx, checkId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
 func (r *Checks) AddCheckDependency(ctx context.Context, checkId int, body models.AddCheckDependencyJSONRequestBody) (json.RawMessage, error) {
 	resp, err := r.c.AddCheckDependencyWithResponse(ctx, checkId, body)
 	if err != nil {

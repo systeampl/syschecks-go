@@ -19,6 +19,7 @@ import (
 
 // Defines values for AuditAction.
 const (
+	AuditActionAccountDelete           AuditAction = "account.delete"
 	AuditActionAdminImpersonate        AuditAction = "admin.impersonate"
 	AuditActionAdminUserDelete         AuditAction = "admin.user_delete"
 	AuditActionAdminUserUpdate         AuditAction = "admin.user_update"
@@ -69,6 +70,8 @@ const (
 // Valid indicates whether the value is a known member of the AuditAction enum.
 func (e AuditAction) Valid() bool {
 	switch e {
+	case AuditActionAccountDelete:
+		return true
 	case AuditActionAdminImpersonate:
 		return true
 	case AuditActionAdminUserDelete:
@@ -431,6 +434,12 @@ func (e UserRole) Valid() bool {
 	}
 }
 
+// AccountDeleteRequest Request to permanently delete the authenticated user's own account.
+type AccountDeleteRequest struct {
+	Code     *string `json:"code,omitempty"`
+	Password string  `json:"password"`
+}
+
 // ActionItemUpdate defines model for ActionItemUpdate.
 type ActionItemUpdate struct {
 	AssigneeUserId *int                `json:"assignee_user_id,omitempty"`
@@ -669,8 +678,11 @@ type CheckCreate struct {
 	ContentChangeEnabled         *bool                   `json:"content_change_enabled,omitempty"`
 	ContentChangeSeverity        *string                 `json:"content_change_severity,omitempty"`
 	ContentIgnorePatterns        *[]string               `json:"content_ignore_patterns,omitempty"`
+	ContentMatchAttribute        *string                 `json:"content_match_attribute,omitempty"`
 	ContentMatchCaseSensitive    *bool                   `json:"content_match_case_sensitive,omitempty"`
 	ContentMatchEnabled          *bool                   `json:"content_match_enabled,omitempty"`
+	ContentMatchExtract          *string                 `json:"content_match_extract,omitempty"`
+	ContentMatchSelector         *string                 `json:"content_match_selector,omitempty"`
 	ContentMatchText             *string                 `json:"content_match_text,omitempty"`
 	ContentMatchType             *string                 `json:"content_match_type,omitempty"`
 	CronExpression               *string                 `json:"cron_expression,omitempty"`
@@ -809,11 +821,15 @@ type CheckResponse struct {
 	AuthPassword                 *string                 `json:"auth_password,omitempty"`
 	AuthUsername                 *string                 `json:"auth_username,omitempty"`
 	CheckSourceCritical          *map[string]interface{} `json:"check_source_critical,omitempty"`
+	ContentBaselineEmpty         *bool                   `json:"content_baseline_empty,omitempty"`
 	ContentChangeEnabled         *bool                   `json:"content_change_enabled,omitempty"`
 	ContentChangeSeverity        *string                 `json:"content_change_severity,omitempty"`
 	ContentIgnorePatterns        *[]string               `json:"content_ignore_patterns,omitempty"`
+	ContentMatchAttribute        *string                 `json:"content_match_attribute,omitempty"`
 	ContentMatchCaseSensitive    *bool                   `json:"content_match_case_sensitive,omitempty"`
 	ContentMatchEnabled          *bool                   `json:"content_match_enabled,omitempty"`
+	ContentMatchExtract          *string                 `json:"content_match_extract,omitempty"`
+	ContentMatchSelector         *string                 `json:"content_match_selector,omitempty"`
 	ContentMatchText             *string                 `json:"content_match_text,omitempty"`
 	ContentMatchType             *string                 `json:"content_match_type,omitempty"`
 	CreatedAt                    string                  `json:"created_at"`
@@ -993,8 +1009,11 @@ type CheckUpdate struct {
 	ContentChangeEnabled         *bool                   `json:"content_change_enabled,omitempty"`
 	ContentChangeSeverity        *string                 `json:"content_change_severity,omitempty"`
 	ContentIgnorePatterns        *[]string               `json:"content_ignore_patterns,omitempty"`
+	ContentMatchAttribute        *string                 `json:"content_match_attribute,omitempty"`
 	ContentMatchCaseSensitive    *bool                   `json:"content_match_case_sensitive,omitempty"`
 	ContentMatchEnabled          *bool                   `json:"content_match_enabled,omitempty"`
+	ContentMatchExtract          *string                 `json:"content_match_extract,omitempty"`
+	ContentMatchSelector         *string                 `json:"content_match_selector,omitempty"`
 	ContentMatchText             *string                 `json:"content_match_text,omitempty"`
 	ContentMatchType             *string                 `json:"content_match_type,omitempty"`
 	CronExpression               *string                 `json:"cron_expression,omitempty"`
@@ -2484,8 +2503,10 @@ type SLOCreate struct {
 
 // SLOResponse defines model for SLOResponse.
 type SLOResponse struct {
+	AlertsAcknowledgedAt    *string  `json:"alerts_acknowledged_at,omitempty"`
 	BudgetRemainingPct      *float64 `json:"budget_remaining_pct,omitempty"`
 	BudgetWarnPct           float64  `json:"budget_warn_pct"`
+	BurnRateAlertActive     *bool    `json:"burn_rate_alert_active,omitempty"`
 	BurnRateAlertEnabled    bool     `json:"burn_rate_alert_enabled"`
 	BurnRateThreshold       float64  `json:"burn_rate_threshold"`
 	BurnRateWindowMinutes   int      `json:"burn_rate_window_minutes"`
@@ -2493,6 +2514,7 @@ type SLOResponse struct {
 	CreatedAt               *string  `json:"created_at,omitempty"`
 	CurrentBurnRate         *float64 `json:"current_burn_rate,omitempty"`
 	CurrentUptimePct        *float64 `json:"current_uptime_pct,omitempty"`
+	ExhaustedAlertActive    *bool    `json:"exhausted_alert_active,omitempty"`
 	Id                      int      `json:"id"`
 	IsActive                bool     `json:"is_active"`
 	LastComputedAt          *string  `json:"last_computed_at,omitempty"`
@@ -2502,6 +2524,7 @@ type SLOResponse struct {
 	SliType                 string   `json:"sli_type"`
 	TargetPercentage        float64  `json:"target_percentage"`
 	UpdatedAt               *string  `json:"updated_at,omitempty"`
+	WarnAlertActive         *bool    `json:"warn_alert_active,omitempty"`
 	WindowDays              int      `json:"window_days"`
 }
 
@@ -4263,6 +4286,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/checks/{check_id}/slo (the `CreateCheckSlo` operationId).
 	CreateCheckSlo(ctx context.Context, checkId int, body CreateCheckSloJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AcknowledgeCheckSlo Acknowledge SLO alerts
+	//
+	// Silences this check's SLO budget alerts until the error budget recovers (re-arms).
+	//
+	// Corresponds with POST /api/checks/{check_id}/slo/acknowledge (the `AcknowledgeCheckSlo` operationId).
+	AcknowledgeCheckSlo(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteCheckSlo Delete SLO
 	//
@@ -7364,6 +7394,23 @@ func (c *Client) CreateCheckSloWithBody(ctx context.Context, checkId int, conten
 // Corresponds with POST /api/checks/{check_id}/slo (the `CreateCheckSlo` operationId).
 func (c *Client) CreateCheckSlo(ctx context.Context, checkId int, body CreateCheckSloJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateCheckSloRequest(c.Server, checkId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AcknowledgeCheckSlo Acknowledge SLO alerts
+//
+// Silences this check's SLO budget alerts until the error budget recovers (re-arms).
+//
+// Corresponds with POST /api/checks/{check_id}/slo/acknowledge (the `AcknowledgeCheckSlo` operationId).
+func (c *Client) AcknowledgeCheckSlo(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAcknowledgeCheckSloRequest(c.Server, checkId)
 	if err != nil {
 		return nil, err
 	}
@@ -14522,6 +14569,40 @@ func NewCreateCheckSloRequestWithBody(server string, checkId int, contentType st
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAcknowledgeCheckSloRequest constructs an http.Request for the AcknowledgeCheckSlo method
+func NewAcknowledgeCheckSloRequest(server string, checkId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "check_id", checkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/checks/%s/slo/acknowledge", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -25976,6 +26057,15 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/checks/{check_id}/slo (the `CreateCheckSlo` operationId).
 	CreateCheckSloWithResponse(ctx context.Context, checkId int, body CreateCheckSloJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateCheckSloResponse, error)
 
+	// AcknowledgeCheckSloWithResponse Acknowledge SLO alerts
+	//
+	// Silences this check's SLO budget alerts until the error budget recovers (re-arms).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/checks/{check_id}/slo/acknowledge (the `AcknowledgeCheckSlo` operationId).
+	AcknowledgeCheckSloWithResponse(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*AcknowledgeCheckSloResponse, error)
+
 	// DeleteCheckSloWithResponse Delete SLO
 	//
 	// Permanently deletes an SLO configuration.
@@ -30487,6 +30577,54 @@ func (r CreateCheckSloResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateCheckSloResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AcknowledgeCheckSloResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AcknowledgeCheckSloResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AcknowledgeCheckSloResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AcknowledgeCheckSloResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AcknowledgeCheckSloResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AcknowledgeCheckSloResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AcknowledgeCheckSloResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -42221,6 +42359,21 @@ func (c *ClientWithResponses) CreateCheckSloWithResponse(ctx context.Context, ch
 	return ParseCreateCheckSloResponse(rsp)
 }
 
+// AcknowledgeCheckSloWithResponse Acknowledge SLO alerts
+//
+// Silences this check's SLO budget alerts until the error budget recovers (re-arms).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/checks/{check_id}/slo/acknowledge (the `AcknowledgeCheckSlo` operationId).
+func (c *ClientWithResponses) AcknowledgeCheckSloWithResponse(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*AcknowledgeCheckSloResponse, error) {
+	rsp, err := c.AcknowledgeCheckSlo(ctx, checkId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAcknowledgeCheckSloResponse(rsp)
+}
+
 // DeleteCheckSloWithResponse Delete SLO
 //
 // Permanently deletes an SLO configuration.
@@ -47881,6 +48034,39 @@ func ParseCreateCheckSloResponse(rsp *http.Response) (*CreateCheckSloResponse, e
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest SLOResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAcknowledgeCheckSloResponse parses an HTTP response from a AcknowledgeCheckSloWithResponse call
+func ParseAcknowledgeCheckSloResponse(rsp *http.Response) (*AcknowledgeCheckSloResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AcknowledgeCheckSloResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}

@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	syschecks "github.com/systeampl/syschecks-go"
+	"github.com/systeampl/syschecks-go/models"
 )
 
 func TestNewValidation(t *testing.T) {
@@ -132,4 +133,46 @@ func mustClient(t *testing.T, baseURL string) *syschecks.Client {
 		t.Fatalf("New: %v", err)
 	}
 	return sc
+}
+
+func TestCreateNewCheckSendsSelectorContentMatchFields(t *testing.T) {
+	// DOM assertions: a field missing from the model is silently dropped on the
+	// wire, so assert against the raw request body, not the typed round-trip.
+	var gotBody map[string]any
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewDecoder(r.Body).Decode(&gotBody)
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"id":7,"name":"canonical","content_match_selector":"link[rel=canonical]",
+			"content_match_extract":"attribute","content_match_attribute":"href","content_match_type":"equals"}`))
+	}))
+	defer srv.Close()
+
+	selector, extract, attribute, matchType := "link[rel=canonical]", "attribute", "href", "equals"
+	check, err := mustClient(t, srv.URL).Checks.CreateNewCheck(context.Background(), models.CheckCreate{
+		Name:                  "canonical",
+		ProjectId:             1,
+		ContentMatchSelector:  &selector,
+		ContentMatchExtract:   &extract,
+		ContentMatchAttribute: &attribute,
+		ContentMatchType:      &matchType,
+	})
+	if err != nil {
+		t.Fatalf("CreateNewCheck: %v", err)
+	}
+	for field, want := range map[string]string{
+		"content_match_selector":  selector,
+		"content_match_extract":   extract,
+		"content_match_attribute": attribute,
+		"content_match_type":      matchType,
+	} {
+		if gotBody[field] != want {
+			t.Errorf("request body %s = %v, want %q", field, gotBody[field], want)
+		}
+	}
+	if check.ContentMatchSelector == nil || *check.ContentMatchSelector != selector {
+		t.Errorf("response ContentMatchSelector = %v, want %q", check.ContentMatchSelector, selector)
+	}
+	if check.ContentMatchAttribute == nil || *check.ContentMatchAttribute != attribute {
+		t.Errorf("response ContentMatchAttribute = %v, want %q", check.ContentMatchAttribute, attribute)
+	}
 }
