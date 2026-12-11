@@ -17,7 +17,6 @@ type resourceSet struct {
 	IntegrationKeys      *IntegrationKeys
 	Lifecycle            *Lifecycle
 	Maintenance          *Maintenance
-	Metrics              *Metrics
 	NotificationChannels *NotificationChannels
 	Oncall               *Oncall
 	Organizations        *Organizations
@@ -44,7 +43,6 @@ func newResourceSet(c *models.ClientWithResponses) resourceSet {
 		IntegrationKeys:      &IntegrationKeys{c: c},
 		Lifecycle:            &Lifecycle{c: c},
 		Maintenance:          &Maintenance{c: c},
-		Metrics:              &Metrics{c: c},
 		NotificationChannels: &NotificationChannels{c: c},
 		Oncall:               &Oncall{c: c},
 		Organizations:        &Organizations{c: c},

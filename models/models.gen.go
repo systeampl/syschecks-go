@@ -19,52 +19,60 @@ import (
 
 // Defines values for AuditAction.
 const (
-	AuditActionAccountDelete           AuditAction = "account.delete"
-	AuditActionAdminImpersonate        AuditAction = "admin.impersonate"
-	AuditActionAdminUserDelete         AuditAction = "admin.user_delete"
-	AuditActionAdminUserUpdate         AuditAction = "admin.user_update"
-	AuditActionAuthLogin               AuditAction = "auth.login"
-	AuditActionAuthLogout              AuditAction = "auth.logout"
-	AuditActionAuthPasswordChange      AuditAction = "auth.password_change"
-	AuditActionChannelCreate           AuditAction = "channel.create"
-	AuditActionChannelDelete           AuditAction = "channel.delete"
-	AuditActionChannelUpdate           AuditAction = "channel.update"
-	AuditActionCheckCreate             AuditAction = "check.create"
-	AuditActionCheckDelete             AuditAction = "check.delete"
-	AuditActionCheckPause              AuditAction = "check.pause"
-	AuditActionCheckResume             AuditAction = "check.resume"
-	AuditActionCheckUpdate             AuditAction = "check.update"
-	AuditActionInboundKeyCreate        AuditAction = "inbound.key_create"
-	AuditActionInboundKeyRevoke        AuditAction = "inbound.key_revoke"
-	AuditActionIncidentAcknowledge     AuditAction = "incident.acknowledge"
-	AuditActionMaintenanceCreate       AuditAction = "maintenance.create"
-	AuditActionMaintenanceDelete       AuditAction = "maintenance.delete"
-	AuditActionMaintenanceUpdate       AuditAction = "maintenance.update"
-	AuditActionMemberInvite            AuditAction = "member.invite"
-	AuditActionMemberJoin              AuditAction = "member.join"
-	AuditActionMemberLeave             AuditAction = "member.leave"
-	AuditActionMemberRemove            AuditAction = "member.remove"
-	AuditActionMemberRoleChange        AuditAction = "member.role_change"
-	AuditActionOrgCreate               AuditAction = "org.create"
-	AuditActionOrgDelete               AuditAction = "org.delete"
-	AuditActionOrgPlanChange           AuditAction = "org.plan_change"
-	AuditActionOrgUpdate               AuditAction = "org.update"
-	AuditActionProjectCreate           AuditAction = "project.create"
-	AuditActionProjectDelete           AuditAction = "project.delete"
-	AuditActionProjectMemberAdd        AuditAction = "project.member_add"
-	AuditActionProjectMemberRemove     AuditAction = "project.member_remove"
-	AuditActionProjectMemberRoleChange AuditAction = "project.member_role_change"
-	AuditActionProjectUpdate           AuditAction = "project.update"
-	AuditActionStatusPageCreate        AuditAction = "status_page.create"
-	AuditActionStatusPageDelete        AuditAction = "status_page.delete"
-	AuditActionStatusPageUpdate        AuditAction = "status_page.update"
-	AuditActionTeamCreate              AuditAction = "team.create"
-	AuditActionTeamDelete              AuditAction = "team.delete"
-	AuditActionTeamMemberAdd           AuditAction = "team.member_add"
-	AuditActionTeamMemberRemove        AuditAction = "team.member_remove"
-	AuditActionTeamMemberRoleChange    AuditAction = "team.member_role_change"
-	AuditActionTeamUpdate              AuditAction = "team.update"
-	AuditActionUserSupportAction       AuditAction = "user.support_action"
+	AuditActionAccountDelete                AuditAction = "account.delete"
+	AuditActionAdminGeoLocationUpdate       AuditAction = "admin.geo_location_update"
+	AuditActionAdminImpersonate             AuditAction = "admin.impersonate"
+	AuditActionAdminUserDelete              AuditAction = "admin.user_delete"
+	AuditActionAdminUserUpdate              AuditAction = "admin.user_update"
+	AuditActionAgentRegistrationTokenCreate AuditAction = "agent.registration_token_create"
+	AuditActionAuthLogin                    AuditAction = "auth.login"
+	AuditActionAuthLogout                   AuditAction = "auth.logout"
+	AuditActionAuthPasswordChange           AuditAction = "auth.password_change"
+	AuditActionChannelCreate                AuditAction = "channel.create"
+	AuditActionChannelDelete                AuditAction = "channel.delete"
+	AuditActionChannelUpdate                AuditAction = "channel.update"
+	AuditActionCheckCreate                  AuditAction = "check.create"
+	AuditActionCheckDelete                  AuditAction = "check.delete"
+	AuditActionCheckPause                   AuditAction = "check.pause"
+	AuditActionCheckResume                  AuditAction = "check.resume"
+	AuditActionCheckUpdate                  AuditAction = "check.update"
+	AuditActionImportApply                  AuditAction = "import.apply"
+	AuditActionImportRevealKeys             AuditAction = "import.reveal_keys"
+	AuditActionImportScan                   AuditAction = "import.scan"
+	AuditActionInboundKeyCreate             AuditAction = "inbound.key_create"
+	AuditActionInboundKeyRevoke             AuditAction = "inbound.key_revoke"
+	AuditActionIncidentAcknowledge          AuditAction = "incident.acknowledge"
+	AuditActionMaintenanceCreate            AuditAction = "maintenance.create"
+	AuditActionMaintenanceDelete            AuditAction = "maintenance.delete"
+	AuditActionMaintenanceUpdate            AuditAction = "maintenance.update"
+	AuditActionMemberInvite                 AuditAction = "member.invite"
+	AuditActionMemberJoin                   AuditAction = "member.join"
+	AuditActionMemberLeave                  AuditAction = "member.leave"
+	AuditActionMemberRemove                 AuditAction = "member.remove"
+	AuditActionMemberRoleChange             AuditAction = "member.role_change"
+	AuditActionOrgCreate                    AuditAction = "org.create"
+	AuditActionOrgDelete                    AuditAction = "org.delete"
+	AuditActionOrgPlanChange                AuditAction = "org.plan_change"
+	AuditActionOrgTransferCancel            AuditAction = "org.transfer_cancel"
+	AuditActionOrgTransferComplete          AuditAction = "org.transfer_complete"
+	AuditActionOrgTransferRequest           AuditAction = "org.transfer_request"
+	AuditActionOrgUpdate                    AuditAction = "org.update"
+	AuditActionProjectCreate                AuditAction = "project.create"
+	AuditActionProjectDelete                AuditAction = "project.delete"
+	AuditActionProjectMemberAdd             AuditAction = "project.member_add"
+	AuditActionProjectMemberRemove          AuditAction = "project.member_remove"
+	AuditActionProjectMemberRoleChange      AuditAction = "project.member_role_change"
+	AuditActionProjectUpdate                AuditAction = "project.update"
+	AuditActionStatusPageCreate             AuditAction = "status_page.create"
+	AuditActionStatusPageDelete             AuditAction = "status_page.delete"
+	AuditActionStatusPageUpdate             AuditAction = "status_page.update"
+	AuditActionTeamCreate                   AuditAction = "team.create"
+	AuditActionTeamDelete                   AuditAction = "team.delete"
+	AuditActionTeamMemberAdd                AuditAction = "team.member_add"
+	AuditActionTeamMemberRemove             AuditAction = "team.member_remove"
+	AuditActionTeamMemberRoleChange         AuditAction = "team.member_role_change"
+	AuditActionTeamUpdate                   AuditAction = "team.update"
+	AuditActionUserSupportAction            AuditAction = "user.support_action"
 )
 
 // Valid indicates whether the value is a known member of the AuditAction enum.
@@ -72,11 +80,15 @@ func (e AuditAction) Valid() bool {
 	switch e {
 	case AuditActionAccountDelete:
 		return true
+	case AuditActionAdminGeoLocationUpdate:
+		return true
 	case AuditActionAdminImpersonate:
 		return true
 	case AuditActionAdminUserDelete:
 		return true
 	case AuditActionAdminUserUpdate:
+		return true
+	case AuditActionAgentRegistrationTokenCreate:
 		return true
 	case AuditActionAuthLogin:
 		return true
@@ -99,6 +111,12 @@ func (e AuditAction) Valid() bool {
 	case AuditActionCheckResume:
 		return true
 	case AuditActionCheckUpdate:
+		return true
+	case AuditActionImportApply:
+		return true
+	case AuditActionImportRevealKeys:
+		return true
+	case AuditActionImportScan:
 		return true
 	case AuditActionInboundKeyCreate:
 		return true
@@ -127,6 +145,12 @@ func (e AuditAction) Valid() bool {
 	case AuditActionOrgDelete:
 		return true
 	case AuditActionOrgPlanChange:
+		return true
+	case AuditActionOrgTransferCancel:
+		return true
+	case AuditActionOrgTransferComplete:
+		return true
+	case AuditActionOrgTransferRequest:
 		return true
 	case AuditActionOrgUpdate:
 		return true
@@ -182,6 +206,30 @@ func (e AuthMethod) Valid() bool {
 	case BEARER:
 		return true
 	case NONE:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BulkCheckActionAction.
+const (
+	Delete BulkCheckActionAction = "delete"
+	Move   BulkCheckActionAction = "move"
+	Pause  BulkCheckActionAction = "pause"
+	Resume BulkCheckActionAction = "resume"
+)
+
+// Valid indicates whether the value is a known member of the BulkCheckActionAction enum.
+func (e BulkCheckActionAction) Valid() bool {
+	switch e {
+	case Delete:
+		return true
+	case Move:
+		return true
+	case Pause:
+		return true
+	case Resume:
 		return true
 	default:
 		return false
@@ -302,6 +350,24 @@ func (e OrgRole) Valid() bool {
 	}
 }
 
+// Defines values for OrganizationSettingsUpdateSsoDefaultRole.
+const (
+	OrganizationSettingsUpdateSsoDefaultRoleMEMBER OrganizationSettingsUpdateSsoDefaultRole = "MEMBER"
+	OrganizationSettingsUpdateSsoDefaultRoleVIEWER OrganizationSettingsUpdateSsoDefaultRole = "VIEWER"
+)
+
+// Valid indicates whether the value is a known member of the OrganizationSettingsUpdateSsoDefaultRole enum.
+func (e OrganizationSettingsUpdateSsoDefaultRole) Valid() bool {
+	switch e {
+	case OrganizationSettingsUpdateSsoDefaultRoleMEMBER:
+		return true
+	case OrganizationSettingsUpdateSsoDefaultRoleVIEWER:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for PingType.
 const (
 	FAIL    PingType = "FAIL"
@@ -328,6 +394,7 @@ func (e PingType) Valid() bool {
 
 // Defines values for PlanType.
 const (
+	BUSINESS   PlanType = "BUSINESS"
 	CUSTOM     PlanType = "CUSTOM"
 	ENTERPRISE PlanType = "ENTERPRISE"
 	FREE       PlanType = "FREE"
@@ -337,6 +404,8 @@ const (
 // Valid indicates whether the value is a known member of the PlanType enum.
 func (e PlanType) Valid() bool {
 	switch e {
+	case BUSINESS:
+		return true
 	case CUSTOM:
 		return true
 	case ENTERPRISE:
@@ -344,6 +413,60 @@ func (e PlanType) Valid() bool {
 	case FREE:
 		return true
 	case PRO:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlaybookConditionOperator.
+const (
+	Between     PlaybookConditionOperator = "between"
+	Contains    PlaybookConditionOperator = "contains"
+	Equals      PlaybookConditionOperator = "equals"
+	Exists      PlaybookConditionOperator = "exists"
+	In          PlaybookConditionOperator = "in"
+	NotContains PlaybookConditionOperator = "not_contains"
+	NotEquals   PlaybookConditionOperator = "not_equals"
+	Regex       PlaybookConditionOperator = "regex"
+)
+
+// Valid indicates whether the value is a known member of the PlaybookConditionOperator enum.
+func (e PlaybookConditionOperator) Valid() bool {
+	switch e {
+	case Between:
+		return true
+	case Contains:
+		return true
+	case Equals:
+		return true
+	case Exists:
+		return true
+	case In:
+		return true
+	case NotContains:
+		return true
+	case NotEquals:
+		return true
+	case Regex:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for PlaybookConditionsLogic.
+const (
+	AND PlaybookConditionsLogic = "AND"
+	OR  PlaybookConditionsLogic = "OR"
+)
+
+// Valid indicates whether the value is a known member of the PlaybookConditionsLogic enum.
+func (e PlaybookConditionsLogic) Valid() bool {
+	switch e {
+	case AND:
+		return true
+	case OR:
 		return true
 	default:
 		return false
@@ -365,30 +488,6 @@ func (e ProjectRole) Valid() bool {
 	case ProjectRoleMEMBER:
 		return true
 	case ProjectRoleVIEWER:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for SSOProviderType.
-const (
-	GITHUB SSOProviderType = "GITHUB"
-	GOOGLE SSOProviderType = "GOOGLE"
-	OIDC   SSOProviderType = "OIDC"
-	SAML   SSOProviderType = "SAML"
-)
-
-// Valid indicates whether the value is a known member of the SSOProviderType enum.
-func (e SSOProviderType) Valid() bool {
-	switch e {
-	case GITHUB:
-		return true
-	case GOOGLE:
-		return true
-	case OIDC:
-		return true
-	case SAML:
 		return true
 	default:
 		return false
@@ -434,12 +533,6 @@ func (e UserRole) Valid() bool {
 	}
 }
 
-// AccountDeleteRequest Request to permanently delete the authenticated user's own account.
-type AccountDeleteRequest struct {
-	Code     *string `json:"code,omitempty"`
-	Password string  `json:"password"`
-}
-
 // ActionItemUpdate defines model for ActionItemUpdate.
 type ActionItemUpdate struct {
 	AssigneeUserId *int                `json:"assignee_user_id,omitempty"`
@@ -448,77 +541,10 @@ type ActionItemUpdate struct {
 	Status         *string             `json:"status,omitempty"`
 }
 
-// AdminFeedbackUpdate defines model for AdminFeedbackUpdate.
-type AdminFeedbackUpdate struct {
-	AdminNotes *string `json:"admin_notes,omitempty"`
-	Priority   *string `json:"priority,omitempty"`
-	Status     *string `json:"status,omitempty"`
-}
-
-// AdminMembershipCreate Admin-only direct membership assignment (bypasses invitation flow).
-type AdminMembershipCreate struct {
-	Role   *OrgRole `json:"role,omitempty"`
-	UserId int      `json:"user_id"`
-}
-
-// AdminMembershipResponse Membership row for admin views.
-type AdminMembershipResponse struct {
-	AcceptedAt     *string `json:"accepted_at,omitempty"`
-	Email          *string `json:"email,omitempty"`
-	FullName       *string `json:"full_name,omitempty"`
-	IsPending      bool    `json:"is_pending"`
-	OrganizationId int     `json:"organization_id"`
-	Role           OrgRole `json:"role"`
-	UserId         int     `json:"user_id"`
-}
-
-// AdminOrganizationCreate Admin-only organization creation with explicit owner assignment.
-type AdminOrganizationCreate struct {
-	BillingEmail *string `json:"billing_email,omitempty"`
-	Name         string  `json:"name"`
-	OwnerUserId  int     `json:"owner_user_id"`
-	PlanId       *int    `json:"plan_id,omitempty"`
-	Slug         *string `json:"slug,omitempty"`
-}
-
-// AdminOrganizationUpdate Admin-only organization update with all override options.
-type AdminOrganizationUpdate struct {
-	BillingEmail      *string                 `json:"billing_email,omitempty"`
-	CustomFeatures    *map[string]interface{} `json:"custom_features,omitempty"`
-	CustomMaxChecks   *int                    `json:"custom_max_checks,omitempty"`
-	CustomMinInterval *int                    `json:"custom_min_interval,omitempty"`
-	Name              *string                 `json:"name,omitempty"`
-	PlanId            *int                    `json:"plan_id,omitempty"`
-	Slug              *string                 `json:"slug,omitempty"`
-	StripeCustomerId  *string                 `json:"stripe_customer_id,omitempty"`
-}
-
-// AdminUserUpdate Admin-only user update.
-type AdminUserUpdate struct {
-	DefaultOrganizationId *int                 `json:"default_organization_id,omitempty"`
-	Email                 *openapi_types.Email `json:"email,omitempty"`
-	IsActive              *bool                `json:"is_active,omitempty"`
-	IsVerified            *bool                `json:"is_verified,omitempty"`
-	Role                  *UserRole            `json:"role,omitempty"`
-}
-
-// AgentHeartbeatRequest defines model for AgentHeartbeatRequest.
-type AgentHeartbeatRequest struct {
-	ChecksExecuted *int    `json:"checks_executed,omitempty"`
-	ChecksFailed   *int    `json:"checks_failed,omitempty"`
-	Hostname       *string `json:"hostname,omitempty"`
-	OsInfo         *string `json:"os_info,omitempty"`
-	PublicIp       *string `json:"public_ip,omitempty"`
-	Version        *string `json:"version,omitempty"`
-}
-
-// AgentRegisterRequest defines model for AgentRegisterRequest.
-type AgentRegisterRequest struct {
-	Hostname          *string `json:"hostname,omitempty"`
-	Name              string  `json:"name"`
-	OsInfo            *string `json:"os_info,omitempty"`
-	RegistrationToken string  `json:"registration_token"`
-	Version           *string `json:"version,omitempty"`
+// AffectedComponentIn defines model for AffectedComponentIn.
+type AffectedComponentIn struct {
+	ComponentId int    `json:"component_id"`
+	Status      string `json:"status"`
 }
 
 // AgentRegistrationTokenResponse defines model for AgentRegistrationTokenResponse.
@@ -529,9 +555,13 @@ type AgentRegistrationTokenResponse struct {
 	Token         string `json:"token"`
 }
 
-// AgentResultsRequest defines model for AgentResultsRequest.
-type AgentResultsRequest struct {
-	Results []CheckResultItem `json:"results"`
+// AgentSourceState One assigned private agent of a check. stale: no sample fresher than 3x the check interval
+// (or none ever), the rule aggregation uses to leave the agent out (status_aggregation).
+type AgentSourceState struct {
+	AgentId   int     `json:"agent_id"`
+	Key       string  `json:"key"`
+	Stale     bool    `json:"stale"`
+	UpdatedAt *string `json:"updated_at,omitempty"`
 }
 
 // AuditAction Actions that can be logged in audit trail.
@@ -577,26 +607,6 @@ type BodyAddCheckProviderDependencyApiChecksCheckIdProviderDependenciesPost stru
 	ProviderKey string  `json:"provider_key"`
 }
 
-// BodyLoginForAccessTokenApiAuthTokenPost defines model for Body_login_for_access_token_api_auth_token_post.
-type BodyLoginForAccessTokenApiAuthTokenPost struct {
-	ClientId     *string `json:"client_id,omitempty"`
-	ClientSecret *string `json:"client_secret,omitempty"`
-	GrantType    *string `json:"grant_type,omitempty"`
-	Password     string  `json:"password"`
-	Scope        *string `json:"scope,omitempty"`
-	Username     string  `json:"username"`
-}
-
-// BodySubmitFeedbackApiFeedbackPost defines model for Body_submit_feedback_api_feedback__post.
-type BodySubmitFeedbackApiFeedbackPost struct {
-	Category    *string             `json:"category,omitempty"`
-	Description string              `json:"description"`
-	PageUrl     *string             `json:"page_url,omitempty"`
-	Screenshot  *openapi_types.File `json:"screenshot,omitempty"`
-	Title       string              `json:"title"`
-	UserAgent   *string             `json:"user_agent,omitempty"`
-}
-
 // BodyUpdateCheckProviderDependencyApiChecksCheckIdProviderDependenciesLinkIdPut defines model for Body_update_check_provider_dependency_api_checks__check_id__provider_dependencies__link_id__put.
 type BodyUpdateCheckProviderDependencyApiChecksCheckIdProviderDependenciesLinkIdPut struct {
 	Confirmed *bool   `json:"confirmed,omitempty"`
@@ -608,38 +618,38 @@ type BodyUploadAttachmentApiOrganizationsOrgIdWarRoomsRoomIdAttachmentsPost stru
 	File openapi_types.File `json:"file"`
 }
 
+// BotUaStateResponse defines model for BotUaStateResponse.
+type BotUaStateResponse struct {
+	BotFinalUrl       *string `json:"bot_final_url,omitempty"`
+	BrowserFinalUrl   *string `json:"browser_final_url,omitempty"`
+	CheckedAt         string  `json:"checked_at"`
+	ConfirmedState    *string `json:"confirmed_state,omitempty"`
+	DifferentSince    *string `json:"different_since,omitempty"`
+	Excerpt           *string `json:"excerpt,omitempty"`
+	InconclusiveSince *string `json:"inconclusive_since,omitempty"`
+	Location          *string `json:"location,omitempty"`
+	Reason            *string `json:"reason,omitempty"`
+	State             string  `json:"state"`
+}
+
 // BulkAddMembersRequest defines model for BulkAddMembersRequest.
 type BulkAddMembersRequest struct {
 	Role    *ProjectRole `json:"role,omitempty"`
 	UserIds []int        `json:"user_ids"`
 }
 
-// BulkOperationResult Result of a bulk operation.
-type BulkOperationResult struct {
-	FailedCount  int    `json:"failed_count"`
-	FailedIds    *[]int `json:"failed_ids,omitempty"`
-	Message      string `json:"message"`
-	SuccessCount int    `json:"success_count"`
+// BulkCheckAction defines model for BulkCheckAction.
+type BulkCheckAction struct {
+	Action    BulkCheckActionAction `json:"action"`
+	CheckIds  []int                 `json:"check_ids"`
+	ProjectId *int                  `json:"project_id,omitempty"`
 }
 
-// BulkOrganizationIds List of organization IDs for bulk operations.
-type BulkOrganizationIds struct {
-	OrganizationIds []int `json:"organization_ids"`
-}
+// BulkCheckActionAction defines model for BulkCheckAction.Action.
+type BulkCheckActionAction string
 
 // BulkRemoveMembersRequest defines model for BulkRemoveMembersRequest.
 type BulkRemoveMembersRequest struct {
-	UserIds []int `json:"user_ids"`
-}
-
-// BulkSuspendRequest Request to suspend multiple users or organizations.
-type BulkSuspendRequest struct {
-	Ids    []int   `json:"ids"`
-	Reason *string `json:"reason,omitempty"`
-}
-
-// BulkUserIds List of user IDs for bulk operations.
-type BulkUserIds struct {
 	UserIds []int `json:"user_ids"`
 }
 
@@ -658,6 +668,35 @@ type ChannelTestResponse struct {
 // ChannelType defines model for ChannelType.
 type ChannelType string
 
+// ChatSubscriberOut defines model for ChatSubscriberOut.
+type ChatSubscriberOut struct {
+	ChannelName    *string `json:"channel_name,omitempty"`
+	CreatedAt      *string `json:"created_at,omitempty"`
+	DisabledReason *string `json:"disabled_reason,omitempty"`
+	FailureCount   int     `json:"failure_count"`
+	Id             int     `json:"id"`
+	IsActive       bool    `json:"is_active"`
+	LastSuccessAt  *string `json:"last_success_at,omitempty"`
+	Provider       string  `json:"provider"`
+	TeamName       *string `json:"team_name,omitempty"`
+}
+
+// ChatSubscribersOut defines model for ChatSubscribersOut.
+type ChatSubscribersOut struct {
+	Counts      map[string]interface{} `json:"counts"`
+	Subscribers []ChatSubscriberOut    `json:"subscribers"`
+}
+
+// CheckAgentEventResponse defines model for CheckAgentEventResponse.
+type CheckAgentEventResponse struct {
+	AgentId    *int    `json:"agent_id,omitempty"`
+	AgentName  string  `json:"agent_name"`
+	CreatedAt  string  `json:"created_at"`
+	Event      string  `json:"event"`
+	Id         int     `json:"id"`
+	LastSeenAt *string `json:"last_seen_at,omitempty"`
+}
+
 // CheckChannelAssignment Request body for assigning channels to a check.
 type CheckChannelAssignment struct {
 	ChannelIds []int `json:"channel_ids"`
@@ -674,6 +713,8 @@ type CheckCreate struct {
 	AuthMethod                   *AuthMethod             `json:"auth_method,omitempty"`
 	AuthPassword                 *string                 `json:"auth_password,omitempty"`
 	AuthUsername                 *string                 `json:"auth_username,omitempty"`
+	BotUaComparisonEnabled       *bool                   `json:"bot_ua_comparison_enabled,omitempty"`
+	BotUaInterval                *int                    `json:"bot_ua_interval,omitempty"`
 	CheckSourceCritical          *map[string]interface{} `json:"check_source_critical,omitempty"`
 	ContentChangeEnabled         *bool                   `json:"content_change_enabled,omitempty"`
 	ContentChangeSeverity        *string                 `json:"content_change_severity,omitempty"`
@@ -718,6 +759,7 @@ type CheckCreate struct {
 	FtpProtocol                  *string                 `json:"ftp_protocol,omitempty"`
 	FtpUsername                  *string                 `json:"ftp_username,omitempty"`
 	GeoContentConsistencyEnabled *bool                   `json:"geo_content_consistency_enabled,omitempty"`
+	GeoExcludedLocations         *[]int                  `json:"geo_excluded_locations,omitempty"`
 	GeoMonitoringEnabled         *bool                   `json:"geo_monitoring_enabled,omitempty"`
 	GracePeriod                  *int                    `json:"grace_period,omitempty"`
 	Host                         *string                 `json:"host,omitempty"`
@@ -808,6 +850,8 @@ type CheckPreferencesUpdate struct {
 // CheckResponse defines model for CheckResponse.
 type CheckResponse struct {
 	AgentLocationStatuses        *map[string]interface{} `json:"agent_location_statuses,omitempty"`
+	AgentNames                   *map[string]string      `json:"agent_names,omitempty"`
+	AgentSources                 *[]AgentSourceState     `json:"agent_sources,omitempty"`
 	AlertAfterFailures           *int                    `json:"alert_after_failures,omitempty"`
 	ApiScenarioSecretKeys        *[]string               `json:"api_scenario_secret_keys,omitempty"`
 	ApiScenarioSecrets           *map[string]interface{} `json:"api_scenario_secrets,omitempty"`
@@ -820,6 +864,9 @@ type CheckResponse struct {
 	AuthMethod                   *AuthMethod             `json:"auth_method,omitempty"`
 	AuthPassword                 *string                 `json:"auth_password,omitempty"`
 	AuthUsername                 *string                 `json:"auth_username,omitempty"`
+	BotUaComparisonEnabled       *bool                   `json:"bot_ua_comparison_enabled,omitempty"`
+	BotUaInterval                *int                    `json:"bot_ua_interval,omitempty"`
+	BotUaState                   *BotUaStateResponse     `json:"bot_ua_state,omitempty"`
 	CheckSourceCritical          *map[string]interface{} `json:"check_source_critical,omitempty"`
 	ContentBaselineEmpty         *bool                   `json:"content_baseline_empty,omitempty"`
 	ContentChangeEnabled         *bool                   `json:"content_change_enabled,omitempty"`
@@ -907,6 +954,8 @@ type CheckResponse struct {
 	IsActive                     *bool                   `json:"is_active,omitempty"`
 	LastDuration                 *int                    `json:"last_duration,omitempty"`
 	LastPing                     *string                 `json:"last_ping,omitempty"`
+	LastPingIp                   *string                 `json:"last_ping_ip,omitempty"`
+	LastPingUserAgent            *string                 `json:"last_ping_user_agent,omitempty"`
 	LastStart                    *string                 `json:"last_start,omitempty"`
 	MailBlacklistServers         *string                 `json:"mail_blacklist_servers,omitempty"`
 	MailCheckBlacklist           *bool                   `json:"mail_check_blacklist,omitempty"`
@@ -930,6 +979,7 @@ type CheckResponse struct {
 	MailSmtpPort                 *int                    `json:"mail_smtp_port,omitempty"`
 	MailSmtpStarttls             *bool                   `json:"mail_smtp_starttls,omitempty"`
 	Name                         string                  `json:"name"`
+	NoFreshData                  *bool                   `json:"no_fresh_data,omitempty"`
 	OidcConfig                   *map[string]interface{} `json:"oidc_config,omitempty"`
 	OidcRealmStatuses            *map[string]interface{} `json:"oidc_realm_statuses,omitempty"`
 	OrganizationId               *int                    `json:"organization_id,omitempty"`
@@ -944,6 +994,7 @@ type CheckResponse struct {
 	PagespeedInterval            *int                    `json:"pagespeed_interval,omitempty"`
 	PagespeedResults             *map[string]interface{} `json:"pagespeed_results,omitempty"`
 	PagespeedScore               *int                    `json:"pagespeed_score,omitempty"`
+	PausedAt                     *string                 `json:"paused_at,omitempty"`
 	PingCount                    *int                    `json:"ping_count,omitempty"`
 	Port                         *int                    `json:"port,omitempty"`
 	ProjectId                    *int                    `json:"project_id,omitempty"`
@@ -963,6 +1014,7 @@ type CheckResponse struct {
 	SslCaaValid                  *bool                   `json:"ssl_caa_valid,omitempty"`
 	SslChainError                *string                 `json:"ssl_chain_error,omitempty"`
 	SslChainValid                *bool                   `json:"ssl_chain_valid,omitempty"`
+	SslChainWarning              *string                 `json:"ssl_chain_warning,omitempty"`
 	SslCipherStrength            *int                    `json:"ssl_cipher_strength,omitempty"`
 	SslCipherSuite               *string                 `json:"ssl_cipher_suite,omitempty"`
 	SslExpiry                    *string                 `json:"ssl_expiry,omitempty"`
@@ -981,16 +1033,6 @@ type CheckResponse struct {
 	Uuid                         string                  `json:"uuid"`
 }
 
-// CheckResultItem defines model for CheckResultItem.
-type CheckResultItem struct {
-	CheckId      int                     `json:"check_id"`
-	Details      *map[string]interface{} `json:"details,omitempty"`
-	ErrorMessage *string                 `json:"error_message,omitempty"`
-	ExecutedAt   *string                 `json:"executed_at,omitempty"`
-	ResponseTime *int                    `json:"response_time,omitempty"`
-	Status       string                  `json:"status"`
-}
-
 // CheckStatus defines model for CheckStatus.
 type CheckStatus string
 
@@ -1005,6 +1047,8 @@ type CheckUpdate struct {
 	AuthMethod                   *AuthMethod             `json:"auth_method,omitempty"`
 	AuthPassword                 *string                 `json:"auth_password,omitempty"`
 	AuthUsername                 *string                 `json:"auth_username,omitempty"`
+	BotUaComparisonEnabled       *bool                   `json:"bot_ua_comparison_enabled,omitempty"`
+	BotUaInterval                *int                    `json:"bot_ua_interval,omitempty"`
 	CheckSourceCritical          *map[string]interface{} `json:"check_source_critical,omitempty"`
 	ContentChangeEnabled         *bool                   `json:"content_change_enabled,omitempty"`
 	ContentChangeSeverity        *string                 `json:"content_change_severity,omitempty"`
@@ -1108,17 +1152,6 @@ type CheckUpdate struct {
 	Url                          *string                 `json:"url,omitempty"`
 }
 
-// CheckoutRequest defines model for CheckoutRequest.
-type CheckoutRequest struct {
-	OrgId  int `json:"org_id"`
-	PlanId int `json:"plan_id"`
-}
-
-// CheckoutResponse defines model for CheckoutResponse.
-type CheckoutResponse struct {
-	CheckoutUrl string `json:"checkout_url"`
-}
-
 // CloudIncident defines model for CloudIncident.
 type CloudIncident struct {
 	Region      *string `json:"region,omitempty"`
@@ -1147,11 +1180,57 @@ type CloudSubscriptionUpsert struct {
 	Provider         string `json:"provider"`
 }
 
+// ComponentCreate defines model for ComponentCreate.
+type ComponentCreate struct {
+	AgentId       *int    `json:"agent_id,omitempty"`
+	CheckId       *int    `json:"check_id,omitempty"`
+	Description   *string `json:"description,omitempty"`
+	GeoLocationId *int    `json:"geo_location_id,omitempty"`
+	GroupId       *int    `json:"group_id,omitempty"`
+	Name          *string `json:"name,omitempty"`
+	ShowLatency   *bool   `json:"show_latency,omitempty"`
+	ShowUptime    *bool   `json:"show_uptime,omitempty"`
+	Status        *string `json:"status,omitempty"`
+}
+
+// ComponentEdit defines model for ComponentEdit.
+type ComponentEdit struct {
+	Description *string `json:"description,omitempty"`
+	GroupId     *int    `json:"group_id,omitempty"`
+	Name        *string `json:"name,omitempty"`
+	ShowLatency *bool   `json:"show_latency,omitempty"`
+	ShowUptime  *bool   `json:"show_uptime,omitempty"`
+	Status      *string `json:"status,omitempty"`
+}
+
+// ComponentOrder defines model for ComponentOrder.
+type ComponentOrder struct {
+	Items []ComponentOrderItem `json:"items"`
+}
+
+// ComponentOrderItem defines model for ComponentOrderItem.
+type ComponentOrderItem struct {
+	GroupId *int `json:"group_id,omitempty"`
+	Id      int  `json:"id"`
+}
+
 // ContactMethodCreate defines model for ContactMethodCreate.
 type ContactMethodCreate struct {
 	Kind  string  `json:"kind"`
 	Label *string `json:"label,omitempty"`
 	Value *string `json:"value,omitempty"`
+}
+
+// ContactMethodCreatedResponse defines model for ContactMethodCreatedResponse.
+type ContactMethodCreatedResponse struct {
+	CreatedAt        string  `json:"created_at"`
+	Enabled          bool    `json:"enabled"`
+	Id               int     `json:"id"`
+	Kind             string  `json:"kind"`
+	Label            *string `json:"label"`
+	Value            *string `json:"value"`
+	VerificationSent *bool   `json:"verification_sent,omitempty"`
+	Verified         bool    `json:"verified"`
 }
 
 // ContactMethodResponse defines model for ContactMethodResponse.
@@ -1196,20 +1275,6 @@ type CreateChangeEventBody struct {
 	Source         string                  `json:"source"`
 	TriggeredBy    *string                 `json:"triggered_by,omitempty"`
 	Url            *string                 `json:"url,omitempty"`
-}
-
-// CreateRegistrationTokenRequest defines model for CreateRegistrationTokenRequest.
-type CreateRegistrationTokenRequest struct {
-	GeoLocationId     *int     `json:"geo_location_id,omitempty"`
-	LocationCode      *string  `json:"location_code,omitempty"`
-	LocationCountry   *string  `json:"location_country,omitempty"`
-	LocationLatitude  *float64 `json:"location_latitude,omitempty"`
-	LocationLongitude *float64 `json:"location_longitude,omitempty"`
-	LocationName      *string  `json:"location_name,omitempty"`
-	LocationRegion    *string  `json:"location_region,omitempty"`
-	Mode              *string  `json:"mode,omitempty"`
-	Name              string   `json:"name"`
-	OrganizationId    *int     `json:"organization_id,omitempty"`
 }
 
 // CustomStatusPageCreate defines model for CustomStatusPageCreate.
@@ -1257,28 +1322,31 @@ type EarlyWarningsResponse struct {
 
 // EscalationPolicyCreate defines model for EscalationPolicyCreate.
 type EscalationPolicyCreate struct {
-	Name  string                  `json:"name"`
-	Steps *[]EscalationStepSchema `json:"steps,omitempty"`
+	Name                    string                  `json:"name"`
+	ReminderIntervalMinutes *int                    `json:"reminder_interval_minutes,omitempty"`
+	Steps                   *[]EscalationStepSchema `json:"steps,omitempty"`
 }
 
 // EscalationPolicyResponse defines model for EscalationPolicyResponse.
 type EscalationPolicyResponse struct {
-	CreatedAt      *string                   `json:"created_at,omitempty"`
-	Id             int                       `json:"id"`
-	IsActive       bool                      `json:"is_active"`
-	Name           string                    `json:"name"`
-	OrganizationId int                       `json:"organization_id"`
-	Steps          *[]EscalationStepResponse `json:"steps,omitempty"`
-	TeamId         *int                      `json:"team_id,omitempty"`
-	TeamName       *string                   `json:"team_name,omitempty"`
-	UpdatedAt      *string                   `json:"updated_at,omitempty"`
+	CreatedAt               *string                   `json:"created_at,omitempty"`
+	Id                      int                       `json:"id"`
+	IsActive                bool                      `json:"is_active"`
+	Name                    string                    `json:"name"`
+	OrganizationId          int                       `json:"organization_id"`
+	ReminderIntervalMinutes *int                      `json:"reminder_interval_minutes,omitempty"`
+	Steps                   *[]EscalationStepResponse `json:"steps,omitempty"`
+	TeamId                  *int                      `json:"team_id,omitempty"`
+	TeamName                *string                   `json:"team_name,omitempty"`
+	UpdatedAt               *string                   `json:"updated_at,omitempty"`
 }
 
 // EscalationPolicyUpdate defines model for EscalationPolicyUpdate.
 type EscalationPolicyUpdate struct {
-	IsActive *bool                   `json:"is_active,omitempty"`
-	Name     *string                 `json:"name,omitempty"`
-	Steps    *[]EscalationStepSchema `json:"steps,omitempty"`
+	IsActive                *bool                   `json:"is_active,omitempty"`
+	Name                    *string                 `json:"name,omitempty"`
+	ReminderIntervalMinutes *int                    `json:"reminder_interval_minutes,omitempty"`
+	Steps                   *[]EscalationStepSchema `json:"steps,omitempty"`
 }
 
 // EscalationStepResponse defines model for EscalationStepResponse.
@@ -1299,6 +1367,7 @@ type EscalationStepResponse struct {
 // EscalationStepSchema defines model for EscalationStepSchema.
 type EscalationStepSchema struct {
 	DelayMinutes          *int                    `json:"delay_minutes,omitempty"`
+	Id                    *int                    `json:"id,omitempty"`
 	StepOrder             *int                    `json:"step_order,omitempty"`
 	TargetChannelId       *int                    `json:"target_channel_id,omitempty"`
 	TargetScheduleId      *int                    `json:"target_schedule_id,omitempty"`
@@ -1311,30 +1380,23 @@ type EscalationStepSchema struct {
 	WebhookUrl            *string                 `json:"webhook_url,omitempty"`
 }
 
-// FeedbackResponse defines model for FeedbackResponse.
-type FeedbackResponse struct {
-	AdminNotes         *string `json:"admin_notes"`
-	Category           string  `json:"category"`
-	CreatedAt          string  `json:"created_at"`
-	DeckCardUrl        *string `json:"deck_card_url,omitempty"`
-	Description        string  `json:"description"`
-	Id                 int     `json:"id"`
-	OrganizationId     *int    `json:"organization_id"`
-	PageUrl            *string `json:"page_url"`
-	Priority           string  `json:"priority"`
-	ResolvedAt         *string `json:"resolved_at"`
-	ScreenshotFilename *string `json:"screenshot_filename,omitempty"`
-	Status             string  `json:"status"`
-	Title              string  `json:"title"`
-	UpdatedAt          string  `json:"updated_at"`
-	UserAgent          *string `json:"user_agent"`
-	UserEmail          *string `json:"user_email,omitempty"`
-	UserId             int     `json:"user_id"`
+// GroupCreate defines model for GroupCreate.
+type GroupCreate struct {
+	CollapsedByDefault *bool   `json:"collapsed_by_default,omitempty"`
+	Description        *string `json:"description,omitempty"`
+	Name               string  `json:"name"`
 }
 
-// ForgotPasswordRequest Request for forgot password.
-type ForgotPasswordRequest struct {
-	Email openapi_types.Email `json:"email"`
+// GroupEdit defines model for GroupEdit.
+type GroupEdit struct {
+	CollapsedByDefault *bool   `json:"collapsed_by_default,omitempty"`
+	Description        *string `json:"description,omitempty"`
+	Name               *string `json:"name,omitempty"`
+}
+
+// GroupOrder defines model for GroupOrder.
+type GroupOrder struct {
+	Ids []int `json:"ids"`
 }
 
 // HTTPValidationError defines model for HTTPValidationError.
@@ -1342,60 +1404,77 @@ type HTTPValidationError struct {
 	Detail *[]ValidationError `json:"detail,omitempty"`
 }
 
-// IngestPayload defines model for IngestPayload.
-type IngestPayload struct {
-	Component     *string                 `json:"component,omitempty"`
-	CustomDetails *map[string]interface{} `json:"custom_details,omitempty"`
-	Group         *string                 `json:"group,omitempty"`
-	Severity      *string                 `json:"severity,omitempty"`
-	Source        *string                 `json:"source,omitempty"`
-	Summary       string                  `json:"summary"`
+// IncidentCreate defines model for IncidentCreate.
+type IncidentCreate struct {
+	AffectedComponents      *[]AffectedComponentIn `json:"affected_components,omitempty"`
+	Impact                  *string                `json:"impact,omitempty"`
+	Message                 string                 `json:"message"`
+	Notify                  *bool                  `json:"notify,omitempty"`
+	SourceInboundIncidentId *int                   `json:"source_inbound_incident_id,omitempty"`
+	Status                  *string                `json:"status,omitempty"`
+	Title                   string                 `json:"title"`
 }
 
-// IngestRequest defines model for IngestRequest.
-type IngestRequest struct {
-	DedupKey    *string        `json:"dedup_key,omitempty"`
-	EventAction string         `json:"event_action"`
-	Payload     *IngestPayload `json:"payload,omitempty"`
-	RoutingKey  string         `json:"routing_key"`
+// IncidentEdit defines model for IncidentEdit.
+type IncidentEdit struct {
+	AffectedComponents *[]AffectedComponentIn `json:"affected_components,omitempty"`
+	Impact             *string                `json:"impact,omitempty"`
+	Title              *string                `json:"title,omitempty"`
+}
+
+// IncidentUpdateCreate defines model for IncidentUpdateCreate.
+type IncidentUpdateCreate struct {
+	AffectedComponents *[]AffectedComponentIn `json:"affected_components,omitempty"`
+	Message            string                 `json:"message"`
+	Notify             *bool                  `json:"notify,omitempty"`
+	Status             string                 `json:"status"`
 }
 
 // IntegrationKeyCreate defines model for IntegrationKeyCreate.
 type IntegrationKeyCreate struct {
+	AlertTimeoutSeconds   *int    `json:"alert_timeout_seconds,omitempty"`
 	EscalationPolicyId    int     `json:"escalation_policy_id"`
 	GroupingType          *string `json:"grouping_type,omitempty"`
 	GroupingWindowSeconds *int    `json:"grouping_window_seconds,omitempty"`
 	Name                  string  `json:"name"`
 }
 
-// InvitationAccept defines model for InvitationAccept.
-type InvitationAccept struct {
-	Token string `json:"token"`
+// IntegrationKeyUpdate defines model for IntegrationKeyUpdate.
+type IntegrationKeyUpdate struct {
+	AlertTimeoutSeconds *int `json:"alert_timeout_seconds,omitempty"`
 }
 
 // LayerCreate defines model for LayerCreate.
 type LayerCreate struct {
-	EndTime      *string              `json:"end_time,omitempty"`
-	Name         string               `json:"name"`
-	Participants *[]ParticipantSchema `json:"participants,omitempty"`
-	Priority     *int                 `json:"priority,omitempty"`
-	RotationType *string              `json:"rotation_type,omitempty"`
-	StartTime    *string              `json:"start_time,omitempty"`
-	Timezone     *string              `json:"timezone,omitempty"`
-	Weekdays     *[]int               `json:"weekdays,omitempty"`
+	EndTime        *string              `json:"end_time,omitempty"`
+	Name           string               `json:"name"`
+	Participants   *[]ParticipantSchema `json:"participants,omitempty"`
+	Priority       *int                 `json:"priority,omitempty"`
+	RotationEnd    *string              `json:"rotation_end,omitempty"`
+	RotationLength *int                 `json:"rotation_length,omitempty"`
+	RotationStart  *string              `json:"rotation_start,omitempty"`
+	RotationType   *string              `json:"rotation_type,omitempty"`
+	RotationUnit   *string              `json:"rotation_unit,omitempty"`
+	StartTime      *string              `json:"start_time,omitempty"`
+	Timezone       *string              `json:"timezone,omitempty"`
+	Weekdays       *[]int               `json:"weekdays,omitempty"`
 }
 
 // LayerUpdate defines model for LayerUpdate.
 type LayerUpdate struct {
-	EndTime      *string              `json:"end_time,omitempty"`
-	IsActive     *bool                `json:"is_active,omitempty"`
-	Name         *string              `json:"name,omitempty"`
-	Participants *[]ParticipantSchema `json:"participants,omitempty"`
-	Priority     *int                 `json:"priority,omitempty"`
-	RotationType *string              `json:"rotation_type,omitempty"`
-	StartTime    *string              `json:"start_time,omitempty"`
-	Timezone     *string              `json:"timezone,omitempty"`
-	Weekdays     *[]int               `json:"weekdays,omitempty"`
+	EndTime        *string              `json:"end_time,omitempty"`
+	IsActive       *bool                `json:"is_active,omitempty"`
+	Name           *string              `json:"name,omitempty"`
+	Participants   *[]ParticipantSchema `json:"participants,omitempty"`
+	Priority       *int                 `json:"priority,omitempty"`
+	RotationEnd    *string              `json:"rotation_end,omitempty"`
+	RotationLength *int                 `json:"rotation_length,omitempty"`
+	RotationStart  *string              `json:"rotation_start,omitempty"`
+	RotationType   *string              `json:"rotation_type,omitempty"`
+	RotationUnit   *string              `json:"rotation_unit,omitempty"`
+	StartTime      *string              `json:"start_time,omitempty"`
+	Timezone       *string              `json:"timezone,omitempty"`
+	Weekdays       *[]int               `json:"weekdays,omitempty"`
 }
 
 // LifecycleCatalogueItem defines model for LifecycleCatalogueItem.
@@ -1454,58 +1533,41 @@ type LifecycleWatchUpsert struct {
 	Vendor       string  `json:"vendor"`
 }
 
-// MFABackupCodesResponse Response with backup codes.
-type MFABackupCodesResponse struct {
-	Codes          []string `json:"codes"`
-	RemainingCount int      `json:"remaining_count"`
+// MaintenanceCreate defines model for MaintenanceCreate.
+type MaintenanceCreate struct {
+	AffectedComponents  *[]AffectedComponentIn `json:"affected_components,omitempty"`
+	AffectedSystems     *string                `json:"affected_systems,omitempty"`
+	AutoComplete        *bool                  `json:"auto_complete,omitempty"`
+	AutoStart           *bool                  `json:"auto_start,omitempty"`
+	CheckIds            *[]int                 `json:"check_ids,omitempty"`
+	Description         *string                `json:"description,omitempty"`
+	NotifyBeforeMinutes *int                   `json:"notify_before_minutes,omitempty"`
+	NotifySubscribers   *bool                  `json:"notify_subscribers,omitempty"`
+	ScheduledEnd        string                 `json:"scheduled_end"`
+	ScheduledStart      string                 `json:"scheduled_start"`
+	Title               string                 `json:"title"`
 }
 
-// MFADisableRequest Request to disable MFA.
-type MFADisableRequest struct {
-	Code     string `json:"code"`
-	Password string `json:"password"`
+// MaintenanceEdit defines model for MaintenanceEdit.
+type MaintenanceEdit struct {
+	AffectedComponents  *[]AffectedComponentIn `json:"affected_components,omitempty"`
+	AffectedSystems     *string                `json:"affected_systems,omitempty"`
+	AutoComplete        *bool                  `json:"auto_complete,omitempty"`
+	AutoStart           *bool                  `json:"auto_start,omitempty"`
+	CheckIds            *[]int                 `json:"check_ids,omitempty"`
+	Description         *string                `json:"description,omitempty"`
+	NotifyBeforeMinutes *int                   `json:"notify_before_minutes,omitempty"`
+	NotifySubscribers   *bool                  `json:"notify_subscribers,omitempty"`
+	ScheduledEnd        *string                `json:"scheduled_end,omitempty"`
+	ScheduledStart      *string                `json:"scheduled_start,omitempty"`
+	Title               *string                `json:"title,omitempty"`
 }
 
-// MFAEnableRequest Request to enable MFA after setup.
-type MFAEnableRequest struct {
-	Code string `json:"code"`
-}
-
-// MFAEnableResponse Response after enabling MFA - includes backup codes.
-type MFAEnableResponse struct {
-	BackupCodes []string `json:"backup_codes"`
-	Message     string   `json:"message"`
-}
-
-// MFARequiredResponse Response when MFA is required.
-type MFARequiredResponse struct {
-	MfaRequired *bool  `json:"mfa_required,omitempty"`
-	MfaToken    string `json:"mfa_token"`
-}
-
-// MFASetupRequest Request to start MFA setup - requires password confirmation.
-type MFASetupRequest struct {
-	Password string `json:"password"`
-}
-
-// MFASetupResponse Response with MFA setup data.
-type MFASetupResponse struct {
-	ProvisioningUri string `json:"provisioning_uri"`
-	QrCode          string `json:"qr_code"`
-	Secret          string `json:"secret"`
-}
-
-// MFAStatusResponse Response with current MFA status.
-type MFAStatusResponse struct {
-	BackupCodesRemaining *int    `json:"backup_codes_remaining,omitempty"`
-	EnabledAt            *string `json:"enabled_at,omitempty"`
-	IsEnabled            bool    `json:"is_enabled"`
-}
-
-// MFAVerifyRequest Request body for MFA verification.
-type MFAVerifyRequest struct {
-	Code     string `json:"code"`
-	MfaToken string `json:"mfa_token"`
+// MaintenanceUpdateCreate defines model for MaintenanceUpdateCreate.
+type MaintenanceUpdateCreate struct {
+	Message *string `json:"message,omitempty"`
+	Notify  *bool   `json:"notify,omitempty"`
+	Status  *string `json:"status,omitempty"`
 }
 
 // MaintenanceWindowCreate defines model for MaintenanceWindowCreate.
@@ -1519,28 +1581,31 @@ type MaintenanceWindowCreate struct {
 	OrganizationId      *int                    `json:"organization_id,omitempty"`
 	ProjectIds          *[]int                  `json:"project_ids,omitempty"`
 	RecurrencePattern   *map[string]interface{} `json:"recurrence_pattern,omitempty"`
+	ShowOnStatusPage    *bool                   `json:"show_on_status_page,omitempty"`
 	StartTime           string                  `json:"start_time"`
 	Timezone            *string                 `json:"timezone,omitempty"`
 }
 
-// MaintenanceWindowResponse defines model for MaintenanceWindowResponse.
-type MaintenanceWindowResponse struct {
-	CheckIds            *[]int                  `json:"check_ids,omitempty"`
-	CreatedAt           string                  `json:"created_at"`
-	Description         *string                 `json:"description,omitempty"`
-	EndTime             string                  `json:"end_time"`
-	Id                  int                     `json:"id"`
-	IsActive            bool                    `json:"is_active"`
-	IsRecurring         *bool                   `json:"is_recurring,omitempty"`
-	Name                string                  `json:"name"`
-	NotifyBeforeMinutes *int                    `json:"notify_before_minutes,omitempty"`
-	OrganizationId      *int                    `json:"organization_id,omitempty"`
-	ProjectIds          *[]int                  `json:"project_ids,omitempty"`
-	RecurrencePattern   *map[string]interface{} `json:"recurrence_pattern,omitempty"`
-	StartTime           string                  `json:"start_time"`
-	Timezone            *string                 `json:"timezone,omitempty"`
-	UpdatedAt           string                  `json:"updated_at"`
-	UserId              int                     `json:"user_id"`
+// MaintenanceWindowOut defines model for MaintenanceWindowOut.
+type MaintenanceWindowOut struct {
+	CheckIds              *[]int                  `json:"check_ids,omitempty"`
+	CreatedAt             string                  `json:"created_at"`
+	Description           *string                 `json:"description,omitempty"`
+	EndTime               string                  `json:"end_time"`
+	Id                    int                     `json:"id"`
+	IsActive              bool                    `json:"is_active"`
+	IsRecurring           *bool                   `json:"is_recurring,omitempty"`
+	ManagedByStatusPageId *int                    `json:"managed_by_status_page_id,omitempty"`
+	Name                  string                  `json:"name"`
+	NotifyBeforeMinutes   *int                    `json:"notify_before_minutes,omitempty"`
+	OrganizationId        *int                    `json:"organization_id,omitempty"`
+	ProjectIds            *[]int                  `json:"project_ids,omitempty"`
+	RecurrencePattern     *map[string]interface{} `json:"recurrence_pattern,omitempty"`
+	ShowOnStatusPage      *bool                   `json:"show_on_status_page,omitempty"`
+	StartTime             string                  `json:"start_time"`
+	Timezone              *string                 `json:"timezone,omitempty"`
+	UpdatedAt             string                  `json:"updated_at"`
+	UserId                int                     `json:"user_id"`
 }
 
 // MaintenanceWindowUpdate defines model for MaintenanceWindowUpdate.
@@ -1554,6 +1619,7 @@ type MaintenanceWindowUpdate struct {
 	NotifyBeforeMinutes *int                    `json:"notify_before_minutes,omitempty"`
 	ProjectIds          *[]int                  `json:"project_ids,omitempty"`
 	RecurrencePattern   *map[string]interface{} `json:"recurrence_pattern,omitempty"`
+	ShowOnStatusPage    *bool                   `json:"show_on_status_page,omitempty"`
 	StartTime           *string                 `json:"start_time,omitempty"`
 	Timezone            *string                 `json:"timezone,omitempty"`
 }
@@ -1568,12 +1634,6 @@ type ManualExecuteRequest struct {
 type MemberAdd struct {
 	Role   *string `json:"role,omitempty"`
 	UserId int     `json:"user_id"`
-}
-
-// MemberInvite defines model for MemberInvite.
-type MemberInvite struct {
-	Email openapi_types.Email `json:"email"`
-	Role  *OrgRole            `json:"role,omitempty"`
 }
 
 // MemberRoleUpdate defines model for MemberRoleUpdate.
@@ -1600,51 +1660,17 @@ type MembershipUpdate struct {
 
 // MembershipWithUserResponse defines model for MembershipWithUserResponse.
 type MembershipWithUserResponse struct {
-	AcceptedAt     *string  `json:"accepted_at,omitempty"`
-	Id             int      `json:"id"`
-	InvitedAt      string   `json:"invited_at"`
-	InvitedById    *int     `json:"invited_by_id,omitempty"`
-	IsPending      bool     `json:"is_pending"`
-	OrganizationId int      `json:"organization_id"`
-	Role           *OrgRole `json:"role,omitempty"`
-	UserEmail      string   `json:"user_email"`
-	UserFullName   *string  `json:"user_full_name,omitempty"`
-	UserId         *int     `json:"user_id,omitempty"`
-}
-
-// MergeRequest defines model for MergeRequest.
-type MergeRequest struct {
-	ChildIds []int `json:"child_ids"`
-	ParentId int   `json:"parent_id"`
-}
-
-// MetricsKeyCreate Create a new Metrics Key for Prometheus scraping.
-type MetricsKeyCreate struct {
-	ExpiresIn *string `json:"expires_in,omitempty"`
-	Name      string  `json:"name"`
-}
-
-// MetricsKeyCreatedResponse Response when creating a new key - includes the full key (shown only once!).
-type MetricsKeyCreatedResponse struct {
-	CreatedAt  string  `json:"created_at"`
-	ExpiresAt  *string `json:"expires_at,omitempty"`
-	Id         int     `json:"id"`
-	IsActive   bool    `json:"is_active"`
-	Key        string  `json:"key"`
-	KeyPrefix  string  `json:"key_prefix"`
-	LastUsedAt *string `json:"last_used_at,omitempty"`
-	Name       string  `json:"name"`
-}
-
-// MetricsKeyResponse Response schema for Metrics Key (without the raw key).
-type MetricsKeyResponse struct {
-	CreatedAt  string  `json:"created_at"`
-	ExpiresAt  *string `json:"expires_at,omitempty"`
-	Id         int     `json:"id"`
-	IsActive   bool    `json:"is_active"`
-	KeyPrefix  string  `json:"key_prefix"`
-	LastUsedAt *string `json:"last_used_at,omitempty"`
-	Name       string  `json:"name"`
+	AcceptedAt        *string  `json:"accepted_at,omitempty"`
+	Id                int      `json:"id"`
+	InvitationExpired *bool    `json:"invitation_expired,omitempty"`
+	InvitedAt         string   `json:"invited_at"`
+	InvitedById       *int     `json:"invited_by_id,omitempty"`
+	IsPending         bool     `json:"is_pending"`
+	OrganizationId    int      `json:"organization_id"`
+	Role              *OrgRole `json:"role,omitempty"`
+	UserEmail         string   `json:"user_email"`
+	UserFullName      *string  `json:"user_full_name,omitempty"`
+	UserId            *int     `json:"user_id,omitempty"`
 }
 
 // NoteCreate defines model for NoteCreate.
@@ -1694,15 +1720,6 @@ type NotificationChannelUpdate struct {
 	OrganizationId *int                    `json:"organization_id,omitempty"`
 }
 
-// NotificationPreferencesUpdate Update notification preferences.
-type NotificationPreferencesUpdate struct {
-	CheckNotifications *bool   `json:"check_notifications,omitempty"`
-	EmailDigest        *string `json:"email_digest,omitempty"`
-	Marketing          *bool   `json:"marketing,omitempty"`
-	ProductUpdates     *bool   `json:"product_updates,omitempty"`
-	SecurityAlerts     *bool   `json:"security_alerts,omitempty"`
-}
-
 // NotificationRuleItem defines model for NotificationRuleItem.
 type NotificationRuleItem struct {
 	ContactMethodId int     `json:"contact_method_id"`
@@ -1725,23 +1742,31 @@ type OncallScheduleCurrentUserResponse struct {
 
 // OncallScheduleLayerParticipantResponse defines model for OncallScheduleLayerParticipantResponse.
 type OncallScheduleLayerParticipantResponse struct {
-	Id       int `json:"id"`
-	Position int `json:"position"`
-	UserId   int `json:"user_id"`
+	Id                  int     `json:"id"`
+	InvitedEmail        *string `json:"invited_email,omitempty"`
+	Pending             *bool   `json:"pending,omitempty"`
+	PendingMembershipId *int    `json:"pending_membership_id,omitempty"`
+	Position            int     `json:"position"`
+	UserId              *int    `json:"user_id,omitempty"`
+	UserName            *string `json:"user_name,omitempty"`
 }
 
 // OncallScheduleLayerResponse defines model for OncallScheduleLayerResponse.
 type OncallScheduleLayerResponse struct {
-	EndTime      *string                                   `json:"end_time,omitempty"`
-	Id           int                                       `json:"id"`
-	IsActive     bool                                      `json:"is_active"`
-	Name         string                                    `json:"name"`
-	Participants *[]OncallScheduleLayerParticipantResponse `json:"participants,omitempty"`
-	Priority     int                                       `json:"priority"`
-	RotationType string                                    `json:"rotation_type"`
-	StartTime    *string                                   `json:"start_time,omitempty"`
-	Timezone     string                                    `json:"timezone"`
-	Weekdays     *[]int                                    `json:"weekdays,omitempty"`
+	EndTime        *string                                   `json:"end_time,omitempty"`
+	Id             int                                       `json:"id"`
+	IsActive       bool                                      `json:"is_active"`
+	Name           string                                    `json:"name"`
+	Participants   *[]OncallScheduleLayerParticipantResponse `json:"participants,omitempty"`
+	Priority       int                                       `json:"priority"`
+	RotationEnd    *string                                   `json:"rotation_end,omitempty"`
+	RotationLength *int                                      `json:"rotation_length,omitempty"`
+	RotationStart  *string                                   `json:"rotation_start,omitempty"`
+	RotationType   string                                    `json:"rotation_type"`
+	RotationUnit   *string                                   `json:"rotation_unit,omitempty"`
+	StartTime      *string                                   `json:"start_time,omitempty"`
+	Timezone       string                                    `json:"timezone"`
+	Weekdays       *[]int                                    `json:"weekdays,omitempty"`
 }
 
 // OncallScheduleOverrideResponse defines model for OncallScheduleOverrideResponse.
@@ -1756,12 +1781,17 @@ type OncallScheduleOverrideResponse struct {
 
 // OncallScheduleParticipantResponse defines model for OncallScheduleParticipantResponse.
 type OncallScheduleParticipantResponse struct {
-	EndTime   *string `json:"end_time,omitempty"`
-	Id        int     `json:"id"`
-	Position  int     `json:"position"`
-	StartTime *string `json:"start_time,omitempty"`
-	UserId    int     `json:"user_id"`
-	Weekdays  *[]int  `json:"weekdays,omitempty"`
+	EndTime             *string `json:"end_time,omitempty"`
+	Id                  int     `json:"id"`
+	InvitedEmail        *string `json:"invited_email,omitempty"`
+	Pending             *bool   `json:"pending,omitempty"`
+	PendingMembershipId *int    `json:"pending_membership_id,omitempty"`
+	Position            int     `json:"position"`
+	StartTime           *string `json:"start_time,omitempty"`
+	UserEmail           *string `json:"user_email,omitempty"`
+	UserId              *int    `json:"user_id,omitempty"`
+	UserName            *string `json:"user_name,omitempty"`
+	Weekdays            *[]int  `json:"weekdays,omitempty"`
 }
 
 // OncallScheduleResponse defines model for OncallScheduleResponse.
@@ -1776,7 +1806,11 @@ type OncallScheduleResponse struct {
 	OrganizationId int                                  `json:"organization_id"`
 	Overrides      *[]OncallScheduleOverrideResponse    `json:"overrides,omitempty"`
 	Participants   *[]OncallScheduleParticipantResponse `json:"participants,omitempty"`
+	RotationEnd    *string                              `json:"rotation_end,omitempty"`
+	RotationLength *int                                 `json:"rotation_length,omitempty"`
+	RotationStart  *string                              `json:"rotation_start,omitempty"`
 	RotationType   string                               `json:"rotation_type"`
+	RotationUnit   *string                              `json:"rotation_unit,omitempty"`
 	TeamId         *int                                 `json:"team_id,omitempty"`
 	TeamName       *string                              `json:"team_name,omitempty"`
 	Timezone       string                               `json:"timezone"`
@@ -1794,31 +1828,25 @@ type OrganizationCreate struct {
 	Slug         *string `json:"slug,omitempty"`
 }
 
-// OrganizationLimitOverrides Schema for superadmin to override organization limits.
-type OrganizationLimitOverrides struct {
-	CustomFeatures            *map[string]interface{} `json:"custom_features,omitempty"`
-	OverrideApiRateLimit      *int                    `json:"override_api_rate_limit,omitempty"`
-	OverrideMaxLogRetention   *int                    `json:"override_max_log_retention,omitempty"`
-	OverrideMaxSessionTimeout *int                    `json:"override_max_session_timeout,omitempty"`
-}
-
 // OrganizationSettingsLimitsResponse Response schema showing effective limits for organization settings.
 type OrganizationSettingsLimitsResponse struct {
-	Allow2fa                 bool `json:"allow_2fa"`
-	AllowCustomBranding      bool `json:"allow_custom_branding"`
-	AllowIpWhitelist         bool `json:"allow_ip_whitelist"`
-	AllowQuietHours          bool `json:"allow_quiet_hours"`
-	AllowSso                 bool `json:"allow_sso"`
-	ApiRateLimit             int  `json:"api_rate_limit"`
-	IncidentRetentionDays    int  `json:"incident_retention_days"`
-	LogRetentionDays         int  `json:"log_retention_days"`
-	MaxApiRateLimit          int  `json:"max_api_rate_limit"`
-	MaxIncidentRetentionDays int  `json:"max_incident_retention_days"`
-	MaxLogRetentionDays      int  `json:"max_log_retention_days"`
-	MaxMetricsRetentionDays  int  `json:"max_metrics_retention_days"`
-	MaxSessionTimeoutMinutes int  `json:"max_session_timeout_minutes"`
-	MetricsRetentionDays     int  `json:"metrics_retention_days"`
-	SessionTimeoutMinutes    int  `json:"session_timeout_minutes"`
+	Allow2fa                   bool  `json:"allow_2fa"`
+	AllowCustomBranding        bool  `json:"allow_custom_branding"`
+	AllowIpWhitelist           bool  `json:"allow_ip_whitelist"`
+	AllowQuietHours            bool  `json:"allow_quiet_hours"`
+	AllowSso                   bool  `json:"allow_sso"`
+	ApiRateLimit               int   `json:"api_rate_limit"`
+	IncidentRetentionDays      *int  `json:"incident_retention_days"`
+	IncidentRetentionInherited *bool `json:"incident_retention_inherited,omitempty"`
+	LogRetentionDays           int   `json:"log_retention_days"`
+	MaxApiRateLimit            int   `json:"max_api_rate_limit"`
+	MaxIncidentRetentionDays   int   `json:"max_incident_retention_days"`
+	MaxLogRetentionDays        int   `json:"max_log_retention_days"`
+	MaxMetricsRetentionDays    int   `json:"max_metrics_retention_days"`
+	MaxSessionTimeoutMinutes   int   `json:"max_session_timeout_minutes"`
+	MetricsRetentionDays       *int  `json:"metrics_retention_days"`
+	MetricsRetentionInherited  *bool `json:"metrics_retention_inherited,omitempty"`
+	SessionTimeoutMinutes      *int  `json:"session_timeout_minutes"`
 }
 
 // OrganizationSettingsResponse Response schema for organization settings.
@@ -1840,6 +1868,8 @@ type OrganizationSettingsResponse struct {
 	DefaultSloWindowDays             *int                    `json:"default_slo_window_days,omitempty"`
 	DefaultTimeout                   *int                    `json:"default_timeout,omitempty"`
 	DomainExpiryWarningDays          *int                    `json:"domain_expiry_warning_days,omitempty"`
+	EffectiveIncidentRetentionDays   *int                    `json:"effective_incident_retention_days,omitempty"`
+	EffectiveMetricsRetentionDays    *int                    `json:"effective_metrics_retention_days,omitempty"`
 	FaviconUrl                       *string                 `json:"favicon_url,omitempty"`
 	Id                               int                     `json:"id"`
 	IncidentRetentionDays            *int                    `json:"incident_retention_days,omitempty"`
@@ -1858,6 +1888,7 @@ type OrganizationSettingsResponse struct {
 	Require2fa                       *bool                   `json:"require_2fa,omitempty"`
 	RequireSso                       *bool                   `json:"require_sso,omitempty"`
 	SessionTimeoutMinutes            *int                    `json:"session_timeout_minutes,omitempty"`
+	SloExcludeMaintenance            *bool                   `json:"slo_exclude_maintenance,omitempty"`
 	SslExpiryWarningDays             *int                    `json:"ssl_expiry_warning_days,omitempty"`
 	SsoAutoProvision                 *bool                   `json:"sso_auto_provision,omitempty"`
 	SsoDefaultRole                   *string                 `json:"sso_default_role,omitempty"`
@@ -1865,6 +1896,7 @@ type OrganizationSettingsResponse struct {
 	TimeFormat                       *string                 `json:"time_format,omitempty"`
 	Timezone                         *string                 `json:"timezone,omitempty"`
 	UpdatedAt                        string                  `json:"updated_at"`
+	UptimeExcludeMaintenance         *bool                   `json:"uptime_exclude_maintenance,omitempty"`
 	ViewersCanSeeLogs                *bool                   `json:"viewers_can_see_logs,omitempty"`
 	WarroomAutoDelayMinutes          *int                    `json:"warroom_auto_delay_minutes,omitempty"`
 	WarroomAutoEnabled               *bool                   `json:"warroom_auto_enabled,omitempty"`
@@ -1874,13 +1906,17 @@ type OrganizationSettingsResponse struct {
 	WarroomDiscordBotTokenMasked     *string                 `json:"warroom_discord_bot_token_masked,omitempty"`
 	WarroomDiscordCategoryId         *string                 `json:"warroom_discord_category_id,omitempty"`
 	WarroomDiscordGuildId            *string                 `json:"warroom_discord_guild_id,omitempty"`
+	WarroomGoogleCredentialsMasked   *string                 `json:"warroom_google_credentials_masked,omitempty"`
 	WarroomGoogleImpersonateEmail    *string                 `json:"warroom_google_impersonate_email,omitempty"`
+	WarroomJitsiBaseUrl              *string                 `json:"warroom_jitsi_base_url,omitempty"`
 	WarroomMsteamsClientId           *string                 `json:"warroom_msteams_client_id,omitempty"`
 	WarroomMsteamsClientSecretMasked *string                 `json:"warroom_msteams_client_secret_masked,omitempty"`
+	WarroomMsteamsOrganizerUserId    *string                 `json:"warroom_msteams_organizer_user_id,omitempty"`
 	WarroomMsteamsTenantId           *string                 `json:"warroom_msteams_tenant_id,omitempty"`
 	WarroomSlackBotTokenMasked       *string                 `json:"warroom_slack_bot_token_masked,omitempty"`
 	WarroomZoomAccountId             *string                 `json:"warroom_zoom_account_id,omitempty"`
 	WarroomZoomClientId              *string                 `json:"warroom_zoom_client_id,omitempty"`
+	WarroomZoomClientSecretMasked    *string                 `json:"warroom_zoom_client_secret_masked,omitempty"`
 	WebhookDefaultHeaders            *map[string]interface{} `json:"webhook_default_headers,omitempty"`
 	WebhookRetryCount                *int                    `json:"webhook_retry_count,omitempty"`
 	WebhookTimeoutSeconds            *int                    `json:"webhook_timeout_seconds,omitempty"`
@@ -1889,67 +1925,74 @@ type OrganizationSettingsResponse struct {
 
 // OrganizationSettingsUpdate Schema for updating organization settings (all fields optional).
 type OrganizationSettingsUpdate struct {
-	AlertAggregationMinutes       *int                    `json:"alert_aggregation_minutes,omitempty"`
-	AlertDelaySeconds             *int                    `json:"alert_delay_seconds,omitempty"`
-	AllowedIpRanges               *[]string               `json:"allowed_ip_ranges,omitempty"`
-	AllowedSsoProviders           *[]string               `json:"allowed_sso_providers,omitempty"`
-	ApiRateLimit                  *int                    `json:"api_rate_limit,omitempty"`
-	AutoPauseAfterFailures        *int                    `json:"auto_pause_after_failures,omitempty"`
-	CustomCss                     *string                 `json:"custom_css,omitempty"`
-	DateFormat                    *string                 `json:"date_format,omitempty"`
-	DefaultCheckInterval          *int                    `json:"default_check_interval,omitempty"`
-	DefaultGracePeriod            *int                    `json:"default_grace_period,omitempty"`
-	DefaultMemberRole             *string                 `json:"default_member_role,omitempty"`
-	DefaultNotificationChannels   *[]int                  `json:"default_notification_channels,omitempty"`
-	DefaultSloTarget              *float64                `json:"default_slo_target,omitempty"`
-	DefaultSloWindowDays          *int                    `json:"default_slo_window_days,omitempty"`
-	DefaultTimeout                *int                    `json:"default_timeout,omitempty"`
-	DomainExpiryWarningDays       *int                    `json:"domain_expiry_warning_days,omitempty"`
-	FaviconUrl                    *string                 `json:"favicon_url,omitempty"`
-	IncidentRetentionDays         *int                    `json:"incident_retention_days,omitempty"`
-	InvitationExpiryDays          *int                    `json:"invitation_expiry_days,omitempty"`
-	LogRetentionDays              *int                    `json:"log_retention_days,omitempty"`
-	LogoUrl                       *string                 `json:"logo_url,omitempty"`
-	MembersCanCreateChecks        *bool                   `json:"members_can_create_checks,omitempty"`
-	MembersCanManageChannels      *bool                   `json:"members_can_manage_channels,omitempty"`
-	MetricsRetentionDays          *int                    `json:"metrics_retention_days,omitempty"`
-	PrimaryColor                  *string                 `json:"primary_color,omitempty"`
-	QuietHoursChannels            *[]int                  `json:"quiet_hours_channels,omitempty"`
-	QuietHoursEnabled             *bool                   `json:"quiet_hours_enabled,omitempty"`
-	QuietHoursEnd                 *string                 `json:"quiet_hours_end,omitempty"`
-	QuietHoursStart               *string                 `json:"quiet_hours_start,omitempty"`
-	Require2fa                    *bool                   `json:"require_2fa,omitempty"`
-	RequireSso                    *bool                   `json:"require_sso,omitempty"`
-	SessionTimeoutMinutes         *int                    `json:"session_timeout_minutes,omitempty"`
-	SslExpiryWarningDays          *int                    `json:"ssl_expiry_warning_days,omitempty"`
-	SsoAutoProvision              *bool                   `json:"sso_auto_provision,omitempty"`
-	SsoDefaultRole                *string                 `json:"sso_default_role,omitempty"`
-	SsoJitProvisioning            *bool                   `json:"sso_jit_provisioning,omitempty"`
-	TimeFormat                    *string                 `json:"time_format,omitempty"`
-	Timezone                      *string                 `json:"timezone,omitempty"`
-	ViewersCanSeeLogs             *bool                   `json:"viewers_can_see_logs,omitempty"`
-	WarroomAutoDelayMinutes       *int                    `json:"warroom_auto_delay_minutes,omitempty"`
-	WarroomAutoEnabled            *bool                   `json:"warroom_auto_enabled,omitempty"`
-	WarroomAutoNotifyOncall       *bool                   `json:"warroom_auto_notify_oncall,omitempty"`
-	WarroomDefaultCallProvider    *string                 `json:"warroom_default_call_provider,omitempty"`
-	WarroomDefaultProvider        *string                 `json:"warroom_default_provider,omitempty"`
-	WarroomDiscordBotToken        *string                 `json:"warroom_discord_bot_token,omitempty"`
-	WarroomDiscordCategoryId      *string                 `json:"warroom_discord_category_id,omitempty"`
-	WarroomDiscordGuildId         *string                 `json:"warroom_discord_guild_id,omitempty"`
-	WarroomGoogleCredentials      *string                 `json:"warroom_google_credentials,omitempty"`
-	WarroomGoogleImpersonateEmail *string                 `json:"warroom_google_impersonate_email,omitempty"`
-	WarroomMsteamsClientId        *string                 `json:"warroom_msteams_client_id,omitempty"`
-	WarroomMsteamsClientSecret    *string                 `json:"warroom_msteams_client_secret,omitempty"`
-	WarroomMsteamsTenantId        *string                 `json:"warroom_msteams_tenant_id,omitempty"`
-	WarroomSlackBotToken          *string                 `json:"warroom_slack_bot_token,omitempty"`
-	WarroomZoomAccountId          *string                 `json:"warroom_zoom_account_id,omitempty"`
-	WarroomZoomClientId           *string                 `json:"warroom_zoom_client_id,omitempty"`
-	WarroomZoomClientSecret       *string                 `json:"warroom_zoom_client_secret,omitempty"`
-	WebhookDefaultHeaders         *map[string]interface{} `json:"webhook_default_headers,omitempty"`
-	WebhookRetryCount             *int                    `json:"webhook_retry_count,omitempty"`
-	WebhookTimeoutSeconds         *int                    `json:"webhook_timeout_seconds,omitempty"`
-	WeekStart                     *string                 `json:"week_start,omitempty"`
+	AlertAggregationMinutes       *int                                      `json:"alert_aggregation_minutes,omitempty"`
+	AlertDelaySeconds             *int                                      `json:"alert_delay_seconds,omitempty"`
+	AllowedIpRanges               *[]string                                 `json:"allowed_ip_ranges,omitempty"`
+	AllowedSsoProviders           *[]string                                 `json:"allowed_sso_providers,omitempty"`
+	ApiRateLimit                  *int                                      `json:"api_rate_limit,omitempty"`
+	AutoPauseAfterFailures        *int                                      `json:"auto_pause_after_failures,omitempty"`
+	CustomCss                     *string                                   `json:"custom_css,omitempty"`
+	DateFormat                    *string                                   `json:"date_format,omitempty"`
+	DefaultCheckInterval          *int                                      `json:"default_check_interval,omitempty"`
+	DefaultGracePeriod            *int                                      `json:"default_grace_period,omitempty"`
+	DefaultMemberRole             *string                                   `json:"default_member_role,omitempty"`
+	DefaultNotificationChannels   *[]int                                    `json:"default_notification_channels,omitempty"`
+	DefaultSloTarget              *float64                                  `json:"default_slo_target,omitempty"`
+	DefaultSloWindowDays          *int                                      `json:"default_slo_window_days,omitempty"`
+	DefaultTimeout                *int                                      `json:"default_timeout,omitempty"`
+	DomainExpiryWarningDays       *int                                      `json:"domain_expiry_warning_days,omitempty"`
+	FaviconUrl                    *string                                   `json:"favicon_url,omitempty"`
+	IncidentRetentionDays         *int                                      `json:"incident_retention_days,omitempty"`
+	InvitationExpiryDays          *int                                      `json:"invitation_expiry_days,omitempty"`
+	LogRetentionDays              *int                                      `json:"log_retention_days,omitempty"`
+	LogoUrl                       *string                                   `json:"logo_url,omitempty"`
+	MembersCanCreateChecks        *bool                                     `json:"members_can_create_checks,omitempty"`
+	MembersCanManageChannels      *bool                                     `json:"members_can_manage_channels,omitempty"`
+	MetricsRetentionDays          *int                                      `json:"metrics_retention_days,omitempty"`
+	PrimaryColor                  *string                                   `json:"primary_color,omitempty"`
+	QuietHoursChannels            *[]int                                    `json:"quiet_hours_channels,omitempty"`
+	QuietHoursEnabled             *bool                                     `json:"quiet_hours_enabled,omitempty"`
+	QuietHoursEnd                 *string                                   `json:"quiet_hours_end,omitempty"`
+	QuietHoursStart               *string                                   `json:"quiet_hours_start,omitempty"`
+	Require2fa                    *bool                                     `json:"require_2fa,omitempty"`
+	RequireSso                    *bool                                     `json:"require_sso,omitempty"`
+	SessionTimeoutMinutes         *int                                      `json:"session_timeout_minutes,omitempty"`
+	SloExcludeMaintenance         *bool                                     `json:"slo_exclude_maintenance,omitempty"`
+	SslExpiryWarningDays          *int                                      `json:"ssl_expiry_warning_days,omitempty"`
+	SsoAutoProvision              *bool                                     `json:"sso_auto_provision,omitempty"`
+	SsoDefaultRole                *OrganizationSettingsUpdateSsoDefaultRole `json:"sso_default_role,omitempty"`
+	SsoJitProvisioning            *bool                                     `json:"sso_jit_provisioning,omitempty"`
+	TimeFormat                    *string                                   `json:"time_format,omitempty"`
+	Timezone                      *string                                   `json:"timezone,omitempty"`
+	UptimeExcludeMaintenance      *bool                                     `json:"uptime_exclude_maintenance,omitempty"`
+	ViewersCanSeeLogs             *bool                                     `json:"viewers_can_see_logs,omitempty"`
+	WarroomAutoDelayMinutes       *int                                      `json:"warroom_auto_delay_minutes,omitempty"`
+	WarroomAutoEnabled            *bool                                     `json:"warroom_auto_enabled,omitempty"`
+	WarroomAutoNotifyOncall       *bool                                     `json:"warroom_auto_notify_oncall,omitempty"`
+	WarroomDefaultCallProvider    *string                                   `json:"warroom_default_call_provider,omitempty"`
+	WarroomDefaultProvider        *string                                   `json:"warroom_default_provider,omitempty"`
+	WarroomDiscordBotToken        *string                                   `json:"warroom_discord_bot_token,omitempty"`
+	WarroomDiscordCategoryId      *string                                   `json:"warroom_discord_category_id,omitempty"`
+	WarroomDiscordGuildId         *string                                   `json:"warroom_discord_guild_id,omitempty"`
+	WarroomGoogleCredentials      *string                                   `json:"warroom_google_credentials,omitempty"`
+	WarroomGoogleImpersonateEmail *string                                   `json:"warroom_google_impersonate_email,omitempty"`
+	WarroomJitsiBaseUrl           *string                                   `json:"warroom_jitsi_base_url,omitempty"`
+	WarroomMsteamsClientId        *string                                   `json:"warroom_msteams_client_id,omitempty"`
+	WarroomMsteamsClientSecret    *string                                   `json:"warroom_msteams_client_secret,omitempty"`
+	WarroomMsteamsOrganizerUserId *string                                   `json:"warroom_msteams_organizer_user_id,omitempty"`
+	WarroomMsteamsTenantId        *string                                   `json:"warroom_msteams_tenant_id,omitempty"`
+	WarroomSlackBotToken          *string                                   `json:"warroom_slack_bot_token,omitempty"`
+	WarroomZoomAccountId          *string                                   `json:"warroom_zoom_account_id,omitempty"`
+	WarroomZoomClientId           *string                                   `json:"warroom_zoom_client_id,omitempty"`
+	WarroomZoomClientSecret       *string                                   `json:"warroom_zoom_client_secret,omitempty"`
+	WebhookDefaultHeaders         *map[string]interface{}                   `json:"webhook_default_headers,omitempty"`
+	WebhookRetryCount             *int                                      `json:"webhook_retry_count,omitempty"`
+	WebhookTimeoutSeconds         *int                                      `json:"webhook_timeout_seconds,omitempty"`
+	WeekStart                     *string                                   `json:"week_start,omitempty"`
 }
+
+// OrganizationSettingsUpdateSsoDefaultRole defines model for OrganizationSettingsUpdate.SsoDefaultRole.
+type OrganizationSettingsUpdateSsoDefaultRole string
 
 // OrganizationUpdate defines model for OrganizationUpdate.
 type OrganizationUpdate struct {
@@ -1964,22 +2007,29 @@ type OrganizationUpdate struct {
 
 // OrganizationUsageResponse Current usage vs plan limits.
 type OrganizationUsageResponse struct {
-	ChannelsLimit         int                    `json:"channels_limit"`
-	ChannelsPercentage    float64                `json:"channels_percentage"`
-	ChannelsUsed          int                    `json:"channels_used"`
-	ChecksLimit           int                    `json:"checks_limit"`
-	ChecksPercentage      float64                `json:"checks_percentage"`
-	ChecksUsed            int                    `json:"checks_used"`
-	Features              map[string]interface{} `json:"features"`
-	MembersLimit          int                    `json:"members_limit"`
-	MembersPercentage     float64                `json:"members_percentage"`
-	MembersUsed           int                    `json:"members_used"`
-	MinInterval           int                    `json:"min_interval"`
-	PagespeedMaxLocations int                    `json:"pagespeed_max_locations"`
-	PagespeedMinInterval  int                    `json:"pagespeed_min_interval"`
-	ProjectsLimit         int                    `json:"projects_limit"`
-	ProjectsPercentage    float64                `json:"projects_percentage"`
-	ProjectsUsed          int                    `json:"projects_used"`
+	ChannelsLimit                int                    `json:"channels_limit"`
+	ChannelsPercentage           float64                `json:"channels_percentage"`
+	ChannelsUsed                 int                    `json:"channels_used"`
+	ChecksLimit                  int                    `json:"checks_limit"`
+	ChecksPercentage             float64                `json:"checks_percentage"`
+	ChecksUsed                   int                    `json:"checks_used"`
+	EscalationPoliciesLimit      *int                   `json:"escalation_policies_limit,omitempty"`
+	EscalationPoliciesUsed       *int                   `json:"escalation_policies_used,omitempty"`
+	Features                     map[string]interface{} `json:"features"`
+	GeoMaxLocations              *int                   `json:"geo_max_locations,omitempty"`
+	LayersPerScheduleLimit       *int                   `json:"layers_per_schedule_limit,omitempty"`
+	MembersLimit                 int                    `json:"members_limit"`
+	MembersPercentage            float64                `json:"members_percentage"`
+	MembersUsed                  int                    `json:"members_used"`
+	MinInterval                  int                    `json:"min_interval"`
+	OncallSchedulesLimit         *int                   `json:"oncall_schedules_limit,omitempty"`
+	OncallSchedulesUsed          *int                   `json:"oncall_schedules_used,omitempty"`
+	PagespeedMaxLocations        int                    `json:"pagespeed_max_locations"`
+	PagespeedMinInterval         int                    `json:"pagespeed_min_interval"`
+	ParticipantsPerScheduleLimit *int                   `json:"participants_per_schedule_limit,omitempty"`
+	ProjectsLimit                int                    `json:"projects_limit"`
+	ProjectsPercentage           float64                `json:"projects_percentage"`
+	ProjectsUsed                 int                    `json:"projects_used"`
 }
 
 // OrganizationWithPlanResponse defines model for OrganizationWithPlanResponse.
@@ -1992,7 +2042,10 @@ type OrganizationWithPlanResponse struct {
 	CustomFeatures     *map[string]interface{} `json:"custom_features,omitempty"`
 	CustomMaxChecks    *int                    `json:"custom_max_checks,omitempty"`
 	CustomMinInterval  *int                    `json:"custom_min_interval,omitempty"`
+	Features           *map[string]bool        `json:"features,omitempty"`
 	Id                 int                     `json:"id"`
+	IsMember           *bool                   `json:"is_member,omitempty"`
+	MemberRole         *string                 `json:"member_role,omitempty"`
 	Name               string                  `json:"name"`
 	OwnerEmail         *string                 `json:"owner_email,omitempty"`
 	Plan               PlanResponse            `json:"plan"`
@@ -2011,240 +2064,121 @@ type OverrideCreate struct {
 	UserId    int     `json:"user_id"`
 }
 
-// PageSpeedPayload One page-speed measurement, as produced by the Go checker.
-//
-// Every field is optional: a timed-out or failed run still submits whatever it managed to
-// measure, and rejecting a partial run would throw away exactly the data a customer needs
-// to explain why their page is slow.
-type PageSpeedPayload struct {
-	Breakdown          *map[string]interface{}   `json:"breakdown,omitempty"`
-	Error              *string                   `json:"error,omitempty"`
-	Grade              *string                   `json:"grade,omitempty"`
-	LoadTimeMs         *int                      `json:"load_time_ms,omitempty"`
-	RequestCount       *int                      `json:"request_count,omitempty"`
-	Rules              *[]map[string]interface{} `json:"rules,omitempty"`
-	Score              *int                      `json:"score,omitempty"`
-	TimedOut           *bool                     `json:"timed_out,omitempty"`
-	TotalSizeBytes     *int                      `json:"total_size_bytes,omitempty"`
-	TtfbMs             *int                      `json:"ttfb_ms,omitempty"`
-	Waterfall          *[]map[string]interface{} `json:"waterfall,omitempty"`
-	WaterfallTruncated *bool                     `json:"waterfall_truncated,omitempty"`
-}
-
-// PageSpeedResultRequest The body of POST /api/agents/pagespeed-results — ONE run, for ONE check.
-//
-// `executed_at` arrives tz-AWARE (the agent stamps local time.Now(), so the JSON carries an
-// RFC3339 offset). It is converted with to_naive_utc() at the boundary, never persisted as-is.
-type PageSpeedResultRequest struct {
-	CheckId    int     `json:"check_id"`
-	ExecutedAt *string `json:"executed_at,omitempty"`
-
-	// Pagespeed One page-speed measurement, as produced by the Go checker.
-	//
-	// Every field is optional: a timed-out or failed run still submits whatever it managed to
-	// measure, and rejecting a partial run would throw away exactly the data a customer needs
-	// to explain why their page is slow.
-	Pagespeed PageSpeedPayload `json:"pagespeed"`
-}
-
 // ParticipantSchema defines model for ParticipantSchema.
 type ParticipantSchema struct {
-	EndTime   *string `json:"end_time,omitempty"`
-	Position  *int    `json:"position,omitempty"`
-	StartTime *string `json:"start_time,omitempty"`
-	UserId    int     `json:"user_id"`
-	Weekdays  *[]int  `json:"weekdays,omitempty"`
-}
-
-// PersonalAccessTokenCreate Create a new Personal Access Token.
-type PersonalAccessTokenCreate struct {
-	ExpiresIn *string  `json:"expires_in,omitempty"`
-	Name      string   `json:"name"`
-	OrgRole   *OrgRole `json:"org_role,omitempty"`
-}
-
-// PersonalAccessTokenCreatedResponse Response when creating a new token - includes the full token (shown only once!).
-type PersonalAccessTokenCreatedResponse struct {
-	CreatedAt   string  `json:"created_at"`
-	ExpiresAt   *string `json:"expires_at,omitempty"`
-	Id          int     `json:"id"`
-	LastUsedAt  *string `json:"last_used_at,omitempty"`
-	LastUsedIp  *string `json:"last_used_ip,omitempty"`
-	Name        string  `json:"name"`
-	OrgRole     *string `json:"org_role,omitempty"`
-	Token       string  `json:"token"`
-	TokenPrefix string  `json:"token_prefix"`
-}
-
-// PersonalAccessTokenResponse Response schema for Personal Access Token (without the raw token).
-type PersonalAccessTokenResponse struct {
-	CreatedAt   string  `json:"created_at"`
-	ExpiresAt   *string `json:"expires_at,omitempty"`
-	Id          int     `json:"id"`
-	LastUsedAt  *string `json:"last_used_at,omitempty"`
-	LastUsedIp  *string `json:"last_used_ip,omitempty"`
-	Name        string  `json:"name"`
-	OrgRole     *string `json:"org_role,omitempty"`
-	TokenPrefix string  `json:"token_prefix"`
+	EndTime             *string `json:"end_time,omitempty"`
+	PendingMembershipId *int    `json:"pending_membership_id,omitempty"`
+	Position            *int    `json:"position,omitempty"`
+	StartTime           *string `json:"start_time,omitempty"`
+	UserId              *int    `json:"user_id,omitempty"`
+	Weekdays            *[]int  `json:"weekdays,omitempty"`
 }
 
 // PingType defines model for PingType.
 type PingType string
 
-// PlanCreate defines model for PlanCreate.
-type PlanCreate struct {
-	Allow2fa                 *bool    `json:"allow_2fa,omitempty"`
-	AllowCustomBranding      *bool    `json:"allow_custom_branding,omitempty"`
-	AllowIpWhitelist         *bool    `json:"allow_ip_whitelist,omitempty"`
-	AllowQuietHours          *bool    `json:"allow_quiet_hours,omitempty"`
-	AllowSso                 *bool    `json:"allow_sso,omitempty"`
-	ApiAccess                *bool    `json:"api_access,omitempty"`
-	ApiRateLimit             *int     `json:"api_rate_limit,omitempty"`
-	CustomDnsServers         *bool    `json:"custom_dns_servers,omitempty"`
-	EmailCredits             *int     `json:"email_credits,omitempty"`
-	IsPublic                 *bool    `json:"is_public,omitempty"`
-	LogRetentionDays         *int     `json:"log_retention_days,omitempty"`
-	MaxChecks                *int     `json:"max_checks,omitempty"`
-	MaxIncidentRetentionDays *int     `json:"max_incident_retention_days,omitempty"`
-	MaxLogRetentionDays      *int     `json:"max_log_retention_days,omitempty"`
-	MaxMetricsRetentionDays  *int     `json:"max_metrics_retention_days,omitempty"`
-	MaxNotificationChannels  *int     `json:"max_notification_channels,omitempty"`
-	MaxOrgTokens             *int     `json:"max_org_tokens,omitempty"`
-	MaxProjects              *int     `json:"max_projects,omitempty"`
-	MaxSessionTimeoutMinutes *int     `json:"max_session_timeout_minutes,omitempty"`
-	MaxTeamMembers           *int     `json:"max_team_members,omitempty"`
-	MaxUserTokens            *int     `json:"max_user_tokens,omitempty"`
-	MinCheckInterval         *int     `json:"min_check_interval,omitempty"`
-	MultiRecordDns           *bool    `json:"multi_record_dns,omitempty"`
-	Name                     string   `json:"name"`
-	PagespeedMaxLocations    *int     `json:"pagespeed_max_locations,omitempty"`
-	PagespeedMinInterval     *int     `json:"pagespeed_min_interval,omitempty"`
-	PriceMonthly             *float64 `json:"price_monthly,omitempty"`
-	PriceYearly              *float64 `json:"price_yearly,omitempty"`
-	SmsCredits               *int     `json:"sms_credits,omitempty"`
-	SslMonitoring            *bool    `json:"ssl_monitoring,omitempty"`
-	StripePriceId            *string  `json:"stripe_price_id,omitempty"`
-	Type                     PlanType `json:"type"`
-	WhoisMonitoring          *bool    `json:"whois_monitoring,omitempty"`
-}
-
 // PlanResponse defines model for PlanResponse.
 type PlanResponse struct {
-	Allow2fa                 *bool    `json:"allow_2fa,omitempty"`
-	AllowCustomBranding      *bool    `json:"allow_custom_branding,omitempty"`
-	AllowIpWhitelist         *bool    `json:"allow_ip_whitelist,omitempty"`
-	AllowQuietHours          *bool    `json:"allow_quiet_hours,omitempty"`
-	AllowSso                 *bool    `json:"allow_sso,omitempty"`
-	ApiAccess                *bool    `json:"api_access,omitempty"`
-	ApiRateLimit             *int     `json:"api_rate_limit,omitempty"`
-	CreatedAt                string   `json:"created_at"`
-	CustomDnsServers         *bool    `json:"custom_dns_servers,omitempty"`
-	EmailCredits             *int     `json:"email_credits,omitempty"`
-	Id                       int      `json:"id"`
-	IsActive                 bool     `json:"is_active"`
-	IsPublic                 bool     `json:"is_public"`
-	LogRetentionDays         *int     `json:"log_retention_days,omitempty"`
-	MaxChecks                *int     `json:"max_checks,omitempty"`
-	MaxIncidentRetentionDays *int     `json:"max_incident_retention_days,omitempty"`
-	MaxLogRetentionDays      *int     `json:"max_log_retention_days,omitempty"`
-	MaxMetricsRetentionDays  *int     `json:"max_metrics_retention_days,omitempty"`
-	MaxNotificationChannels  *int     `json:"max_notification_channels,omitempty"`
-	MaxOrgTokens             *int     `json:"max_org_tokens,omitempty"`
-	MaxProjects              *int     `json:"max_projects,omitempty"`
-	MaxSessionTimeoutMinutes *int     `json:"max_session_timeout_minutes,omitempty"`
-	MaxTeamMembers           *int     `json:"max_team_members,omitempty"`
-	MaxUserTokens            *int     `json:"max_user_tokens,omitempty"`
-	MinCheckInterval         *int     `json:"min_check_interval,omitempty"`
-	MultiRecordDns           *bool    `json:"multi_record_dns,omitempty"`
-	Name                     string   `json:"name"`
-	PagespeedMaxLocations    *int     `json:"pagespeed_max_locations,omitempty"`
-	PagespeedMinInterval     *int     `json:"pagespeed_min_interval,omitempty"`
-	PriceMonthly             *float64 `json:"price_monthly,omitempty"`
-	PriceYearly              *float64 `json:"price_yearly,omitempty"`
-	SmsCredits               *int     `json:"sms_credits,omitempty"`
-	SslMonitoring            *bool    `json:"ssl_monitoring,omitempty"`
-	StripePriceId            *string  `json:"stripe_price_id,omitempty"`
-	Type                     PlanType `json:"type"`
-	WhoisMonitoring          *bool    `json:"whois_monitoring,omitempty"`
+	Allow2fa                      *bool    `json:"allow_2fa,omitempty"`
+	AllowApi                      *bool    `json:"allow_api,omitempty"`
+	AllowCustomBranding           *bool    `json:"allow_custom_branding,omitempty"`
+	AllowEscalationReminders      *bool    `json:"allow_escalation_reminders,omitempty"`
+	AllowEscalationWebhooks       *bool    `json:"allow_escalation_webhooks,omitempty"`
+	AllowInbound                  *bool    `json:"allow_inbound,omitempty"`
+	AllowIncidentIntegrations     *bool    `json:"allow_incident_integrations,omitempty"`
+	AllowIpWhitelist              *bool    `json:"allow_ip_whitelist,omitempty"`
+	AllowOncallCoverRequests      *bool    `json:"allow_oncall_cover_requests,omitempty"`
+	AllowOncallImport             *bool    `json:"allow_oncall_import,omitempty"`
+	AllowOncallInsights           *bool    `json:"allow_oncall_insights,omitempty"`
+	AllowPlaybooks                *bool    `json:"allow_playbooks,omitempty"`
+	AllowPostmortems              *bool    `json:"allow_postmortems,omitempty"`
+	AllowQuietHours               *bool    `json:"allow_quiet_hours,omitempty"`
+	AllowReports                  *bool    `json:"allow_reports,omitempty"`
+	AllowSlo                      *bool    `json:"allow_slo,omitempty"`
+	AllowSmsVoice                 *bool    `json:"allow_sms_voice,omitempty"`
+	AllowSso                      *bool    `json:"allow_sso,omitempty"`
+	AllowStatusPages              *bool    `json:"allow_status_pages,omitempty"`
+	AllowWarrooms                 *bool    `json:"allow_warrooms,omitempty"`
+	AllowWhatsapp                 *bool    `json:"allow_whatsapp,omitempty"`
+	ApiAccess                     *bool    `json:"api_access,omitempty"`
+	ApiRateLimit                  *int     `json:"api_rate_limit,omitempty"`
+	BotUaComparison               *bool    `json:"bot_ua_comparison,omitempty"`
+	CreatedAt                     string   `json:"created_at"`
+	CustomDnsServers              *bool    `json:"custom_dns_servers,omitempty"`
+	CustomDomainEnabled           *bool    `json:"custom_domain_enabled,omitempty"`
+	CustomDomainStatusPages       *bool    `json:"custom_domain_status_pages,omitempty"`
+	EmailCredits                  *int     `json:"email_credits,omitempty"`
+	GeoMaxLocations               *int     `json:"geo_max_locations,omitempty"`
+	Id                            int      `json:"id"`
+	IsActive                      bool     `json:"is_active"`
+	IsPublic                      bool     `json:"is_public"`
+	LogRetentionDays              *int     `json:"log_retention_days,omitempty"`
+	MaxChecks                     *int     `json:"max_checks,omitempty"`
+	MaxEscalationPolicies         *int     `json:"max_escalation_policies,omitempty"`
+	MaxEscalationSteps            *int     `json:"max_escalation_steps,omitempty"`
+	MaxEscalationTargetsPerPolicy *int     `json:"max_escalation_targets_per_policy,omitempty"`
+	MaxIncidentRetentionDays      *int     `json:"max_incident_retention_days,omitempty"`
+	MaxLayersPerSchedule          *int     `json:"max_layers_per_schedule,omitempty"`
+	MaxLogRetentionDays           *int     `json:"max_log_retention_days,omitempty"`
+	MaxMetricsKeys                *int     `json:"max_metrics_keys,omitempty"`
+	MaxMetricsRetentionDays       *int     `json:"max_metrics_retention_days,omitempty"`
+	MaxNotificationChannels       *int     `json:"max_notification_channels,omitempty"`
+	MaxOncallSchedules            *int     `json:"max_oncall_schedules,omitempty"`
+	MaxOrgTokens                  *int     `json:"max_org_tokens,omitempty"`
+	MaxParticipantsPerSchedule    *int     `json:"max_participants_per_schedule,omitempty"`
+	MaxPrivateAgents              *int     `json:"max_private_agents,omitempty"`
+	MaxProjects                   *int     `json:"max_projects,omitempty"`
+	MaxSessionTimeoutMinutes      *int     `json:"max_session_timeout_minutes,omitempty"`
+	MaxStatusPages                *int     `json:"max_status_pages,omitempty"`
+	MaxTeamMembers                *int     `json:"max_team_members,omitempty"`
+	MaxUserTokens                 *int     `json:"max_user_tokens,omitempty"`
+	MinCheckInterval              *int     `json:"min_check_interval,omitempty"`
+	MultiRecordDns                *bool    `json:"multi_record_dns,omitempty"`
+	Name                          string   `json:"name"`
+	PagespeedMaxLocations         *int     `json:"pagespeed_max_locations,omitempty"`
+	PagespeedMinInterval          *int     `json:"pagespeed_min_interval,omitempty"`
+	PriceMonthly                  *float64 `json:"price_monthly,omitempty"`
+	PriceYearly                   *float64 `json:"price_yearly,omitempty"`
+	SmsCredits                    *int     `json:"sms_credits,omitempty"`
+	SmsEnabled                    *bool    `json:"sms_enabled,omitempty"`
+	SslMonitoring                 *bool    `json:"ssl_monitoring,omitempty"`
+	StripePriceId                 *string  `json:"stripe_price_id,omitempty"`
+	Type                          PlanType `json:"type"`
+	WhoisMonitoring               *bool    `json:"whois_monitoring,omitempty"`
 }
 
 // PlanType defines model for PlanType.
 type PlanType string
 
-// PlanUpdate defines model for PlanUpdate.
-type PlanUpdate struct {
-	Allow2fa                 *bool     `json:"allow_2fa,omitempty"`
-	AllowCustomBranding      *bool     `json:"allow_custom_branding,omitempty"`
-	AllowIpWhitelist         *bool     `json:"allow_ip_whitelist,omitempty"`
-	AllowQuietHours          *bool     `json:"allow_quiet_hours,omitempty"`
-	AllowSso                 *bool     `json:"allow_sso,omitempty"`
-	ApiAccess                *bool     `json:"api_access,omitempty"`
-	ApiRateLimit             *int      `json:"api_rate_limit,omitempty"`
-	CustomDnsServers         *bool     `json:"custom_dns_servers,omitempty"`
-	EmailCredits             *int      `json:"email_credits,omitempty"`
-	IsActive                 *bool     `json:"is_active,omitempty"`
-	IsPublic                 *bool     `json:"is_public,omitempty"`
-	LogRetentionDays         *int      `json:"log_retention_days,omitempty"`
-	MaxChecks                *int      `json:"max_checks,omitempty"`
-	MaxIncidentRetentionDays *int      `json:"max_incident_retention_days,omitempty"`
-	MaxLogRetentionDays      *int      `json:"max_log_retention_days,omitempty"`
-	MaxMetricsRetentionDays  *int      `json:"max_metrics_retention_days,omitempty"`
-	MaxNotificationChannels  *int      `json:"max_notification_channels,omitempty"`
-	MaxOrgTokens             *int      `json:"max_org_tokens,omitempty"`
-	MaxProjects              *int      `json:"max_projects,omitempty"`
-	MaxSessionTimeoutMinutes *int      `json:"max_session_timeout_minutes,omitempty"`
-	MaxTeamMembers           *int      `json:"max_team_members,omitempty"`
-	MaxUserTokens            *int      `json:"max_user_tokens,omitempty"`
-	MinCheckInterval         *int      `json:"min_check_interval,omitempty"`
-	MultiRecordDns           *bool     `json:"multi_record_dns,omitempty"`
-	Name                     *string   `json:"name,omitempty"`
-	PagespeedMaxLocations    *int      `json:"pagespeed_max_locations,omitempty"`
-	PagespeedMinInterval     *int      `json:"pagespeed_min_interval,omitempty"`
-	PriceMonthly             *float64  `json:"price_monthly,omitempty"`
-	PriceYearly              *float64  `json:"price_yearly,omitempty"`
-	SmsCredits               *int      `json:"sms_credits,omitempty"`
-	SslMonitoring            *bool     `json:"ssl_monitoring,omitempty"`
-	StripePriceId            *string   `json:"stripe_price_id,omitempty"`
-	Type                     *PlanType `json:"type,omitempty"`
-	WhoisMonitoring          *bool     `json:"whois_monitoring,omitempty"`
-}
-
-// PlatformIdentityCreate defines model for PlatformIdentityCreate.
-type PlatformIdentityCreate struct {
-	Platform         string  `json:"platform"`
-	PlatformUserId   string  `json:"platform_user_id"`
-	PlatformUsername *string `json:"platform_username,omitempty"`
-}
-
-// PlatformStatsResponse Platform-wide statistics for superadmin.
-type PlatformStatsResponse struct {
-	ActiveChecks       int                    `json:"active_checks"`
-	ActiveUsers        int                    `json:"active_users"`
-	ChecksByPlan       map[string]interface{} `json:"checks_by_plan"`
-	RecentSignups      int                    `json:"recent_signups"`
-	TotalChecks        int                    `json:"total_checks"`
-	TotalOrganizations int                    `json:"total_organizations"`
-	TotalProjects      int                    `json:"total_projects"`
-	TotalUsers         int                    `json:"total_users"`
-	UsersByPlan        map[string]interface{} `json:"users_by_plan"`
-}
-
 // PlaybookCondition defines model for PlaybookCondition.
 type PlaybookCondition struct {
-	Field    string      `json:"field"`
-	Operator string      `json:"operator"`
-	Value    interface{} `json:"value"`
+	Field    string                    `json:"field"`
+	Operator PlaybookConditionOperator `json:"operator"`
+	Value    interface{}               `json:"value,omitempty"`
 }
+
+// PlaybookConditionOperator defines model for PlaybookCondition.Operator.
+type PlaybookConditionOperator string
+
+// PlaybookConditions defines model for PlaybookConditions.
+type PlaybookConditions struct {
+	Conditions *[]PlaybookCondition     `json:"conditions,omitempty"`
+	Logic      *PlaybookConditionsLogic `json:"logic,omitempty"`
+}
+
+// PlaybookConditionsLogic defines model for PlaybookConditions.Logic.
+type PlaybookConditionsLogic string
 
 // PlaybookCreate defines model for PlaybookCreate.
 type PlaybookCreate struct {
-	Description                  *string                 `json:"description,omitempty"`
-	Name                         string                  `json:"name"`
-	ServiceId                    *int                    `json:"service_id,omitempty"`
-	Steps                        *[]PlaybookStepSchema   `json:"steps,omitempty"`
-	SuppressDefaultNotifications *bool                   `json:"suppress_default_notifications,omitempty"`
-	TriggerConditions            *map[string]interface{} `json:"trigger_conditions,omitempty"`
-	TriggerType                  string                  `json:"trigger_type"`
+	Description                  *string               `json:"description,omitempty"`
+	IsActive                     *bool                 `json:"is_active,omitempty"`
+	Name                         string                `json:"name"`
+	ServiceId                    *int                  `json:"service_id,omitempty"`
+	Steps                        *[]PlaybookStepSchema `json:"steps,omitempty"`
+	SuppressDefaultNotifications *bool                 `json:"suppress_default_notifications,omitempty"`
+	TriggerConditions            *PlaybookConditions   `json:"trigger_conditions,omitempty"`
+	TriggerType                  string                `json:"trigger_type"`
 }
 
 // PlaybookResponse defines model for PlaybookResponse.
@@ -2278,19 +2212,14 @@ type PlaybookStepSchema struct {
 
 // PlaybookUpdate defines model for PlaybookUpdate.
 type PlaybookUpdate struct {
-	Description                  *string                 `json:"description,omitempty"`
-	IsActive                     *bool                   `json:"is_active,omitempty"`
-	Name                         *string                 `json:"name,omitempty"`
-	ServiceId                    *int                    `json:"service_id,omitempty"`
-	Steps                        *[]PlaybookStepSchema   `json:"steps,omitempty"`
-	SuppressDefaultNotifications *bool                   `json:"suppress_default_notifications,omitempty"`
-	TriggerConditions            *map[string]interface{} `json:"trigger_conditions,omitempty"`
-	TriggerType                  *string                 `json:"trigger_type,omitempty"`
-}
-
-// PortalResponse defines model for PortalResponse.
-type PortalResponse struct {
-	PortalUrl string `json:"portal_url"`
+	Description                  *string               `json:"description,omitempty"`
+	IsActive                     *bool                 `json:"is_active,omitempty"`
+	Name                         *string               `json:"name,omitempty"`
+	ServiceId                    *int                  `json:"service_id,omitempty"`
+	Steps                        *[]PlaybookStepSchema `json:"steps,omitempty"`
+	SuppressDefaultNotifications *bool                 `json:"suppress_default_notifications,omitempty"`
+	TriggerConditions            *PlaybookConditions   `json:"trigger_conditions,omitempty"`
+	TriggerType                  *string               `json:"trigger_type,omitempty"`
 }
 
 // PostMessageBody defines model for PostMessageBody.
@@ -2314,11 +2243,6 @@ type PostmortemUpdate struct {
 	Status      *string        `json:"status,omitempty"`
 	Summary     *string        `json:"summary,omitempty"`
 	Title       *string        `json:"title,omitempty"`
-}
-
-// PriorityUpdate defines model for PriorityUpdate.
-type PriorityUpdate struct {
-	Priority string `json:"priority"`
 }
 
 // ProjectCreate defines model for ProjectCreate.
@@ -2376,51 +2300,6 @@ type ProjectUpdate struct {
 	Name                 *string `json:"name,omitempty"`
 }
 
-// PushSubscriptionOut defines model for PushSubscriptionOut.
-type PushSubscriptionOut struct {
-	CriticalOnly     bool   `json:"critical_only"`
-	Enabled          bool   `json:"enabled"`
-	OrganizationId   int    `json:"organization_id"`
-	OrganizationName string `json:"organization_name"`
-}
-
-// PushSubscriptionUpdate defines model for PushSubscriptionUpdate.
-type PushSubscriptionUpdate struct {
-	CriticalOnly bool `json:"critical_only"`
-	Enabled      bool `json:"enabled"`
-}
-
-// PushTokenCreate defines model for PushTokenCreate.
-type PushTokenCreate struct {
-	DeviceName *string `json:"device_name,omitempty"`
-	Platform   string  `json:"platform"`
-	Token      string  `json:"token"`
-}
-
-// PushTokenOut defines model for PushTokenOut.
-type PushTokenOut struct {
-	DeviceName *string `json:"device_name"`
-	Id         int     `json:"id"`
-	Platform   string  `json:"platform"`
-	Token      string  `json:"token"`
-}
-
-// QRLoginRequest defines model for QRLoginRequest.
-type QRLoginRequest struct {
-	QrToken string `json:"qr_token"`
-}
-
-// QRTokenResponse defines model for QRTokenResponse.
-type QRTokenResponse struct {
-	ExpiresAt string `json:"expires_at"`
-	QrToken   string `json:"qr_token"`
-}
-
-// RefreshTokenRequest Request body for token refresh.
-type RefreshTokenRequest struct {
-	RefreshToken *string `json:"refresh_token,omitempty"`
-}
-
 // ReportGenerateRequest defines model for ReportGenerateRequest.
 type ReportGenerateRequest struct {
 	Format        *string   `json:"format,omitempty"`
@@ -2452,17 +2331,6 @@ type ReportStatusResponse struct {
 	FileSizeBytes *int    `json:"file_size_bytes,omitempty"`
 	Status        string  `json:"status"`
 	Uuid          string  `json:"uuid"`
-}
-
-// ResendVerificationRequest Request to resend verification email.
-type ResendVerificationRequest struct {
-	Email openapi_types.Email `json:"email"`
-}
-
-// ResetPasswordRequest Request for password reset.
-type ResetPasswordRequest struct {
-	NewPassword string `json:"new_password"`
-	Token       string `json:"token"`
 }
 
 // ResourceAssign defines model for ResourceAssign.
@@ -2565,104 +2433,16 @@ type SLOUpdate struct {
 	WindowDays              *int     `json:"window_days,omitempty"`
 }
 
-// SSOCallbackRequest Request body for SSO callback (from frontend).
-type SSOCallbackRequest struct {
-	Code  string `json:"code"`
-	State string `json:"state"`
-}
-
-// SSOInitResponse Response from SSO init — redirect URL.
-type SSOInitResponse struct {
-	AuthorizeUrl string `json:"authorize_url"`
-	State        string `json:"state"`
-}
-
-// SSOProviderAdminResponse Full SSO provider info for admins (still no client_secret).
-type SSOProviderAdminResponse struct {
-	AllowedDomains   *[]string               `json:"allowed_domains,omitempty"`
-	AttributeMapping *map[string]interface{} `json:"attribute_mapping,omitempty"`
-	AuthorizeUrl     *string                 `json:"authorize_url,omitempty"`
-	AutoCreateUsers  *bool                   `json:"auto_create_users,omitempty"`
-	ClientId         *string                 `json:"client_id,omitempty"`
-	CreatedAt        string                  `json:"created_at"`
-	DiscoveryUrl     *string                 `json:"discovery_url,omitempty"`
-	Id               int                     `json:"id"`
-	IsEnabled        bool                    `json:"is_enabled"`
-	Name             string                  `json:"name"`
-	OrganizationId   *int                    `json:"organization_id,omitempty"`
-	SamlIdpEntityId  *string                 `json:"saml_idp_entity_id,omitempty"`
-	SamlIdpSloUrl    *string                 `json:"saml_idp_slo_url,omitempty"`
-	SamlIdpSsoUrl    *string                 `json:"saml_idp_sso_url,omitempty"`
-	Scopes           *string                 `json:"scopes,omitempty"`
-	Slug             string                  `json:"slug"`
-	TokenUrl         *string                 `json:"token_url,omitempty"`
-	Type             SSOProviderType         `json:"type"`
-	UpdatedAt        *string                 `json:"updated_at,omitempty"`
-	UserinfoUrl      *string                 `json:"userinfo_url,omitempty"`
-}
-
-// SSOProviderCreate Create a new SSO provider (admin).
-type SSOProviderCreate struct {
-	AllowedDomains   *[]string               `json:"allowed_domains,omitempty"`
-	AttributeMapping *map[string]interface{} `json:"attribute_mapping,omitempty"`
-	AuthorizeUrl     *string                 `json:"authorize_url,omitempty"`
-	AutoCreateUsers  *bool                   `json:"auto_create_users,omitempty"`
-	ClientId         *string                 `json:"client_id,omitempty"`
-	ClientSecret     *string                 `json:"client_secret,omitempty"`
-	DiscoveryUrl     *string                 `json:"discovery_url,omitempty"`
-	IsEnabled        *bool                   `json:"is_enabled,omitempty"`
-	Name             string                  `json:"name"`
-	OrganizationId   *int                    `json:"organization_id,omitempty"`
-	SamlIdpEntityId  *string                 `json:"saml_idp_entity_id,omitempty"`
-	SamlIdpSloUrl    *string                 `json:"saml_idp_slo_url,omitempty"`
-	SamlIdpSsoUrl    *string                 `json:"saml_idp_sso_url,omitempty"`
-	SamlIdpX509Cert  *string                 `json:"saml_idp_x509_cert,omitempty"`
-	Scopes           *string                 `json:"scopes,omitempty"`
-	Slug             string                  `json:"slug"`
-	TokenUrl         *string                 `json:"token_url,omitempty"`
-	Type             SSOProviderType         `json:"type"`
-	UserinfoUrl      *string                 `json:"userinfo_url,omitempty"`
-}
-
-// SSOProviderResponse Public SSO provider info (no secrets).
-type SSOProviderResponse struct {
-	Id             int             `json:"id"`
-	IsEnabled      bool            `json:"is_enabled"`
-	Name           string          `json:"name"`
-	OrganizationId *int            `json:"organization_id,omitempty"`
-	Slug           string          `json:"slug"`
-	Type           SSOProviderType `json:"type"`
-}
-
-// SSOProviderType defines model for SSOProviderType.
-type SSOProviderType string
-
-// SSOProviderUpdate Update an SSO provider (admin). All optional.
-type SSOProviderUpdate struct {
-	AllowedDomains   *[]string               `json:"allowed_domains,omitempty"`
-	AttributeMapping *map[string]interface{} `json:"attribute_mapping,omitempty"`
-	AuthorizeUrl     *string                 `json:"authorize_url,omitempty"`
-	AutoCreateUsers  *bool                   `json:"auto_create_users,omitempty"`
-	ClientId         *string                 `json:"client_id,omitempty"`
-	ClientSecret     *string                 `json:"client_secret,omitempty"`
-	DiscoveryUrl     *string                 `json:"discovery_url,omitempty"`
-	IsEnabled        *bool                   `json:"is_enabled,omitempty"`
-	Name             *string                 `json:"name,omitempty"`
-	SamlIdpEntityId  *string                 `json:"saml_idp_entity_id,omitempty"`
-	SamlIdpSloUrl    *string                 `json:"saml_idp_slo_url,omitempty"`
-	SamlIdpSsoUrl    *string                 `json:"saml_idp_sso_url,omitempty"`
-	SamlIdpX509Cert  *string                 `json:"saml_idp_x509_cert,omitempty"`
-	Scopes           *string                 `json:"scopes,omitempty"`
-	TokenUrl         *string                 `json:"token_url,omitempty"`
-	UserinfoUrl      *string                 `json:"userinfo_url,omitempty"`
-}
-
 // ScheduleCreate defines model for ScheduleCreate.
 type ScheduleCreate struct {
-	Name         string               `json:"name"`
-	Participants *[]ParticipantSchema `json:"participants,omitempty"`
-	RotationType *string              `json:"rotation_type,omitempty"`
-	Timezone     *string              `json:"timezone,omitempty"`
+	Name           string               `json:"name"`
+	Participants   *[]ParticipantSchema `json:"participants,omitempty"`
+	RotationEnd    *string              `json:"rotation_end,omitempty"`
+	RotationLength *int                 `json:"rotation_length,omitempty"`
+	RotationStart  *string              `json:"rotation_start,omitempty"`
+	RotationType   *string              `json:"rotation_type,omitempty"`
+	RotationUnit   *string              `json:"rotation_unit,omitempty"`
+	Timezone       *string              `json:"timezone,omitempty"`
 }
 
 // ScheduleType defines model for ScheduleType.
@@ -2670,11 +2450,15 @@ type ScheduleType string
 
 // ScheduleUpdate defines model for ScheduleUpdate.
 type ScheduleUpdate struct {
-	IsActive     *bool                `json:"is_active,omitempty"`
-	Name         *string              `json:"name,omitempty"`
-	Participants *[]ParticipantSchema `json:"participants,omitempty"`
-	RotationType *string              `json:"rotation_type,omitempty"`
-	Timezone     *string              `json:"timezone,omitempty"`
+	IsActive       *bool                `json:"is_active,omitempty"`
+	Name           *string              `json:"name,omitempty"`
+	Participants   *[]ParticipantSchema `json:"participants,omitempty"`
+	RotationEnd    *string              `json:"rotation_end,omitempty"`
+	RotationLength *int                 `json:"rotation_length,omitempty"`
+	RotationStart  *string              `json:"rotation_start,omitempty"`
+	RotationType   *string              `json:"rotation_type,omitempty"`
+	RotationUnit   *string              `json:"rotation_unit,omitempty"`
+	Timezone       *string              `json:"timezone,omitempty"`
 }
 
 // ScheduledReportCreate defines model for ScheduledReportCreate.
@@ -2847,55 +2631,31 @@ type ServiceUpdate struct {
 	Tier                   *string                 `json:"tier,omitempty"`
 }
 
-// SettingResponse defines model for SettingResponse.
-type SettingResponse struct {
-	Description *string `json:"description,omitempty"`
-	Key         string  `json:"key"`
-	Value       string  `json:"value"`
-}
-
-// SettingUpdate defines model for SettingUpdate.
-type SettingUpdate struct {
-	Value string `json:"value"`
-}
-
-// ShareRequest defines model for ShareRequest.
-type ShareRequest struct {
-	ExpiresIn *string `json:"expires_in,omitempty"`
-}
-
-// SignupResponse Response for signup endpoint.
-type SignupResponse struct {
-	Email                string `json:"email"`
-	Message              string `json:"message"`
-	VerificationRequired *bool  `json:"verification_required,omitempty"`
-}
-
-// SnoozeRequest defines model for SnoozeRequest.
-type SnoozeRequest struct {
-	DurationMinutes int `json:"duration_minutes"`
-}
-
 // StatusPageCreate defines model for StatusPageCreate.
 type StatusPageCreate struct {
-	CheckIds             []int   `json:"check_ids"`
+	AccentColor          *string `json:"accent_color,omitempty"`
+	CheckIds             *[]int  `json:"check_ids,omitempty"`
 	CustomDomain         *string `json:"custom_domain,omitempty"`
 	Description          *string `json:"description,omitempty"`
 	InboundMinSeverity   *string `json:"inbound_min_severity,omitempty"`
 	IsPublic             *bool   `json:"is_public,omitempty"`
 	LogoUrl              *string `json:"logo_url,omitempty"`
 	Name                 string  `json:"name"`
+	OrganizationId       *int    `json:"organization_id,omitempty"`
 	ShowInboundIncidents *bool   `json:"show_inbound_incidents,omitempty"`
 	Slug                 string  `json:"slug"`
+	Theme                *string `json:"theme,omitempty"`
 }
 
 // StatusPageResponse defines model for StatusPageResponse.
 type StatusPageResponse struct {
+	AccentColor            *string `json:"accent_color,omitempty"`
 	CheckIds               []int   `json:"check_ids"`
 	CreatedAt              string  `json:"created_at"`
 	CustomDomain           *string `json:"custom_domain"`
 	CustomDomainVerified   *bool   `json:"custom_domain_verified,omitempty"`
 	CustomDomainVerifiedAt *string `json:"custom_domain_verified_at,omitempty"`
+	CustomDomainWarning    *string `json:"custom_domain_warning,omitempty"`
 	Description            *string `json:"description"`
 	Id                     int     `json:"id"`
 	InboundMinSeverity     *string `json:"inbound_min_severity,omitempty"`
@@ -2906,12 +2666,14 @@ type StatusPageResponse struct {
 	OrganizationId         *int    `json:"organization_id,omitempty"`
 	ShowInboundIncidents   *bool   `json:"show_inbound_incidents,omitempty"`
 	Slug                   string  `json:"slug"`
+	Theme                  *string `json:"theme,omitempty"`
 	UpdatedAt              string  `json:"updated_at"`
 	UserId                 int     `json:"user_id"`
 }
 
 // StatusPageUpdate defines model for StatusPageUpdate.
 type StatusPageUpdate struct {
+	AccentColor          *string `json:"accent_color,omitempty"`
 	CheckIds             *[]int  `json:"check_ids,omitempty"`
 	CustomDomain         *string `json:"custom_domain,omitempty"`
 	Description          *string `json:"description,omitempty"`
@@ -2923,42 +2685,7 @@ type StatusPageUpdate struct {
 	OrganizationId       *int    `json:"organization_id,omitempty"`
 	ShowInboundIncidents *bool   `json:"show_inbound_incidents,omitempty"`
 	Slug                 *string `json:"slug,omitempty"`
-}
-
-// SubscribeRequest defines model for SubscribeRequest.
-type SubscribeRequest struct {
-	Email string `json:"email"`
-}
-
-// SubscriptionStatusResponse defines model for SubscriptionStatusResponse.
-type SubscriptionStatusResponse struct {
-	CurrentPeriodEnd     *string `json:"current_period_end"`
-	PlanName             string  `json:"plan_name"`
-	PlanType             string  `json:"plan_type"`
-	Status               *string `json:"status"`
-	StripeSubscriptionId *string `json:"stripe_subscription_id"`
-}
-
-// SuppressionRuleCreate defines model for SuppressionRuleCreate.
-type SuppressionRuleCreate struct {
-	Field    string `json:"field"`
-	Name     string `json:"name"`
-	Operator string `json:"operator"`
-	Value    string `json:"value"`
-}
-
-// SuppressionRuleUpdate defines model for SuppressionRuleUpdate.
-type SuppressionRuleUpdate struct {
-	Field    string `json:"field"`
-	IsActive *bool  `json:"is_active,omitempty"`
-	Name     string `json:"name"`
-	Operator string `json:"operator"`
-	Value    string `json:"value"`
-}
-
-// SuspendRequest Request to suspend user(s) or organization(s).
-type SuspendRequest struct {
-	Reason *string `json:"reason,omitempty"`
+	Theme                *string `json:"theme,omitempty"`
 }
 
 // TeamCreate defines model for TeamCreate.
@@ -3039,31 +2766,8 @@ type TeamWithCountsResponse struct {
 
 // TestAlertRequest defines model for TestAlertRequest.
 type TestAlertRequest struct {
-	AlertType    string                  `json:"alert_type"`
+	AlertType    *string                 `json:"alert_type,omitempty"`
 	ExtraDetails *map[string]interface{} `json:"extra_details,omitempty"`
-}
-
-// TokenResponse Response with token information.
-type TokenResponse struct {
-	ExpiresIn int     `json:"expires_in"`
-	Message   string  `json:"message"`
-	TokenType *string `json:"token_type,omitempty"`
-}
-
-// UserCreate defines model for UserCreate.
-type UserCreate struct {
-	Email         openapi_types.Email `json:"email"`
-	Password      string              `json:"password"`
-	Role          *UserRole           `json:"role,omitempty"`
-	TermsAccepted *bool               `json:"terms_accepted,omitempty"`
-	Ts            *int                `json:"ts,omitempty"`
-	Website       *string             `json:"website,omitempty"`
-}
-
-// UserPasswordUpdate defines model for UserPasswordUpdate.
-type UserPasswordUpdate struct {
-	NewPassword string `json:"new_password"`
-	OldPassword string `json:"old_password"`
 }
 
 // UserProfileUpdate defines model for UserProfileUpdate.
@@ -3093,6 +2797,7 @@ type UserResponse struct {
 	IsActive                bool                    `json:"is_active"`
 	IsMfaEnabled            *bool                   `json:"is_mfa_enabled,omitempty"`
 	IsSuspended             *bool                   `json:"is_suspended,omitempty"`
+	IsVerified              *bool                   `json:"is_verified,omitempty"`
 	JobTitle                *string                 `json:"job_title,omitempty"`
 	Language                *string                 `json:"language,omitempty"`
 	LastLoginAt             *string                 `json:"last_login_at,omitempty"`
@@ -3109,35 +2814,6 @@ type UserResponse struct {
 
 // UserRole defines model for UserRole.
 type UserRole string
-
-// UserSSOIdentityResponse User's linked SSO identity.
-type UserSSOIdentityResponse struct {
-	CreatedAt     string          `json:"created_at"`
-	Id            int             `json:"id"`
-	LastLoginAt   *string         `json:"last_login_at,omitempty"`
-	LoginCount    *int            `json:"login_count,omitempty"`
-	ProviderEmail *string         `json:"provider_email,omitempty"`
-	ProviderId    int             `json:"provider_id"`
-	ProviderName  string          `json:"provider_name"`
-	ProviderSlug  string          `json:"provider_slug"`
-	ProviderType  SSOProviderType `json:"provider_type"`
-}
-
-// UserSupportActionRequest Audited support action by platform staff on a user account; reason required.
-type UserSupportActionRequest struct {
-	Email    *openapi_types.Email `json:"email,omitempty"`
-	IsActive *bool                `json:"is_active,omitempty"`
-	Password *string              `json:"password,omitempty"`
-	Reason   string               `json:"reason"`
-}
-
-// UserUpdate defines model for UserUpdate.
-type UserUpdate struct {
-	Email    *openapi_types.Email `json:"email,omitempty"`
-	IsActive *bool                `json:"is_active,omitempty"`
-	Password *string              `json:"password,omitempty"`
-	Role     *UserRole            `json:"role,omitempty"`
-}
 
 // ValidationError defines model for ValidationError.
 type ValidationError struct {
@@ -3157,11 +2833,6 @@ type ValidationErrorLoc1 = int
 // ValidationError_Loc_Item defines model for ValidationError.loc.Item.
 type ValidationError_Loc_Item struct {
 	union json.RawMessage
-}
-
-// VerifyEmailRequest Request for email verification.
-type VerifyEmailRequest struct {
-	Token string `json:"token"`
 }
 
 // VerifyRequest defines model for VerifyRequest.
@@ -3208,6 +2879,11 @@ type ListChecksParams struct {
 	Offset *int    `form:"offset,omitempty" json:"offset,omitempty"`
 }
 
+// GetCheckAgentEventsParams defines parameters for GetCheckAgentEvents.
+type GetCheckAgentEventsParams struct {
+	Period *string `form:"period,omitempty" json:"period,omitempty"`
+}
+
 // AddCheckDependencyJSONBody defines parameters for AddCheckDependency.
 type AddCheckDependencyJSONBody map[string]interface{}
 
@@ -3252,6 +2928,12 @@ type GetCheckPagespeedHistoryParams struct {
 	Days *int `form:"days,omitempty" json:"days,omitempty"`
 }
 
+// GetRegionPercentilesParams defines parameters for GetRegionPercentiles.
+type GetRegionPercentilesParams struct {
+	// Period 24h, 7d, 30d or 90d
+	Period *string `form:"period,omitempty" json:"period,omitempty"`
+}
+
 // UpdateSslAlertsParams defines parameters for UpdateSslAlerts.
 type UpdateSslAlertsParams struct {
 	SslAlertEnabled    bool    `form:"ssl_alert_enabled" json:"ssl_alert_enabled"`
@@ -3287,17 +2969,13 @@ type ListIncidentsParams struct {
 	Limit          *int    `form:"limit,omitempty" json:"limit,omitempty"`
 	Offset         *int    `form:"offset,omitempty" json:"offset,omitempty"`
 	OrganizationId *int    `form:"organization_id,omitempty" json:"organization_id,omitempty"`
+	CheckId        *int    `form:"check_id,omitempty" json:"check_id,omitempty"`
 }
 
 // ListMaintenanceWindowsParams defines parameters for ListMaintenanceWindows.
 type ListMaintenanceWindowsParams struct {
 	ActiveOnly     *bool `form:"active_only,omitempty" json:"active_only,omitempty"`
 	OrganizationId *int  `form:"organization_id,omitempty" json:"organization_id,omitempty"`
-}
-
-// GetMetricsByKeyParams defines parameters for GetMetricsByKey.
-type GetMetricsByKeyParams struct {
-	Format *string `form:"format,omitempty" json:"format,omitempty"`
 }
 
 // ListChannelsParams defines parameters for ListChannels.
@@ -3310,15 +2988,6 @@ type ListChannelsParams struct {
 
 	// IncludeOrg Include organization-scoped channels
 	IncludeOrg *bool `form:"include_org,omitempty" json:"include_org,omitempty"`
-}
-
-// TestSmtpConnectionJSONBody defines parameters for TestSmtpConnection.
-type TestSmtpConnectionJSONBody map[string]interface{}
-
-// AcceptInvitationByTokenParams defines parameters for AcceptInvitationByToken.
-type AcceptInvitationByTokenParams struct {
-	// Token Invitation token
-	Token string `form:"token" json:"token"`
 }
 
 // DeleteOrganizationParams defines parameters for DeleteOrganization.
@@ -3374,9 +3043,6 @@ type ListChangeEventsParams struct {
 type ListPoliciesParams struct {
 	TeamId *int `form:"team_id,omitempty" json:"team_id,omitempty"`
 }
-
-// ImportOrganizationConfigJSONBody defines parameters for ImportOrganizationConfig.
-type ImportOrganizationConfigJSONBody map[string]interface{}
 
 // GetIncidentAnalyticsParams defines parameters for GetIncidentAnalytics.
 type GetIncidentAnalyticsParams struct {
@@ -3435,9 +3101,6 @@ type ExportPostmortemParams struct {
 	Format string `form:"format" json:"format"`
 }
 
-// ToggleShareJSONBody defines parameters for ToggleShare.
-type ToggleShareJSONBody = ShareRequest
-
 // ListOrganizationProjectsParams defines parameters for ListOrganizationProjects.
 type ListOrganizationProjectsParams struct {
 	TeamId *int `form:"team_id,omitempty" json:"team_id,omitempty"`
@@ -3461,9 +3124,23 @@ type UnfurlLinkParams struct {
 	Url string `form:"url" json:"url"`
 }
 
+// TestWarroomBotParams defines parameters for TestWarroomBot.
+type TestWarroomBotParams struct {
+	Provider *string `form:"provider,omitempty" json:"provider,omitempty"`
+}
+
 // ListScheduledReportsParams defines parameters for ListScheduledReports.
 type ListScheduledReportsParams struct {
 	OrgId *int `form:"org_id,omitempty" json:"org_id,omitempty"`
+}
+
+// GetStatusGridParams defines parameters for GetStatusGrid.
+type GetStatusGridParams struct {
+	// CheckIds Comma-separated check ids, at most 300
+	CheckIds *string `form:"check_ids,omitempty" json:"check_ids,omitempty"`
+
+	// Range 24h, 7d or 30d
+	Range *string `form:"range,omitempty" json:"range,omitempty"`
 }
 
 // ListStatusPagesParams defines parameters for ListStatusPages.
@@ -3471,21 +3148,35 @@ type ListStatusPagesParams struct {
 	OrganizationId *int `form:"organization_id,omitempty" json:"organization_id,omitempty"`
 }
 
-// GetPublicDailyStatusParams defines parameters for GetPublicDailyStatus.
-type GetPublicDailyStatusParams struct {
+// GetPrivateDailyStatusParams defines parameters for GetPrivateDailyStatus.
+type GetPrivateDailyStatusParams struct {
 	Days *int `form:"days,omitempty" json:"days,omitempty"`
 }
 
-// GetPublicIncidentsParams defines parameters for GetPublicIncidents.
-type GetPublicIncidentsParams struct {
+// GetPrivateIncidentsParams defines parameters for GetPrivateIncidents.
+type GetPrivateIncidentsParams struct {
 	Days *int    `form:"days,omitempty" json:"days,omitempty"`
 	Day  *string `form:"day,omitempty" json:"day,omitempty"`
 }
 
-// DownloadPublicReportParams defines parameters for DownloadPublicReport.
-type DownloadPublicReportParams struct {
-	Format *string `form:"format,omitempty" json:"format,omitempty"`
-	Period *string `form:"period,omitempty" json:"period,omitempty"`
+// GetDomainStatusParams defines parameters for GetDomainStatus.
+type GetDomainStatusParams struct {
+	CheckLive *bool `form:"check_live,omitempty" json:"check_live,omitempty"`
+}
+
+// ListStatusPageIncidentsParams defines parameters for ListStatusPageIncidents.
+type ListStatusPageIncidentsParams struct {
+	State *string `form:"state,omitempty" json:"state,omitempty"`
+}
+
+// ListAnnouncementsParams defines parameters for ListAnnouncements.
+type ListAnnouncementsParams struct {
+	State *string `form:"state,omitempty" json:"state,omitempty"`
+}
+
+// VerifyCustomDomainParams defines parameters for VerifyCustomDomain.
+type VerifyCustomDomainParams struct {
+	CheckLive *bool `form:"check_live,omitempty" json:"check_live,omitempty"`
 }
 
 // CreateChangeEventJSONRequestBody defines body for CreateChangeEvent for application/json ContentType.
@@ -3493,6 +3184,9 @@ type CreateChangeEventJSONRequestBody = CreateChangeEventBody
 
 // CreateNewCheckJSONRequestBody defines body for CreateNewCheck for application/json ContentType.
 type CreateNewCheckJSONRequestBody = CheckCreate
+
+// BulkCheckActionJSONRequestBody defines body for BulkCheckAction for application/json ContentType.
+type BulkCheckActionJSONRequestBody = BulkCheckAction
 
 // UpdateCheckJSONRequestBody defines body for UpdateCheck for application/json ContentType.
 type UpdateCheckJSONRequestBody = CheckUpdate
@@ -3539,9 +3233,6 @@ type UpdateMaintenanceWindowJSONRequestBody = MaintenanceWindowUpdate
 // CreateChannelJSONRequestBody defines body for CreateChannel for application/json ContentType.
 type CreateChannelJSONRequestBody = NotificationChannelCreate
 
-// TestSmtpConnectionJSONRequestBody defines body for TestSmtpConnection for application/json ContentType.
-type TestSmtpConnectionJSONRequestBody TestSmtpConnectionJSONBody
-
 // UpdateChannelJSONRequestBody defines body for UpdateChannel for application/json ContentType.
 type UpdateChannelJSONRequestBody = NotificationChannelUpdate
 
@@ -3569,9 +3260,6 @@ type CreatePolicyJSONRequestBody = EscalationPolicyCreate
 // UpdatePolicyJSONRequestBody defines body for UpdatePolicy for application/json ContentType.
 type UpdatePolicyJSONRequestBody = EscalationPolicyUpdate
 
-// ImportOrganizationConfigJSONRequestBody defines body for ImportOrganizationConfig for application/json ContentType.
-type ImportOrganizationConfigJSONRequestBody ImportOrganizationConfigJSONBody
-
 // CategorizeIncidentJSONRequestBody defines body for CategorizeIncident for application/json ContentType.
 type CategorizeIncidentJSONRequestBody = CategorizeRequest
 
@@ -3584,14 +3272,11 @@ type AssignIncidentRoleJSONRequestBody = RoleAssignRequest
 // CreateIntegrationKeyJSONRequestBody defines body for CreateIntegrationKey for application/json ContentType.
 type CreateIntegrationKeyJSONRequestBody = IntegrationKeyCreate
 
+// UpdateIntegrationKeyJSONRequestBody defines body for UpdateIntegrationKey for application/json ContentType.
+type UpdateIntegrationKeyJSONRequestBody = IntegrationKeyUpdate
+
 // UpsertLifecycleWatchJSONRequestBody defines body for UpsertLifecycleWatch for application/json ContentType.
 type UpsertLifecycleWatchJSONRequestBody = LifecycleWatchUpsert
-
-// InviteMemberJSONRequestBody defines body for InviteMember for application/json ContentType.
-type InviteMemberJSONRequestBody = MemberInvite
-
-// AcceptInvitationJSONRequestBody defines body for AcceptInvitation for application/json ContentType.
-type AcceptInvitationJSONRequestBody = InvitationAccept
 
 // UpdateMemberRoleJSONRequestBody defines body for UpdateMemberRole for application/json ContentType.
 type UpdateMemberRoleJSONRequestBody = MembershipUpdate
@@ -3628,9 +3313,6 @@ type CreatePostmortemJSONRequestBody = PostmortemCreate
 
 // UpdatePostmortemJSONRequestBody defines body for UpdatePostmortem for application/json ContentType.
 type UpdatePostmortemJSONRequestBody = PostmortemUpdate
-
-// ToggleShareJSONRequestBody defines body for ToggleShare for application/json ContentType.
-type ToggleShareJSONRequestBody = ToggleShareJSONBody
 
 // CreateOrganizationProjectJSONRequestBody defines body for CreateOrganizationProject for application/json ContentType.
 type CreateOrganizationProjectJSONRequestBody = ProjectCreate
@@ -3677,9 +3359,6 @@ type UpdateTeamMemberRoleJSONRequestBody = MemberRoleUpdate
 // AssignTeamResourcesJSONRequestBody defines body for AssignTeamResources for application/json ContentType.
 type AssignTeamResourcesJSONRequestBody = ResourceAssign
 
-// CreateOrganizationTokenJSONRequestBody defines body for CreateOrganizationToken for application/json ContentType.
-type CreateOrganizationTokenJSONRequestBody = PersonalAccessTokenCreate
-
 // CreateWarRoomJSONRequestBody defines body for CreateWarRoom for application/json ContentType.
 type CreateWarRoomJSONRequestBody = WarRoomCreate
 
@@ -3710,12 +3389,6 @@ type VerifyContactMethodJSONRequestBody = VerifyRequest
 // ReplaceNotificationRulesJSONRequestBody defines body for ReplaceNotificationRules for application/json ContentType.
 type ReplaceNotificationRulesJSONRequestBody = NotificationRulesUpdate
 
-// UpdatePasswordJSONRequestBody defines body for UpdatePassword for application/json ContentType.
-type UpdatePasswordJSONRequestBody = UserPasswordUpdate
-
-// CreateMetricsKeyJSONRequestBody defines body for CreateMetricsKey for application/json ContentType.
-type CreateMetricsKeyJSONRequestBody = MetricsKeyCreate
-
 // GenerateReportJSONRequestBody defines body for GenerateReport for application/json ContentType.
 type GenerateReportJSONRequestBody = ReportGenerateRequest
 
@@ -3728,11 +3401,44 @@ type UpdateScheduledReportJSONRequestBody = ScheduledReportUpdate
 // CreateStatusPageJSONRequestBody defines body for CreateStatusPage for application/json ContentType.
 type CreateStatusPageJSONRequestBody = StatusPageCreate
 
-// SubscribeToStatusPageJSONRequestBody defines body for SubscribeToStatusPage for application/json ContentType.
-type SubscribeToStatusPageJSONRequestBody = SubscribeRequest
-
 // UpdateStatusPageJSONRequestBody defines body for UpdateStatusPage for application/json ContentType.
 type UpdateStatusPageJSONRequestBody = StatusPageUpdate
+
+// CreateGroupJSONRequestBody defines body for CreateGroup for application/json ContentType.
+type CreateGroupJSONRequestBody = GroupCreate
+
+// ReorderGroupsJSONRequestBody defines body for ReorderGroups for application/json ContentType.
+type ReorderGroupsJSONRequestBody = GroupOrder
+
+// EditGroupJSONRequestBody defines body for EditGroup for application/json ContentType.
+type EditGroupJSONRequestBody = GroupEdit
+
+// CreateComponentJSONRequestBody defines body for CreateComponent for application/json ContentType.
+type CreateComponentJSONRequestBody = ComponentCreate
+
+// ReorderComponentsJSONRequestBody defines body for ReorderComponents for application/json ContentType.
+type ReorderComponentsJSONRequestBody = ComponentOrder
+
+// EditComponentJSONRequestBody defines body for EditComponent for application/json ContentType.
+type EditComponentJSONRequestBody = ComponentEdit
+
+// CreateStatusPageIncidentJSONRequestBody defines body for CreateStatusPageIncident for application/json ContentType.
+type CreateStatusPageIncidentJSONRequestBody = IncidentCreate
+
+// EditStatusPageIncidentJSONRequestBody defines body for EditStatusPageIncident for application/json ContentType.
+type EditStatusPageIncidentJSONRequestBody = IncidentEdit
+
+// AddStatusPageIncidentUpdateJSONRequestBody defines body for AddStatusPageIncidentUpdate for application/json ContentType.
+type AddStatusPageIncidentUpdateJSONRequestBody = IncidentUpdateCreate
+
+// CreateAnnouncementJSONRequestBody defines body for CreateAnnouncement for application/json ContentType.
+type CreateAnnouncementJSONRequestBody = MaintenanceCreate
+
+// EditAnnouncementJSONRequestBody defines body for EditAnnouncement for application/json ContentType.
+type EditAnnouncementJSONRequestBody = MaintenanceEdit
+
+// PostUpdateJSONRequestBody defines body for PostUpdate for application/json ContentType.
+type PostUpdateJSONRequestBody = MaintenanceUpdateCreate
 
 // AsValidationErrorLoc0 returns the union data inside the ValidationError_Loc_Item as a ValidationErrorLoc0
 func (t ValidationError_Loc_Item) AsValidationErrorLoc0() (ValidationErrorLoc0, error) {
@@ -3870,11 +3576,6 @@ func WithRequestEditorFn(fn RequestEditorFn) ClientOption {
 // The interface specification for the client above.
 type ClientInterface interface {
 
-	// Home Home
-	//
-	// Corresponds with GET / (the `Home` operationId).
-	Home(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// CreateChangeEventWithBody Create Change Event
 	//
 	// Takes any type of body and a specified content type.
@@ -3914,6 +3615,24 @@ type ClientInterface interface {
 	// Corresponds with POST /api/checks/ (the `CreateNewCheck` operationId).
 	CreateNewCheck(ctx context.Context, body CreateNewCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// BulkCheckActionWithBody Apply one action to many checks
+	//
+	// Pause, resume, delete or move checks to another project. Each check goes through the same permission and plan checks as the single-check endpoints; failures are reported per check.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/checks/bulk (the `BulkCheckAction` operationId).
+	BulkCheckActionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// BulkCheckAction Apply one action to many checks
+	//
+	// Pause, resume, delete or move checks to another project. Each check goes through the same permission and plan checks as the single-check endpoints; failures are reported per check.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/checks/bulk (the `BulkCheckAction` operationId).
+	BulkCheckAction(ctx context.Context, body BulkCheckActionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetSloSummary SLO summary for all user-accessible checks
 	//
 	// Returns brief SLO status for dashboard display. Only reads cached columns.
@@ -3952,6 +3671,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/checks/{check_id} (the `UpdateCheck` operationId).
 	UpdateCheck(ctx context.Context, checkId int, body UpdateCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCheckAgentEvents Get private agent liveness events
+	//
+	// When a private agent of the check stopped reporting and when it reported again, newest first, within the period (24h, 7d, 30d, 90d). Not status transitions: uptime and SLA ignore them.
+	//
+	// Corresponds with GET /api/checks/{check_id}/agent-events (the `GetCheckAgentEvents` operationId).
+	GetCheckAgentEvents(ctx context.Context, checkId int, params *GetCheckAgentEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCheckChannels Get notification channels assigned to check
 	//
@@ -4107,6 +3833,11 @@ type ClientInterface interface {
 	// Corresponds with GET /api/checks/{check_id}/geo-histogram (the `GetGeoHistogram` operationId).
 	GetGeoHistogram(ctx context.Context, checkId int, params *GetGeoHistogramParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetCheckHeatmap Hourly p95 and failures for the last 28 days
+	//
+	// Corresponds with GET /api/checks/{check_id}/heatmap (the `GetCheckHeatmap` operationId).
+	GetCheckHeatmap(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetCheckIncidents Get check incidents
 	//
 	// Retrieves downtime incidents with duration for a specific check.
@@ -4165,6 +3896,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/checks/{check_id}/pagespeed/history (the `GetCheckPagespeedHistory` operationId).
 	GetCheckPagespeedHistory(ctx context.Context, checkId int, params *GetCheckPagespeedHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPingSource Where the last heartbeat ping came from
+	//
+	// Corresponds with GET /api/checks/{check_id}/ping-source (the `GetPingSource` operationId).
+	GetPingSource(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCheckPreferences Get user preferences for check display
 	//
@@ -4241,12 +3977,10 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/checks/{check_id}/provider-dependencies/{link_id} (the `UpdateCheckProviderDependency` operationId).
 	UpdateCheckProviderDependency(ctx context.Context, checkId int, linkId int, body UpdateCheckProviderDependencyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// RotateCheckUuid Rotate check ping UUID
+	// GetRegionPercentiles p50/p95/p99 response time per geo location
 	//
-	// Generates a new UUID for the check's ping URL. Old ping URLs will stop working immediately.
-	//
-	// Corresponds with POST /api/checks/{check_id}/rotate-uuid (the `RotateCheckUuid` operationId).
-	RotateCheckUuid(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /api/checks/{check_id}/region-percentiles (the `GetRegionPercentiles` operationId).
+	GetRegionPercentiles(ctx context.Context, checkId int, params *GetRegionPercentilesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RunCheckNow Run a check immediately
 	//
@@ -4342,7 +4076,7 @@ type ClientInterface interface {
 
 	// SendTestAlertWithBody Send test alert notification
 	//
-	// Send a test notification to verify alert templates (for admins/testing).
+	// Send a test alert through every active channel of the check, formatted like a real one.
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -4351,7 +4085,7 @@ type ClientInterface interface {
 
 	// SendTestAlert Send test alert notification
 	//
-	// Send a test notification to verify alert templates (for admins/testing).
+	// Send a test alert through every active channel of the check, formatted like a real one.
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -4403,19 +4137,6 @@ type ClientInterface interface {
 	// Corresponds with GET /api/incidents (the `ListIncidents` operationId).
 	ListIncidents(ctx context.Context, params *ListIncidentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// AcknowledgeIncidentPage Acknowledge incident via notification link (confirmation page)
-	//
-	// Render a confirmation page for public ACK links without performing the ACK on GET.
-	// Prevents auto-ACK by link previewers and scanners.
-	//
-	// Corresponds with GET /api/incidents/ack/{token} (the `AcknowledgeIncidentPage` operationId).
-	AcknowledgeIncidentPage(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AcknowledgeIncidentByToken Acknowledge incident via notification link (POST)
-	//
-	// Corresponds with POST /api/incidents/ack/{token} (the `AcknowledgeIncidentByToken` operationId).
-	AcknowledgeIncidentByToken(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetLifecycleCatalogue Distinct lifecycle resources seen in events
 	//
 	// Powers watch-creation suggestions in the UI/IaC providers.
@@ -4429,6 +4150,11 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/lifecycle/events (the `ListLifecycleEvents` operationId).
 	ListLifecycleEvents(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListLifecycleSources Health of each AI lifecycle source
+	//
+	// Corresponds with GET /api/lifecycle/sources (the `ListLifecycleSources` operationId).
+	ListLifecycleSources(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListMaintenanceWindows List maintenance windows
 	//
@@ -4501,13 +4227,6 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/maintenance/{window_id} (the `UpdateMaintenanceWindow` operationId).
 	UpdateMaintenanceWindow(ctx context.Context, windowId int, body UpdateMaintenanceWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetMetricsByKey Metrics scrape endpoint (key-in-URL auth)
-	//
-	// Returns metrics for all active checks in the project. Authenticated via metrics key in URL. Supports Prometheus text (?format=prometheus, default) and OTLP JSON (?format=otlp).
-	//
-	// Corresponds with GET /api/metrics/{metrics_key} (the `GetMetricsByKey` operationId).
-	GetMetricsByKey(ctx context.Context, metricsKey string, params *GetMetricsByKeyParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ListChannels List Channels
 	//
 	// List notification channels accessible by the current user.
@@ -4543,24 +4262,6 @@ type ClientInterface interface {
 	// Corresponds with POST /api/notification-channels/ (the `CreateChannel` operationId).
 	CreateChannel(ctx context.Context, body CreateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// TestSmtpConnectionWithBody Test Smtp Connection
-	//
-	// Test SMTP connection with provided configuration (without saving the channel).
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/notification-channels/test-smtp (the `TestSmtpConnection` operationId).
-	TestSmtpConnectionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// TestSmtpConnection Test Smtp Connection
-	//
-	// Test SMTP connection with provided configuration (without saving the channel).
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/notification-channels/test-smtp (the `TestSmtpConnection` operationId).
-	TestSmtpConnection(ctx context.Context, body TestSmtpConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// DeleteChannel Delete Channel
 	//
 	// Delete a notification channel.
@@ -4592,13 +4293,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
 	UpdateChannel(ctx context.Context, channelId int, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RotateWebhookSecret Rotate Webhook Secret
-	//
-	// Rotate the webhook signing secret. Returns the new secret (shown only once).
-	//
-	// Corresponds with POST /api/notification-channels/{channel_id}/rotate-secret (the `RotateWebhookSecret` operationId).
-	RotateWebhookSecret(ctx context.Context, channelId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TestChannel Test Channel
 	//
@@ -4640,13 +4334,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/organizations/by-slug/{slug} (the `GetOrganizationBySlug` operationId).
 	GetOrganizationBySlug(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AcceptInvitationByToken Accept Invitation By Token
-	//
-	// Accept an organization invitation using only the token (no org_id required).
-	//
-	// Corresponds with POST /api/organizations/invitations/accept-by-token (the `AcceptInvitationByToken` operationId).
-	AcceptInvitationByToken(ctx context.Context, params *AcceptInvitationByTokenParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAvailablePlans List Available Plans
 	//
@@ -4830,6 +4517,8 @@ type ClientInterface interface {
 
 	// DeclineCoverRequest Decline Cover Request
 	//
+	// The requester withdraws the request; anyone else only says they cannot take it.
+	//
 	// Corresponds with POST /api/organizations/{org_id}/cover-requests/{cr_id}/decline (the `DeclineCoverRequest` operationId).
 	DeclineCoverRequest(ctx context.Context, orgId int, crId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -4925,31 +4614,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/organizations/{org_id}/escalation-policies/{policy_id} (the `UpdatePolicy` operationId).
 	UpdatePolicy(ctx context.Context, orgId int, policyId int, body UpdatePolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ExportOrganizationConfig Export Organization Config
-	//
-	// Export organization configuration as JSON. Requires ADMIN role.
-	//
-	// Corresponds with GET /api/organizations/{org_id}/export (the `ExportOrganizationConfig` operationId).
-	ExportOrganizationConfig(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ImportOrganizationConfigWithBody Import Organization Config
-	//
-	// Import organization configuration from JSON. Requires ADMIN role. Creates new resources only.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/import (the `ImportOrganizationConfig` operationId).
-	ImportOrganizationConfigWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ImportOrganizationConfig Import Organization Config
-	//
-	// Import organization configuration from JSON. Requires ADMIN role. Creates new resources only.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/import (the `ImportOrganizationConfig` operationId).
-	ImportOrganizationConfig(ctx context.Context, orgId int, body ImportOrganizationConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// CategorizeIncidentWithBody Categorize Incident
 	//
@@ -5073,6 +4737,32 @@ type ClientInterface interface {
 	// Corresponds with DELETE /api/organizations/{org_id}/integration-keys/{key_id} (the `RevokeIntegrationKey` operationId).
 	RevokeIntegrationKey(ctx context.Context, orgId int, keyId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// UpdateIntegrationKeyWithBody Update Integration Key
+	//
+	// Change how long an alert from this key may go unrenewed before expiring.
+	//
+	// Per key rather than global because a sender's repeat_interval is a property
+	// of that sender: a Prometheus repeating every 4h and a script that fires once
+	// cannot share one timeout.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/organizations/{org_id}/integration-keys/{key_id} (the `UpdateIntegrationKey` operationId).
+	UpdateIntegrationKeyWithBody(ctx context.Context, orgId int, keyId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateIntegrationKey Update Integration Key
+	//
+	// Change how long an alert from this key may go unrenewed before expiring.
+	//
+	// Per key rather than global because a sender's repeat_interval is a property
+	// of that sender: a Prometheus repeating every 4h and a script that fires once
+	// cannot share one timeout.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/organizations/{org_id}/integration-keys/{key_id} (the `UpdateIntegrationKey` operationId).
+	UpdateIntegrationKey(ctx context.Context, orgId int, keyId int, body UpdateIntegrationKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListLifecycleWatches List org lifecycle watches
 	//
 	// Corresponds with GET /api/organizations/{org_id}/lifecycle-watches (the `ListLifecycleWatches` operationId).
@@ -5110,42 +4800,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/organizations/{org_id}/members (the `ListMembers` operationId).
 	ListMembers(ctx context.Context, orgId int, params *ListMembersParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// InviteMemberWithBody Invite Member
-	//
-	// Invite a new member to the organization.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/members (the `InviteMember` operationId).
-	InviteMemberWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// InviteMember Invite Member
-	//
-	// Invite a new member to the organization.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/members (the `InviteMember` operationId).
-	InviteMember(ctx context.Context, orgId int, body InviteMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AcceptInvitationWithBody Accept Invitation
-	//
-	// Accept an organization invitation.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/members/accept (the `AcceptInvitation` operationId).
-	AcceptInvitationWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// AcceptInvitation Accept Invitation
-	//
-	// Accept an organization invitation.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/members/accept (the `AcceptInvitation` operationId).
-	AcceptInvitation(ctx context.Context, orgId int, body AcceptInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// RemoveMember Remove Member
 	//
@@ -5322,7 +4976,7 @@ type ClientInterface interface {
 
 	// MarkUnavailable Mark Unavailable
 	//
-	// Mark current user as unavailable — auto-assigns next rotation participant.
+	// Hand the caller's current shift to the next participant, until the shift ends (max 24h).
 	//
 	// Corresponds with POST /api/organizations/{org_id}/oncall-schedules/{schedule_id}/unavailable (the `MarkUnavailable` operationId).
 	MarkUnavailable(ctx context.Context, orgId int, scheduleId int, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5465,24 +5119,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/export (the `ExportPostmortem` operationId).
 	ExportPostmortem(ctx context.Context, orgId int, pmId int, params *ExportPostmortemParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ToggleShareWithBody Toggle Share
-	//
-	// Toggle public sharing for a postmortem. Optionally set expiry.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/share (the `ToggleShare` operationId).
-	ToggleShareWithBody(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ToggleShare Toggle Share
-	//
-	// Toggle public sharing for a postmortem. Optionally set expiry.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/share (the `ToggleShare` operationId).
-	ToggleShare(ctx context.Context, orgId int, pmId int, body ToggleShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListOrganizationProjects List Organization Projects
 	//
@@ -5698,7 +5334,7 @@ type ClientInterface interface {
 
 	// UpdateOrganizationSettingsWithBody Update Organization Settings
 	//
-	// Update organization settings. Requires ADMIN access.
+	// Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 	//
 	// Takes any type of body and a specified content type.
 	//
@@ -5707,7 +5343,7 @@ type ClientInterface interface {
 
 	// UpdateOrganizationSettings Update Organization Settings
 	//
-	// Update organization settings. Requires ADMIN access.
+	// Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 	//
 	// Takes a body of the `application/json` content type.
 	//
@@ -5815,44 +5451,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/organizations/{org_id}/teams/{team_id}/resources (the `AssignTeamResources` operationId).
 	AssignTeamResources(ctx context.Context, orgId int, teamId int, body AssignTeamResourcesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListOrganizationTokens List Organization Tokens
-	//
-	// List all Personal Access Tokens for an organization.
-	// Requires ADMIN access.
-	//
-	// Corresponds with GET /api/organizations/{org_id}/tokens (the `ListOrganizationTokens` operationId).
-	ListOrganizationTokens(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOrganizationTokenWithBody Create Organization Token
-	//
-	// Create a new Personal Access Token for an organization.
-	// Requires ADMIN access.
-	// The token is returned ONLY ONCE at creation time.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/tokens (the `CreateOrganizationToken` operationId).
-	CreateOrganizationTokenWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateOrganizationToken Create Organization Token
-	//
-	// Create a new Personal Access Token for an organization.
-	// Requires ADMIN access.
-	// The token is returned ONLY ONCE at creation time.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/organizations/{org_id}/tokens (the `CreateOrganizationToken` operationId).
-	CreateOrganizationToken(ctx context.Context, orgId int, body CreateOrganizationTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteOrganizationToken Delete Organization Token
-	//
-	// Delete (revoke) a Personal Access Token for an organization.
-	// Requires ADMIN access.
-	//
-	// Corresponds with DELETE /api/organizations/{org_id}/tokens/{token_id} (the `DeleteOrganizationToken` operationId).
-	DeleteOrganizationToken(ctx context.Context, orgId int, tokenId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOrganizationUsage Get Organization Usage
 	//
@@ -5986,17 +5584,12 @@ type ClientInterface interface {
 
 	// TestWarroomBot Test Warroom Bot
 	//
-	// Test war room bot configuration by creating and deleting a test channel.
+	// Test the saved war-room credentials with read-only calls; nothing is created on the platform.
+	//
+	// Tests `provider` when given, otherwise the org's default channel AND call providers.
 	//
 	// Corresponds with POST /api/organizations/{org_id}/warroom-bot-test (the `TestWarroomBot` operationId).
-	TestWarroomBot(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetPublicPostmortem Get Public Postmortem
-	//
-	// View a publicly shared postmortem (no auth required).
-	//
-	// Corresponds with GET /api/postmortems/public/{share_token} (the `GetPublicPostmortem` operationId).
-	GetPublicPostmortem(ctx context.Context, shareToken string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	TestWarroomBot(ctx context.Context, orgId int, params *TestWarroomBotParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetProfile Get current user profile
 	//
@@ -6103,63 +5696,6 @@ type ClientInterface interface {
 	//
 	// Corresponds with PUT /api/profile/notification-rules (the `ReplaceNotificationRules` operationId).
 	ReplaceNotificationRules(ctx context.Context, body ReplaceNotificationRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdatePasswordWithBody Change user password
-	//
-	// Allows the currently authenticated user to change their password. Requires the old password for verification.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with PUT /api/profile/password (the `UpdatePassword` operationId).
-	UpdatePasswordWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdatePassword Change user password
-	//
-	// Allows the currently authenticated user to change their password. Requires the old password for verification.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with PUT /api/profile/password (the `UpdatePassword` operationId).
-	UpdatePassword(ctx context.Context, body UpdatePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListMetricsKeys List metrics keys
-	//
-	// List all metrics keys for a project. Requires ADMIN access.
-	//
-	// Corresponds with GET /api/projects/{project_id}/metrics-keys (the `ListMetricsKeys` operationId).
-	ListMetricsKeys(ctx context.Context, projectId int, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateMetricsKeyWithBody Create metrics key
-	//
-	// Create a new metrics key for Prometheus scraping. Requires ADMIN access to the project's organization.
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/projects/{project_id}/metrics-keys (the `CreateMetricsKey` operationId).
-	CreateMetricsKeyWithBody(ctx context.Context, projectId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateMetricsKey Create metrics key
-	//
-	// Create a new metrics key for Prometheus scraping. Requires ADMIN access to the project's organization.
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/projects/{project_id}/metrics-keys (the `CreateMetricsKey` operationId).
-	CreateMetricsKey(ctx context.Context, projectId int, body CreateMetricsKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeactivateMetricsKey Deactivate metrics key
-	//
-	// Deactivate a metrics key (soft delete). Requires ADMIN access.
-	//
-	// Corresponds with DELETE /api/projects/{project_id}/metrics-keys/{key_id} (the `DeactivateMetricsKey` operationId).
-	DeactivateMetricsKey(ctx context.Context, projectId int, keyId int, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// RotateMetricsKey Rotate metrics key
-	//
-	// Deactivate the old key and create a new one with the same name. Requires ADMIN access.
-	//
-	// Corresponds with POST /api/projects/{project_id}/metrics-keys/{key_id}/rotate (the `RotateMetricsKey` operationId).
-	RotateMetricsKey(ctx context.Context, projectId int, keyId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListReports List Reports
 	//
@@ -6270,6 +5806,11 @@ type ClientInterface interface {
 	// Corresponds with GET /api/reports/{report_uuid}/status (the `GetReportStatus` operationId).
 	GetReportStatus(ctx context.Context, reportUuid string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// GetStatusGrid Worst status per time bucket for a set of checks
+	//
+	// Corresponds with GET /api/status-grid (the `GetStatusGrid` operationId).
+	GetStatusGrid(ctx context.Context, params *GetStatusGridParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListStatusPages List Status Pages
 	//
 	// List status pages filtered by organization. Uses organization_id on StatusPage model.
@@ -6295,13 +5836,6 @@ type ClientInterface interface {
 	// Corresponds with POST /api/status-pages/ (the `CreateStatusPage` operationId).
 	CreateStatusPage(ctx context.Context, body CreateStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetStatusPageByDomain Get Status Page By Domain
-	//
-	// Look up a public status page by custom domain (no auth required).
-	//
-	// Corresponds with GET /api/status-pages/by-domain/{domain} (the `GetStatusPageByDomain` operationId).
-	GetStatusPageByDomain(ctx context.Context, domain string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// GetPrivateStatusPage Get Private Status Page
 	//
 	// Get a private status page (authentication required, owner or org member).
@@ -6309,86 +5843,20 @@ type ClientInterface interface {
 	// Corresponds with GET /api/status-pages/private/{slug} (the `GetPrivateStatusPage` operationId).
 	GetPrivateStatusPage(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetPublicStatusPage Get Public Status Page
+	// GetPrivateDailyStatus Get Private Daily Status
 	//
-	// Get public status page by slug (no authentication required).
-	//
-	// Corresponds with GET /api/status-pages/public/{slug} (the `GetPublicStatusPage` operationId).
-	GetPublicStatusPage(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /api/status-pages/private/{slug}/daily-status (the `GetPrivateDailyStatus` operationId).
+	GetPrivateDailyStatus(ctx context.Context, slug string, params *GetPrivateDailyStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// ConfirmSubscription Confirm Subscription
+	// GetPrivateIncidents Get Private Incidents
 	//
-	// Confirm email subscription via token link.
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/confirm/{token} (the `ConfirmSubscription` operationId).
-	ConfirmSubscription(ctx context.Context, slug string, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /api/status-pages/private/{slug}/incidents (the `GetPrivateIncidents` operationId).
+	GetPrivateIncidents(ctx context.Context, slug string, params *GetPrivateIncidentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// GetPublicDailyStatus Get Public Daily Status
+	// GetPrivateUptime Get Private Uptime
 	//
-	// Per-day worst status for each check on the page (no auth). Cached 5 min.
-	//
-	// Feeds the clickable 90-day bars on the public status page (K12).
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/daily-status (the `GetPublicDailyStatus` operationId).
-	GetPublicDailyStatus(ctx context.Context, slug string, params *GetPublicDailyStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetStatusPageAtomFeed Get Status Page Atom Feed
-	//
-	// Atom feed for status page incidents (no auth). Subscribe in any RSS reader.
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/feed.atom (the `GetStatusPageAtomFeed` operationId).
-	GetStatusPageAtomFeed(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetPublicIncidents Get Public Incidents
-	//
-	// Recent incidents for a public status page (no auth).
-	//
-	// With `?day=YYYY-MM-DD`, returns that one day instead of the rolling window. The 90-day bars are
-	// clickable for all 90 days, but the rolling feed's transition cap only reaches back ~17 days on a
-	// busy page, so the older bars had no card to scroll to and the click died silently. A day is
-	// bounded by nature, so it can be answered in full.
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/incidents (the `GetPublicIncidents` operationId).
-	GetPublicIncidents(ctx context.Context, slug string, params *GetPublicIncidentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DownloadPublicReport Download Public Report
-	//
-	// Download a public status page report (CSV or JSON only).
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/report (the `DownloadPublicReport` operationId).
-	DownloadPublicReport(ctx context.Context, slug string, params *DownloadPublicReportParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SubscribeToStatusPageWithBody Subscribe To Status Page
-	//
-	// Subscribe to email notifications for a status page (no auth).
-	//
-	// Takes any type of body and a specified content type.
-	//
-	// Corresponds with POST /api/status-pages/public/{slug}/subscribe (the `SubscribeToStatusPage` operationId).
-	SubscribeToStatusPageWithBody(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// SubscribeToStatusPage Subscribe To Status Page
-	//
-	// Subscribe to email notifications for a status page (no auth).
-	//
-	// Takes a body of the `application/json` content type.
-	//
-	// Corresponds with POST /api/status-pages/public/{slug}/subscribe (the `SubscribeToStatusPage` operationId).
-	SubscribeToStatusPage(ctx context.Context, slug string, body SubscribeToStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// Unsubscribe Unsubscribe
-	//
-	// Unsubscribe from status page notifications via token link.
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/unsubscribe/{token} (the `Unsubscribe` operationId).
-	Unsubscribe(ctx context.Context, slug string, token string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetPublicUptime Get Public Uptime
-	//
-	// Public uptime/SLA data for a status page (no auth). Cached 5 min.
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/uptime (the `GetPublicUptime` operationId).
-	GetPublicUptime(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
+	// Corresponds with GET /api/status-pages/private/{slug}/uptime (the `GetPrivateUptime` operationId).
+	GetPrivateUptime(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteStatusPage Delete Status Page
 	//
@@ -6422,34 +5890,256 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/status-pages/{page_id} (the `UpdateStatusPage` operationId).
 	UpdateStatusPage(ctx context.Context, pageId int, body UpdateStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListChatSubscribers List Chat Subscribers
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/chat-subscribers (the `ListChatSubscribers` operationId).
+	ListChatSubscribers(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveChatSubscriber Remove Chat Subscriber
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/chat-subscribers/{subscriber_id} (the `RemoveChatSubscriber` operationId).
+	RemoveChatSubscriber(ctx context.Context, pageId int, subscriberId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateGroupWithBody Create Group
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/component-groups (the `CreateGroup` operationId).
+	CreateGroupWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateGroup Create Group
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/component-groups (the `CreateGroup` operationId).
+	CreateGroup(ctx context.Context, pageId int, body CreateGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReorderGroupsWithBody Reorder Groups
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/component-groups/reorder (the `ReorderGroups` operationId).
+	ReorderGroupsWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReorderGroups Reorder Groups
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/component-groups/reorder (the `ReorderGroups` operationId).
+	ReorderGroups(ctx context.Context, pageId int, body ReorderGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteGroup Delete Group
+	//
+	// Delete a group; its components stay, moved to the end of the ungrouped list.
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/component-groups/{group_id} (the `DeleteGroup` operationId).
+	DeleteGroup(ctx context.Context, pageId int, groupId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EditGroupWithBody Edit Group
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/component-groups/{group_id} (the `EditGroup` operationId).
+	EditGroupWithBody(ctx context.Context, pageId int, groupId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EditGroup Edit Group
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/component-groups/{group_id} (the `EditGroup` operationId).
+	EditGroup(ctx context.Context, pageId int, groupId int, body EditGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListComponents List Components
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/components (the `ListComponents` operationId).
+	ListComponents(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateComponentWithBody Create Component
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components (the `CreateComponent` operationId).
+	CreateComponentWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateComponent Create Component
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components (the `CreateComponent` operationId).
+	CreateComponent(ctx context.Context, pageId int, body CreateComponentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AdoptChecks Adopt Checks
+	//
+	// Turn the page's checks into components without changing anything else (idempotent).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components/adopt (the `AdoptChecks` operationId).
+	AdoptChecks(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAgentSources List Agent Sources
+	//
+	// The editor's agent picker: the page org's private agents and the global monitoring regions.
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/components/agent-sources (the `ListAgentSources` operationId).
+	ListAgentSources(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReorderComponentsWithBody Reorder Components
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components/reorder (the `ReorderComponents` operationId).
+	ReorderComponentsWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ReorderComponents Reorder Components
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components/reorder (the `ReorderComponents` operationId).
+	ReorderComponents(ctx context.Context, pageId int, body ReorderComponentsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteComponent Delete Component
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/components/{component_id} (the `DeleteComponent` operationId).
+	DeleteComponent(ctx context.Context, pageId int, componentId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EditComponentWithBody Edit Component
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/components/{component_id} (the `EditComponent` operationId).
+	EditComponentWithBody(ctx context.Context, pageId int, componentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EditComponent Edit Component
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/components/{component_id} (the `EditComponent` operationId).
+	EditComponent(ctx context.Context, pageId int, componentId int, body EditComponentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetDomainStatus Get Domain Status
 	//
-	// Get custom domain verification status and setup instructions.
+	// Get custom domain verification status and setup instructions. `?check_live=1` adds
+	// per-record `live` diagnostics (cached ~20 s per domain, rate-limited per user). Read-only:
+	// it never promotes verification (POST verify-domain?check_live=1 and the retry task do).
 	//
 	// Corresponds with GET /api/status-pages/{page_id}/domain-status (the `GetDomainStatus` operationId).
-	GetDomainStatus(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetDomainStatus(ctx context.Context, pageId int, params *GetDomainStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListStatusPageIncidents List Incidents
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/incidents (the `ListStatusPageIncidents` operationId).
+	ListStatusPageIncidents(ctx context.Context, pageId int, params *ListStatusPageIncidentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateStatusPageIncidentWithBody Create Incident
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/incidents (the `CreateStatusPageIncident` operationId).
+	CreateStatusPageIncidentWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateStatusPageIncident Create Incident
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/incidents (the `CreateStatusPageIncident` operationId).
+	CreateStatusPageIncident(ctx context.Context, pageId int, body CreateStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteStatusPageIncident Delete Incident
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/incidents/{incident_id} (the `DeleteStatusPageIncident` operationId).
+	DeleteStatusPageIncident(ctx context.Context, pageId int, incidentId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EditStatusPageIncidentWithBody Edit Incident
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/incidents/{incident_id} (the `EditStatusPageIncident` operationId).
+	EditStatusPageIncidentWithBody(ctx context.Context, pageId int, incidentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EditStatusPageIncident Edit Incident
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/incidents/{incident_id} (the `EditStatusPageIncident` operationId).
+	EditStatusPageIncident(ctx context.Context, pageId int, incidentId int, body EditStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddStatusPageIncidentUpdateWithBody Add Update
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/incidents/{incident_id}/updates (the `AddStatusPageIncidentUpdate` operationId).
+	AddStatusPageIncidentUpdateWithBody(ctx context.Context, pageId int, incidentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddStatusPageIncidentUpdate Add Update
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/incidents/{incident_id}/updates (the `AddStatusPageIncidentUpdate` operationId).
+	AddStatusPageIncidentUpdate(ctx context.Context, pageId int, incidentId int, body AddStatusPageIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListPageMaintenance List Page Maintenance
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/maintenance (the `ListPageMaintenance` operationId).
+	ListPageMaintenance(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAnnouncementWithBody Create Announcement
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/maintenance (the `CreateAnnouncement` operationId).
+	CreateAnnouncementWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateAnnouncement Create Announcement
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/maintenance (the `CreateAnnouncement` operationId).
+	CreateAnnouncement(ctx context.Context, pageId int, body CreateAnnouncementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAnnouncements List Announcements
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/maintenance/announcements (the `ListAnnouncements` operationId).
+	ListAnnouncements(ctx context.Context, pageId int, params *ListAnnouncementsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteAnnouncement Delete Announcement
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `DeleteAnnouncement` operationId).
+	DeleteAnnouncement(ctx context.Context, pageId int, maintenanceId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EditAnnouncementWithBody Edit Announcement
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `EditAnnouncement` operationId).
+	EditAnnouncementWithBody(ctx context.Context, pageId int, maintenanceId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EditAnnouncement Edit Announcement
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `EditAnnouncement` operationId).
+	EditAnnouncement(ctx context.Context, pageId int, maintenanceId int, body EditAnnouncementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostUpdateWithBody Post Update
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/maintenance/{maintenance_id}/updates (the `PostUpdate` operationId).
+	PostUpdateWithBody(ctx context.Context, pageId int, maintenanceId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PostUpdate Post Update
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/maintenance/{maintenance_id}/updates (the `PostUpdate` operationId).
+	PostUpdate(ctx context.Context, pageId int, maintenanceId int, body PostUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// VerifyCustomDomain Verify Custom Domain
 	//
-	// Trigger domain verification for a status page.
+	// Trigger domain verification for a status page. `?check_live=1` adds per-record `live`
+	// diagnostics (fresh, not served from the cache).
 	//
 	// Corresponds with POST /api/status-pages/{page_id}/verify-domain (the `VerifyCustomDomain` operationId).
-	VerifyCustomDomain(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error)
-}
-
-// Home Home
-//
-// Corresponds with GET / (the `Home` operationId).
-func (c *Client) Home(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewHomeRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
+	VerifyCustomDomain(ctx context.Context, pageId int, params *VerifyCustomDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 // CreateChangeEventWithBody Create Change Event
@@ -6541,6 +6231,44 @@ func (c *Client) CreateNewCheck(ctx context.Context, body CreateNewCheckJSONRequ
 	return c.Client.Do(req)
 }
 
+// BulkCheckActionWithBody Apply one action to many checks
+//
+// Pause, resume, delete or move checks to another project. Each check goes through the same permission and plan checks as the single-check endpoints; failures are reported per check.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/checks/bulk (the `BulkCheckAction` operationId).
+func (c *Client) BulkCheckActionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBulkCheckActionRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// BulkCheckAction Apply one action to many checks
+//
+// Pause, resume, delete or move checks to another project. Each check goes through the same permission and plan checks as the single-check endpoints; failures are reported per check.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/checks/bulk (the `BulkCheckAction` operationId).
+func (c *Client) BulkCheckAction(ctx context.Context, body BulkCheckActionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewBulkCheckActionRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetSloSummary SLO summary for all user-accessible checks
 //
 // Returns brief SLO status for dashboard display. Only reads cached columns.
@@ -6620,6 +6348,23 @@ func (c *Client) UpdateCheckWithBody(ctx context.Context, checkId int, contentTy
 // Corresponds with PUT /api/checks/{check_id} (the `UpdateCheck` operationId).
 func (c *Client) UpdateCheck(ctx context.Context, checkId int, body UpdateCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateCheckRequest(c.Server, checkId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCheckAgentEvents Get private agent liveness events
+//
+// When a private agent of the check stopped reporting and when it reported again, newest first, within the period (24h, 7d, 30d, 90d). Not status transitions: uptime and SLA ignore them.
+//
+// Corresponds with GET /api/checks/{check_id}/agent-events (the `GetCheckAgentEvents` operationId).
+func (c *Client) GetCheckAgentEvents(ctx context.Context, checkId int, params *GetCheckAgentEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCheckAgentEventsRequest(c.Server, checkId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -6984,6 +6729,21 @@ func (c *Client) GetGeoHistogram(ctx context.Context, checkId int, params *GetGe
 	return c.Client.Do(req)
 }
 
+// GetCheckHeatmap Hourly p95 and failures for the last 28 days
+//
+// Corresponds with GET /api/checks/{check_id}/heatmap (the `GetCheckHeatmap` operationId).
+func (c *Client) GetCheckHeatmap(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCheckHeatmapRequest(c.Server, checkId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetCheckIncidents Get check incidents
 //
 // Retrieves downtime incidents with duration for a specific check.
@@ -7123,6 +6883,21 @@ func (c *Client) GetOidcRealmStatuses(ctx context.Context, checkId int, reqEdito
 // Corresponds with GET /api/checks/{check_id}/pagespeed/history (the `GetCheckPagespeedHistory` operationId).
 func (c *Client) GetCheckPagespeedHistory(ctx context.Context, checkId int, params *GetCheckPagespeedHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetCheckPagespeedHistoryRequest(c.Server, checkId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPingSource Where the last heartbeat ping came from
+//
+// Corresponds with GET /api/checks/{check_id}/ping-source (the `GetPingSource` operationId).
+func (c *Client) GetPingSource(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPingSourceRequest(c.Server, checkId)
 	if err != nil {
 		return nil, err
 	}
@@ -7298,13 +7073,11 @@ func (c *Client) UpdateCheckProviderDependency(ctx context.Context, checkId int,
 	return c.Client.Do(req)
 }
 
-// RotateCheckUuid Rotate check ping UUID
+// GetRegionPercentiles p50/p95/p99 response time per geo location
 //
-// Generates a new UUID for the check's ping URL. Old ping URLs will stop working immediately.
-//
-// Corresponds with POST /api/checks/{check_id}/rotate-uuid (the `RotateCheckUuid` operationId).
-func (c *Client) RotateCheckUuid(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRotateCheckUuidRequest(c.Server, checkId)
+// Corresponds with GET /api/checks/{check_id}/region-percentiles (the `GetRegionPercentiles` operationId).
+func (c *Client) GetRegionPercentiles(ctx context.Context, checkId int, params *GetRegionPercentilesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetRegionPercentilesRequest(c.Server, checkId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -7529,7 +7302,7 @@ func (c *Client) GetCheckStats(ctx context.Context, checkId int, params *GetChec
 
 // SendTestAlertWithBody Send test alert notification
 //
-// Send a test notification to verify alert templates (for admins/testing).
+// Send a test alert through every active channel of the check, formatted like a real one.
 //
 // Takes any type of body and a specified content type.
 //
@@ -7548,7 +7321,7 @@ func (c *Client) SendTestAlertWithBody(ctx context.Context, checkId int, content
 
 // SendTestAlert Send test alert notification
 //
-// Send a test notification to verify alert templates (for admins/testing).
+// Send a test alert through every active channel of the check, formatted like a real one.
 //
 // Takes a body of the `application/json` content type.
 //
@@ -7680,39 +7453,6 @@ func (c *Client) ListIncidents(ctx context.Context, params *ListIncidentsParams,
 	return c.Client.Do(req)
 }
 
-// AcknowledgeIncidentPage Acknowledge incident via notification link (confirmation page)
-//
-// Render a confirmation page for public ACK links without performing the ACK on GET.
-// Prevents auto-ACK by link previewers and scanners.
-//
-// Corresponds with GET /api/incidents/ack/{token} (the `AcknowledgeIncidentPage` operationId).
-func (c *Client) AcknowledgeIncidentPage(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAcknowledgeIncidentPageRequest(c.Server, token)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AcknowledgeIncidentByToken Acknowledge incident via notification link (POST)
-//
-// Corresponds with POST /api/incidents/ack/{token} (the `AcknowledgeIncidentByToken` operationId).
-func (c *Client) AcknowledgeIncidentByToken(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAcknowledgeIncidentByTokenRequest(c.Server, token)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // GetLifecycleCatalogue Distinct lifecycle resources seen in events
 //
 // Powers watch-creation suggestions in the UI/IaC providers.
@@ -7737,6 +7477,21 @@ func (c *Client) GetLifecycleCatalogue(ctx context.Context, reqEditors ...Reques
 // Corresponds with GET /api/lifecycle/events (the `ListLifecycleEvents` operationId).
 func (c *Client) ListLifecycleEvents(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListLifecycleEventsRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListLifecycleSources Health of each AI lifecycle source
+//
+// Corresponds with GET /api/lifecycle/sources (the `ListLifecycleSources` operationId).
+func (c *Client) ListLifecycleSources(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListLifecycleSourcesRequest(c.Server)
 	if err != nil {
 		return nil, err
 	}
@@ -7908,23 +7663,6 @@ func (c *Client) UpdateMaintenanceWindow(ctx context.Context, windowId int, body
 	return c.Client.Do(req)
 }
 
-// GetMetricsByKey Metrics scrape endpoint (key-in-URL auth)
-//
-// Returns metrics for all active checks in the project. Authenticated via metrics key in URL. Supports Prometheus text (?format=prometheus, default) and OTLP JSON (?format=otlp).
-//
-// Corresponds with GET /api/metrics/{metrics_key} (the `GetMetricsByKey` operationId).
-func (c *Client) GetMetricsByKey(ctx context.Context, metricsKey string, params *GetMetricsByKeyParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetMetricsByKeyRequest(c.Server, metricsKey, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ListChannels List Channels
 //
 // List notification channels accessible by the current user.
@@ -7980,44 +7718,6 @@ func (c *Client) CreateChannelWithBody(ctx context.Context, contentType string, 
 // Corresponds with POST /api/notification-channels/ (the `CreateChannel` operationId).
 func (c *Client) CreateChannel(ctx context.Context, body CreateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateChannelRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// TestSmtpConnectionWithBody Test Smtp Connection
-//
-// Test SMTP connection with provided configuration (without saving the channel).
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/notification-channels/test-smtp (the `TestSmtpConnection` operationId).
-func (c *Client) TestSmtpConnectionWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewTestSmtpConnectionRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// TestSmtpConnection Test Smtp Connection
-//
-// Test SMTP connection with provided configuration (without saving the channel).
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/notification-channels/test-smtp (the `TestSmtpConnection` operationId).
-func (c *Client) TestSmtpConnection(ctx context.Context, body TestSmtpConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewTestSmtpConnectionRequest(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -8090,23 +7790,6 @@ func (c *Client) UpdateChannelWithBody(ctx context.Context, channelId int, conte
 // Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
 func (c *Client) UpdateChannel(ctx context.Context, channelId int, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateChannelRequest(c.Server, channelId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RotateWebhookSecret Rotate Webhook Secret
-//
-// Rotate the webhook signing secret. Returns the new secret (shown only once).
-//
-// Corresponds with POST /api/notification-channels/{channel_id}/rotate-secret (the `RotateWebhookSecret` operationId).
-func (c *Client) RotateWebhookSecret(ctx context.Context, channelId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRotateWebhookSecretRequest(c.Server, channelId)
 	if err != nil {
 		return nil, err
 	}
@@ -8198,23 +7881,6 @@ func (c *Client) CreateOrganization(ctx context.Context, body CreateOrganization
 // Corresponds with GET /api/organizations/by-slug/{slug} (the `GetOrganizationBySlug` operationId).
 func (c *Client) GetOrganizationBySlug(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetOrganizationBySlugRequest(c.Server, slug)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AcceptInvitationByToken Accept Invitation By Token
-//
-// Accept an organization invitation using only the token (no org_id required).
-//
-// Corresponds with POST /api/organizations/invitations/accept-by-token (the `AcceptInvitationByToken` operationId).
-func (c *Client) AcceptInvitationByToken(ctx context.Context, params *AcceptInvitationByTokenParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAcceptInvitationByTokenRequest(c.Server, params)
 	if err != nil {
 		return nil, err
 	}
@@ -8647,6 +8313,8 @@ func (c *Client) AcceptCoverRequest(ctx context.Context, orgId int, crId int, re
 
 // DeclineCoverRequest Decline Cover Request
 //
+// The requester withdraws the request; anyone else only says they cannot take it.
+//
 // Corresponds with POST /api/organizations/{org_id}/cover-requests/{cr_id}/decline (the `DeclineCoverRequest` operationId).
 func (c *Client) DeclineCoverRequest(ctx context.Context, orgId int, crId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewDeclineCoverRequestRequest(c.Server, orgId, crId)
@@ -8893,61 +8561,6 @@ func (c *Client) UpdatePolicyWithBody(ctx context.Context, orgId int, policyId i
 // Corresponds with PUT /api/organizations/{org_id}/escalation-policies/{policy_id} (the `UpdatePolicy` operationId).
 func (c *Client) UpdatePolicy(ctx context.Context, orgId int, policyId int, body UpdatePolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdatePolicyRequest(c.Server, orgId, policyId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ExportOrganizationConfig Export Organization Config
-//
-// Export organization configuration as JSON. Requires ADMIN role.
-//
-// Corresponds with GET /api/organizations/{org_id}/export (the `ExportOrganizationConfig` operationId).
-func (c *Client) ExportOrganizationConfig(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewExportOrganizationConfigRequest(c.Server, orgId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ImportOrganizationConfigWithBody Import Organization Config
-//
-// Import organization configuration from JSON. Requires ADMIN role. Creates new resources only.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/import (the `ImportOrganizationConfig` operationId).
-func (c *Client) ImportOrganizationConfigWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewImportOrganizationConfigRequestWithBody(c.Server, orgId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ImportOrganizationConfig Import Organization Config
-//
-// Import organization configuration from JSON. Requires ADMIN role. Creates new resources only.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/import (the `ImportOrganizationConfig` operationId).
-func (c *Client) ImportOrganizationConfig(ctx context.Context, orgId int, body ImportOrganizationConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewImportOrganizationConfigRequest(c.Server, orgId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -9270,6 +8883,52 @@ func (c *Client) RevokeIntegrationKey(ctx context.Context, orgId int, keyId int,
 	return c.Client.Do(req)
 }
 
+// UpdateIntegrationKeyWithBody Update Integration Key
+//
+// Change how long an alert from this key may go unrenewed before expiring.
+//
+// Per key rather than global because a sender's repeat_interval is a property
+// of that sender: a Prometheus repeating every 4h and a script that fires once
+// cannot share one timeout.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/organizations/{org_id}/integration-keys/{key_id} (the `UpdateIntegrationKey` operationId).
+func (c *Client) UpdateIntegrationKeyWithBody(ctx context.Context, orgId int, keyId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateIntegrationKeyRequestWithBody(c.Server, orgId, keyId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// UpdateIntegrationKey Update Integration Key
+//
+// Change how long an alert from this key may go unrenewed before expiring.
+//
+// Per key rather than global because a sender's repeat_interval is a property
+// of that sender: a Prometheus repeating every 4h and a script that fires once
+// cannot share one timeout.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/organizations/{org_id}/integration-keys/{key_id} (the `UpdateIntegrationKey` operationId).
+func (c *Client) UpdateIntegrationKey(ctx context.Context, orgId int, keyId int, body UpdateIntegrationKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateIntegrationKeyRequest(c.Server, orgId, keyId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListLifecycleWatches List org lifecycle watches
 //
 // Corresponds with GET /api/organizations/{org_id}/lifecycle-watches (the `ListLifecycleWatches` operationId).
@@ -9358,82 +9017,6 @@ func (c *Client) GetLifecycleWatch(ctx context.Context, orgId int, watchId int, 
 // Corresponds with GET /api/organizations/{org_id}/members (the `ListMembers` operationId).
 func (c *Client) ListMembers(ctx context.Context, orgId int, params *ListMembersParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListMembersRequest(c.Server, orgId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// InviteMemberWithBody Invite Member
-//
-// Invite a new member to the organization.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/members (the `InviteMember` operationId).
-func (c *Client) InviteMemberWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewInviteMemberRequestWithBody(c.Server, orgId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// InviteMember Invite Member
-//
-// Invite a new member to the organization.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/members (the `InviteMember` operationId).
-func (c *Client) InviteMember(ctx context.Context, orgId int, body InviteMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewInviteMemberRequest(c.Server, orgId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AcceptInvitationWithBody Accept Invitation
-//
-// Accept an organization invitation.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/members/accept (the `AcceptInvitation` operationId).
-func (c *Client) AcceptInvitationWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAcceptInvitationRequestWithBody(c.Server, orgId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// AcceptInvitation Accept Invitation
-//
-// Accept an organization invitation.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/members/accept (the `AcceptInvitation` operationId).
-func (c *Client) AcceptInvitation(ctx context.Context, orgId int, body AcceptInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewAcceptInvitationRequest(c.Server, orgId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -9889,7 +9472,7 @@ func (c *Client) GetScheduleTimeline(ctx context.Context, orgId int, scheduleId 
 
 // MarkUnavailable Mark Unavailable
 //
-// Mark current user as unavailable — auto-assigns next rotation participant.
+// Hand the caller's current shift to the next participant, until the shift ends (max 24h).
 //
 // Corresponds with POST /api/organizations/{org_id}/oncall-schedules/{schedule_id}/unavailable (the `MarkUnavailable` operationId).
 func (c *Client) MarkUnavailable(ctx context.Context, orgId int, scheduleId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10263,44 +9846,6 @@ func (c *Client) UpdatePostmortem(ctx context.Context, orgId int, pmId int, body
 // Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/export (the `ExportPostmortem` operationId).
 func (c *Client) ExportPostmortem(ctx context.Context, orgId int, pmId int, params *ExportPostmortemParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExportPostmortemRequest(c.Server, orgId, pmId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ToggleShareWithBody Toggle Share
-//
-// Toggle public sharing for a postmortem. Optionally set expiry.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/share (the `ToggleShare` operationId).
-func (c *Client) ToggleShareWithBody(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewToggleShareRequestWithBody(c.Server, orgId, pmId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ToggleShare Toggle Share
-//
-// Toggle public sharing for a postmortem. Optionally set expiry.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/share (the `ToggleShare` operationId).
-func (c *Client) ToggleShare(ctx context.Context, orgId int, pmId int, body ToggleShareJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewToggleShareRequest(c.Server, orgId, pmId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -10805,7 +10350,7 @@ func (c *Client) GetOrganizationSettings(ctx context.Context, orgId int, reqEdit
 
 // UpdateOrganizationSettingsWithBody Update Organization Settings
 //
-// Update organization settings. Requires ADMIN access.
+// Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 //
 // Takes any type of body and a specified content type.
 //
@@ -10824,7 +10369,7 @@ func (c *Client) UpdateOrganizationSettingsWithBody(ctx context.Context, orgId i
 
 // UpdateOrganizationSettings Update Organization Settings
 //
-// Update organization settings. Requires ADMIN access.
+// Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 //
 // Takes a body of the `application/json` content type.
 //
@@ -11093,84 +10638,6 @@ func (c *Client) AssignTeamResourcesWithBody(ctx context.Context, orgId int, tea
 // Corresponds with PUT /api/organizations/{org_id}/teams/{team_id}/resources (the `AssignTeamResources` operationId).
 func (c *Client) AssignTeamResources(ctx context.Context, orgId int, teamId int, body AssignTeamResourcesJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewAssignTeamResourcesRequest(c.Server, orgId, teamId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListOrganizationTokens List Organization Tokens
-//
-// List all Personal Access Tokens for an organization.
-// Requires ADMIN access.
-//
-// Corresponds with GET /api/organizations/{org_id}/tokens (the `ListOrganizationTokens` operationId).
-func (c *Client) ListOrganizationTokens(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListOrganizationTokensRequest(c.Server, orgId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrganizationTokenWithBody Create Organization Token
-//
-// Create a new Personal Access Token for an organization.
-// Requires ADMIN access.
-// The token is returned ONLY ONCE at creation time.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/tokens (the `CreateOrganizationToken` operationId).
-func (c *Client) CreateOrganizationTokenWithBody(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrganizationTokenRequestWithBody(c.Server, orgId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateOrganizationToken Create Organization Token
-//
-// Create a new Personal Access Token for an organization.
-// Requires ADMIN access.
-// The token is returned ONLY ONCE at creation time.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/organizations/{org_id}/tokens (the `CreateOrganizationToken` operationId).
-func (c *Client) CreateOrganizationToken(ctx context.Context, orgId int, body CreateOrganizationTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateOrganizationTokenRequest(c.Server, orgId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeleteOrganizationToken Delete Organization Token
-//
-// Delete (revoke) a Personal Access Token for an organization.
-// Requires ADMIN access.
-//
-// Corresponds with DELETE /api/organizations/{org_id}/tokens/{token_id} (the `DeleteOrganizationToken` operationId).
-func (c *Client) DeleteOrganizationToken(ctx context.Context, orgId int, tokenId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteOrganizationTokenRequest(c.Server, orgId, tokenId)
 	if err != nil {
 		return nil, err
 	}
@@ -11533,28 +11000,13 @@ func (c *Client) UnfurlLink(ctx context.Context, orgId int, roomId int, params *
 
 // TestWarroomBot Test Warroom Bot
 //
-// Test war room bot configuration by creating and deleting a test channel.
+// Test the saved war-room credentials with read-only calls; nothing is created on the platform.
+//
+// Tests `provider` when given, otherwise the org's default channel AND call providers.
 //
 // Corresponds with POST /api/organizations/{org_id}/warroom-bot-test (the `TestWarroomBot` operationId).
-func (c *Client) TestWarroomBot(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewTestWarroomBotRequest(c.Server, orgId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetPublicPostmortem Get Public Postmortem
-//
-// View a publicly shared postmortem (no auth required).
-//
-// Corresponds with GET /api/postmortems/public/{share_token} (the `GetPublicPostmortem` operationId).
-func (c *Client) GetPublicPostmortem(ctx context.Context, shareToken string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPublicPostmortemRequest(c.Server, shareToken)
+func (c *Client) TestWarroomBot(ctx context.Context, orgId int, params *TestWarroomBotParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewTestWarroomBotRequest(c.Server, orgId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -11831,133 +11283,6 @@ func (c *Client) ReplaceNotificationRules(ctx context.Context, body ReplaceNotif
 	return c.Client.Do(req)
 }
 
-// UpdatePasswordWithBody Change user password
-//
-// Allows the currently authenticated user to change their password. Requires the old password for verification.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with PUT /api/profile/password (the `UpdatePassword` operationId).
-func (c *Client) UpdatePasswordWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdatePasswordRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// UpdatePassword Change user password
-//
-// Allows the currently authenticated user to change their password. Requires the old password for verification.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with PUT /api/profile/password (the `UpdatePassword` operationId).
-func (c *Client) UpdatePassword(ctx context.Context, body UpdatePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdatePasswordRequest(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// ListMetricsKeys List metrics keys
-//
-// List all metrics keys for a project. Requires ADMIN access.
-//
-// Corresponds with GET /api/projects/{project_id}/metrics-keys (the `ListMetricsKeys` operationId).
-func (c *Client) ListMetricsKeys(ctx context.Context, projectId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListMetricsKeysRequest(c.Server, projectId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateMetricsKeyWithBody Create metrics key
-//
-// Create a new metrics key for Prometheus scraping. Requires ADMIN access to the project's organization.
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/projects/{project_id}/metrics-keys (the `CreateMetricsKey` operationId).
-func (c *Client) CreateMetricsKeyWithBody(ctx context.Context, projectId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateMetricsKeyRequestWithBody(c.Server, projectId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// CreateMetricsKey Create metrics key
-//
-// Create a new metrics key for Prometheus scraping. Requires ADMIN access to the project's organization.
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/projects/{project_id}/metrics-keys (the `CreateMetricsKey` operationId).
-func (c *Client) CreateMetricsKey(ctx context.Context, projectId int, body CreateMetricsKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateMetricsKeyRequest(c.Server, projectId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DeactivateMetricsKey Deactivate metrics key
-//
-// Deactivate a metrics key (soft delete). Requires ADMIN access.
-//
-// Corresponds with DELETE /api/projects/{project_id}/metrics-keys/{key_id} (the `DeactivateMetricsKey` operationId).
-func (c *Client) DeactivateMetricsKey(ctx context.Context, projectId int, keyId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeactivateMetricsKeyRequest(c.Server, projectId, keyId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// RotateMetricsKey Rotate metrics key
-//
-// Deactivate the old key and create a new one with the same name. Requires ADMIN access.
-//
-// Corresponds with POST /api/projects/{project_id}/metrics-keys/{key_id}/rotate (the `RotateMetricsKey` operationId).
-func (c *Client) RotateMetricsKey(ctx context.Context, projectId int, keyId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRotateMetricsKeyRequest(c.Server, projectId, keyId)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // ListReports List Reports
 //
 // List user's generated reports (most recent first).
@@ -12197,6 +11522,21 @@ func (c *Client) GetReportStatus(ctx context.Context, reportUuid string, reqEdit
 	return c.Client.Do(req)
 }
 
+// GetStatusGrid Worst status per time bucket for a set of checks
+//
+// Corresponds with GET /api/status-grid (the `GetStatusGrid` operationId).
+func (c *Client) GetStatusGrid(ctx context.Context, params *GetStatusGridParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetStatusGridRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListStatusPages List Status Pages
 //
 // List status pages filtered by organization. Uses organization_id on StatusPage model.
@@ -12252,23 +11592,6 @@ func (c *Client) CreateStatusPage(ctx context.Context, body CreateStatusPageJSON
 	return c.Client.Do(req)
 }
 
-// GetStatusPageByDomain Get Status Page By Domain
-//
-// Look up a public status page by custom domain (no auth required).
-//
-// Corresponds with GET /api/status-pages/by-domain/{domain} (the `GetStatusPageByDomain` operationId).
-func (c *Client) GetStatusPageByDomain(ctx context.Context, domain string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetStatusPageByDomainRequest(c.Server, domain)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 // GetPrivateStatusPage Get Private Status Page
 //
 // Get a private status page (authentication required, owner or org member).
@@ -12286,13 +11609,11 @@ func (c *Client) GetPrivateStatusPage(ctx context.Context, slug string, reqEdito
 	return c.Client.Do(req)
 }
 
-// GetPublicStatusPage Get Public Status Page
+// GetPrivateDailyStatus Get Private Daily Status
 //
-// Get public status page by slug (no authentication required).
-//
-// Corresponds with GET /api/status-pages/public/{slug} (the `GetPublicStatusPage` operationId).
-func (c *Client) GetPublicStatusPage(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPublicStatusPageRequest(c.Server, slug)
+// Corresponds with GET /api/status-pages/private/{slug}/daily-status (the `GetPrivateDailyStatus` operationId).
+func (c *Client) GetPrivateDailyStatus(ctx context.Context, slug string, params *GetPrivateDailyStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPrivateDailyStatusRequest(c.Server, slug, params)
 	if err != nil {
 		return nil, err
 	}
@@ -12303,13 +11624,11 @@ func (c *Client) GetPublicStatusPage(ctx context.Context, slug string, reqEditor
 	return c.Client.Do(req)
 }
 
-// ConfirmSubscription Confirm Subscription
+// GetPrivateIncidents Get Private Incidents
 //
-// Confirm email subscription via token link.
-//
-// Corresponds with GET /api/status-pages/public/{slug}/confirm/{token} (the `ConfirmSubscription` operationId).
-func (c *Client) ConfirmSubscription(ctx context.Context, slug string, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewConfirmSubscriptionRequest(c.Server, slug, token)
+// Corresponds with GET /api/status-pages/private/{slug}/incidents (the `GetPrivateIncidents` operationId).
+func (c *Client) GetPrivateIncidents(ctx context.Context, slug string, params *GetPrivateIncidentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPrivateIncidentsRequest(c.Server, slug, params)
 	if err != nil {
 		return nil, err
 	}
@@ -12320,143 +11639,11 @@ func (c *Client) ConfirmSubscription(ctx context.Context, slug string, token str
 	return c.Client.Do(req)
 }
 
-// GetPublicDailyStatus Get Public Daily Status
+// GetPrivateUptime Get Private Uptime
 //
-// Per-day worst status for each check on the page (no auth). Cached 5 min.
-//
-// Feeds the clickable 90-day bars on the public status page (K12).
-//
-// Corresponds with GET /api/status-pages/public/{slug}/daily-status (the `GetPublicDailyStatus` operationId).
-func (c *Client) GetPublicDailyStatus(ctx context.Context, slug string, params *GetPublicDailyStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPublicDailyStatusRequest(c.Server, slug, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetStatusPageAtomFeed Get Status Page Atom Feed
-//
-// Atom feed for status page incidents (no auth). Subscribe in any RSS reader.
-//
-// Corresponds with GET /api/status-pages/public/{slug}/feed.atom (the `GetStatusPageAtomFeed` operationId).
-func (c *Client) GetStatusPageAtomFeed(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetStatusPageAtomFeedRequest(c.Server, slug)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetPublicIncidents Get Public Incidents
-//
-// Recent incidents for a public status page (no auth).
-//
-// With `?day=YYYY-MM-DD`, returns that one day instead of the rolling window. The 90-day bars are
-// clickable for all 90 days, but the rolling feed's transition cap only reaches back ~17 days on a
-// busy page, so the older bars had no card to scroll to and the click died silently. A day is
-// bounded by nature, so it can be answered in full.
-//
-// Corresponds with GET /api/status-pages/public/{slug}/incidents (the `GetPublicIncidents` operationId).
-func (c *Client) GetPublicIncidents(ctx context.Context, slug string, params *GetPublicIncidentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPublicIncidentsRequest(c.Server, slug, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// DownloadPublicReport Download Public Report
-//
-// Download a public status page report (CSV or JSON only).
-//
-// Corresponds with GET /api/status-pages/public/{slug}/report (the `DownloadPublicReport` operationId).
-func (c *Client) DownloadPublicReport(ctx context.Context, slug string, params *DownloadPublicReportParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDownloadPublicReportRequest(c.Server, slug, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SubscribeToStatusPageWithBody Subscribe To Status Page
-//
-// Subscribe to email notifications for a status page (no auth).
-//
-// Takes any type of body and a specified content type.
-//
-// Corresponds with POST /api/status-pages/public/{slug}/subscribe (the `SubscribeToStatusPage` operationId).
-func (c *Client) SubscribeToStatusPageWithBody(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSubscribeToStatusPageRequestWithBody(c.Server, slug, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// SubscribeToStatusPage Subscribe To Status Page
-//
-// Subscribe to email notifications for a status page (no auth).
-//
-// Takes a body of the `application/json` content type.
-//
-// Corresponds with POST /api/status-pages/public/{slug}/subscribe (the `SubscribeToStatusPage` operationId).
-func (c *Client) SubscribeToStatusPage(ctx context.Context, slug string, body SubscribeToStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewSubscribeToStatusPageRequest(c.Server, slug, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// Unsubscribe Unsubscribe
-//
-// Unsubscribe from status page notifications via token link.
-//
-// Corresponds with GET /api/status-pages/public/{slug}/unsubscribe/{token} (the `Unsubscribe` operationId).
-func (c *Client) Unsubscribe(ctx context.Context, slug string, token string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUnsubscribeRequest(c.Server, slug, token)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-// GetPublicUptime Get Public Uptime
-//
-// Public uptime/SLA data for a status page (no auth). Cached 5 min.
-//
-// Corresponds with GET /api/status-pages/public/{slug}/uptime (the `GetPublicUptime` operationId).
-func (c *Client) GetPublicUptime(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetPublicUptimeRequest(c.Server, slug)
+// Corresponds with GET /api/status-pages/private/{slug}/uptime (the `GetPrivateUptime` operationId).
+func (c *Client) GetPrivateUptime(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPrivateUptimeRequest(c.Server, slug)
 	if err != nil {
 		return nil, err
 	}
@@ -12539,13 +11726,609 @@ func (c *Client) UpdateStatusPage(ctx context.Context, pageId int, body UpdateSt
 	return c.Client.Do(req)
 }
 
+// ListChatSubscribers List Chat Subscribers
+//
+// Corresponds with GET /api/status-pages/{page_id}/chat-subscribers (the `ListChatSubscribers` operationId).
+func (c *Client) ListChatSubscribers(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListChatSubscribersRequest(c.Server, pageId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveChatSubscriber Remove Chat Subscriber
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/chat-subscribers/{subscriber_id} (the `RemoveChatSubscriber` operationId).
+func (c *Client) RemoveChatSubscriber(ctx context.Context, pageId int, subscriberId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveChatSubscriberRequest(c.Server, pageId, subscriberId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateGroupWithBody Create Group
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/component-groups (the `CreateGroup` operationId).
+func (c *Client) CreateGroupWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateGroupRequestWithBody(c.Server, pageId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateGroup Create Group
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/component-groups (the `CreateGroup` operationId).
+func (c *Client) CreateGroup(ctx context.Context, pageId int, body CreateGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateGroupRequest(c.Server, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReorderGroupsWithBody Reorder Groups
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/component-groups/reorder (the `ReorderGroups` operationId).
+func (c *Client) ReorderGroupsWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReorderGroupsRequestWithBody(c.Server, pageId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReorderGroups Reorder Groups
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/component-groups/reorder (the `ReorderGroups` operationId).
+func (c *Client) ReorderGroups(ctx context.Context, pageId int, body ReorderGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReorderGroupsRequest(c.Server, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteGroup Delete Group
+//
+// Delete a group; its components stay, moved to the end of the ungrouped list.
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/component-groups/{group_id} (the `DeleteGroup` operationId).
+func (c *Client) DeleteGroup(ctx context.Context, pageId int, groupId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteGroupRequest(c.Server, pageId, groupId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EditGroupWithBody Edit Group
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/component-groups/{group_id} (the `EditGroup` operationId).
+func (c *Client) EditGroupWithBody(ctx context.Context, pageId int, groupId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditGroupRequestWithBody(c.Server, pageId, groupId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EditGroup Edit Group
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/component-groups/{group_id} (the `EditGroup` operationId).
+func (c *Client) EditGroup(ctx context.Context, pageId int, groupId int, body EditGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditGroupRequest(c.Server, pageId, groupId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListComponents List Components
+//
+// Corresponds with GET /api/status-pages/{page_id}/components (the `ListComponents` operationId).
+func (c *Client) ListComponents(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListComponentsRequest(c.Server, pageId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateComponentWithBody Create Component
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/components (the `CreateComponent` operationId).
+func (c *Client) CreateComponentWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateComponentRequestWithBody(c.Server, pageId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateComponent Create Component
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/components (the `CreateComponent` operationId).
+func (c *Client) CreateComponent(ctx context.Context, pageId int, body CreateComponentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateComponentRequest(c.Server, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AdoptChecks Adopt Checks
+//
+// Turn the page's checks into components without changing anything else (idempotent).
+//
+// Corresponds with POST /api/status-pages/{page_id}/components/adopt (the `AdoptChecks` operationId).
+func (c *Client) AdoptChecks(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAdoptChecksRequest(c.Server, pageId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAgentSources List Agent Sources
+//
+// The editor's agent picker: the page org's private agents and the global monitoring regions.
+//
+// Corresponds with GET /api/status-pages/{page_id}/components/agent-sources (the `ListAgentSources` operationId).
+func (c *Client) ListAgentSources(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAgentSourcesRequest(c.Server, pageId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReorderComponentsWithBody Reorder Components
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/components/reorder (the `ReorderComponents` operationId).
+func (c *Client) ReorderComponentsWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReorderComponentsRequestWithBody(c.Server, pageId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ReorderComponents Reorder Components
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/components/reorder (the `ReorderComponents` operationId).
+func (c *Client) ReorderComponents(ctx context.Context, pageId int, body ReorderComponentsJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewReorderComponentsRequest(c.Server, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteComponent Delete Component
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/components/{component_id} (the `DeleteComponent` operationId).
+func (c *Client) DeleteComponent(ctx context.Context, pageId int, componentId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteComponentRequest(c.Server, pageId, componentId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EditComponentWithBody Edit Component
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/components/{component_id} (the `EditComponent` operationId).
+func (c *Client) EditComponentWithBody(ctx context.Context, pageId int, componentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditComponentRequestWithBody(c.Server, pageId, componentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EditComponent Edit Component
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/components/{component_id} (the `EditComponent` operationId).
+func (c *Client) EditComponent(ctx context.Context, pageId int, componentId int, body EditComponentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditComponentRequest(c.Server, pageId, componentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetDomainStatus Get Domain Status
 //
-// Get custom domain verification status and setup instructions.
+// Get custom domain verification status and setup instructions. `?check_live=1` adds
+// per-record `live` diagnostics (cached ~20 s per domain, rate-limited per user). Read-only:
+// it never promotes verification (POST verify-domain?check_live=1 and the retry task do).
 //
 // Corresponds with GET /api/status-pages/{page_id}/domain-status (the `GetDomainStatus` operationId).
-func (c *Client) GetDomainStatus(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetDomainStatusRequest(c.Server, pageId)
+func (c *Client) GetDomainStatus(ctx context.Context, pageId int, params *GetDomainStatusParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetDomainStatusRequest(c.Server, pageId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListStatusPageIncidents List Incidents
+//
+// Corresponds with GET /api/status-pages/{page_id}/incidents (the `ListStatusPageIncidents` operationId).
+func (c *Client) ListStatusPageIncidents(ctx context.Context, pageId int, params *ListStatusPageIncidentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListStatusPageIncidentsRequest(c.Server, pageId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateStatusPageIncidentWithBody Create Incident
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/incidents (the `CreateStatusPageIncident` operationId).
+func (c *Client) CreateStatusPageIncidentWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateStatusPageIncidentRequestWithBody(c.Server, pageId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateStatusPageIncident Create Incident
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/incidents (the `CreateStatusPageIncident` operationId).
+func (c *Client) CreateStatusPageIncident(ctx context.Context, pageId int, body CreateStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateStatusPageIncidentRequest(c.Server, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteStatusPageIncident Delete Incident
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/incidents/{incident_id} (the `DeleteStatusPageIncident` operationId).
+func (c *Client) DeleteStatusPageIncident(ctx context.Context, pageId int, incidentId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteStatusPageIncidentRequest(c.Server, pageId, incidentId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EditStatusPageIncidentWithBody Edit Incident
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/incidents/{incident_id} (the `EditStatusPageIncident` operationId).
+func (c *Client) EditStatusPageIncidentWithBody(ctx context.Context, pageId int, incidentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditStatusPageIncidentRequestWithBody(c.Server, pageId, incidentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EditStatusPageIncident Edit Incident
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/incidents/{incident_id} (the `EditStatusPageIncident` operationId).
+func (c *Client) EditStatusPageIncident(ctx context.Context, pageId int, incidentId int, body EditStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditStatusPageIncidentRequest(c.Server, pageId, incidentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddStatusPageIncidentUpdateWithBody Add Update
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/incidents/{incident_id}/updates (the `AddStatusPageIncidentUpdate` operationId).
+func (c *Client) AddStatusPageIncidentUpdateWithBody(ctx context.Context, pageId int, incidentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddStatusPageIncidentUpdateRequestWithBody(c.Server, pageId, incidentId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddStatusPageIncidentUpdate Add Update
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/incidents/{incident_id}/updates (the `AddStatusPageIncidentUpdate` operationId).
+func (c *Client) AddStatusPageIncidentUpdate(ctx context.Context, pageId int, incidentId int, body AddStatusPageIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddStatusPageIncidentUpdateRequest(c.Server, pageId, incidentId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListPageMaintenance List Page Maintenance
+//
+// Corresponds with GET /api/status-pages/{page_id}/maintenance (the `ListPageMaintenance` operationId).
+func (c *Client) ListPageMaintenance(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPageMaintenanceRequest(c.Server, pageId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAnnouncementWithBody Create Announcement
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/maintenance (the `CreateAnnouncement` operationId).
+func (c *Client) CreateAnnouncementWithBody(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAnnouncementRequestWithBody(c.Server, pageId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateAnnouncement Create Announcement
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/maintenance (the `CreateAnnouncement` operationId).
+func (c *Client) CreateAnnouncement(ctx context.Context, pageId int, body CreateAnnouncementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAnnouncementRequest(c.Server, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListAnnouncements List Announcements
+//
+// Corresponds with GET /api/status-pages/{page_id}/maintenance/announcements (the `ListAnnouncements` operationId).
+func (c *Client) ListAnnouncements(ctx context.Context, pageId int, params *ListAnnouncementsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAnnouncementsRequest(c.Server, pageId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteAnnouncement Delete Announcement
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `DeleteAnnouncement` operationId).
+func (c *Client) DeleteAnnouncement(ctx context.Context, pageId int, maintenanceId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAnnouncementRequest(c.Server, pageId, maintenanceId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EditAnnouncementWithBody Edit Announcement
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `EditAnnouncement` operationId).
+func (c *Client) EditAnnouncementWithBody(ctx context.Context, pageId int, maintenanceId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditAnnouncementRequestWithBody(c.Server, pageId, maintenanceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// EditAnnouncement Edit Announcement
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `EditAnnouncement` operationId).
+func (c *Client) EditAnnouncement(ctx context.Context, pageId int, maintenanceId int, body EditAnnouncementJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEditAnnouncementRequest(c.Server, pageId, maintenanceId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostUpdateWithBody Post Update
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/maintenance/{maintenance_id}/updates (the `PostUpdate` operationId).
+func (c *Client) PostUpdateWithBody(ctx context.Context, pageId int, maintenanceId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostUpdateRequestWithBody(c.Server, pageId, maintenanceId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PostUpdate Post Update
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/status-pages/{page_id}/maintenance/{maintenance_id}/updates (the `PostUpdate` operationId).
+func (c *Client) PostUpdate(ctx context.Context, pageId int, maintenanceId int, body PostUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPostUpdateRequest(c.Server, pageId, maintenanceId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -12558,11 +12341,12 @@ func (c *Client) GetDomainStatus(ctx context.Context, pageId int, reqEditors ...
 
 // VerifyCustomDomain Verify Custom Domain
 //
-// Trigger domain verification for a status page.
+// Trigger domain verification for a status page. `?check_live=1` adds per-record `live`
+// diagnostics (fresh, not served from the cache).
 //
 // Corresponds with POST /api/status-pages/{page_id}/verify-domain (the `VerifyCustomDomain` operationId).
-func (c *Client) VerifyCustomDomain(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewVerifyCustomDomainRequest(c.Server, pageId)
+func (c *Client) VerifyCustomDomain(ctx context.Context, pageId int, params *VerifyCustomDomainParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewVerifyCustomDomainRequest(c.Server, pageId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -12571,33 +12355,6 @@ func (c *Client) VerifyCustomDomain(ctx context.Context, pageId int, reqEditors 
 		return nil, err
 	}
 	return c.Client.Do(req)
-}
-
-// NewHomeRequest constructs an http.Request for the Home method
-func NewHomeRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
 }
 
 // NewCreateChangeEventRequest calls the generic CreateChangeEvent builder with application/json body
@@ -12818,6 +12575,46 @@ func NewCreateNewCheckRequestWithBody(server string, contentType string, body io
 	return req, nil
 }
 
+// NewBulkCheckActionRequest calls the generic BulkCheckAction builder with application/json body
+func NewBulkCheckActionRequest(server string, body BulkCheckActionJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewBulkCheckActionRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewBulkCheckActionRequestWithBody constructs an http.Request for the BulkCheckAction method, with any body, and a specified content type
+func NewBulkCheckActionRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/checks/bulk")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetSloSummaryRequest constructs an http.Request for the GetSloSummary method
 func NewGetSloSummaryRequest(server string) (*http.Request, error) {
 	var err error
@@ -12956,6 +12753,67 @@ func NewUpdateCheckRequestWithBody(server string, checkId int, contentType strin
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetCheckAgentEventsRequest constructs an http.Request for the GetCheckAgentEvents method
+func NewGetCheckAgentEventsRequest(server string, checkId int, params *GetCheckAgentEventsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "check_id", checkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/checks/%s/agent-events", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -13703,6 +13561,40 @@ func NewGetGeoHistogramRequest(server string, checkId int, params *GetGeoHistogr
 	return req, nil
 }
 
+// NewGetCheckHeatmapRequest constructs an http.Request for the GetCheckHeatmap method
+func NewGetCheckHeatmapRequest(server string, checkId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "check_id", checkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/checks/%s/heatmap", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetCheckIncidentsRequest constructs an http.Request for the GetCheckIncidents method
 func NewGetCheckIncidentsRequest(server string, checkId int, params *GetCheckIncidentsParams) (*http.Request, error) {
 	var err error
@@ -14133,6 +14025,40 @@ func NewGetCheckPagespeedHistoryRequest(server string, checkId int, params *GetC
 	return req, nil
 }
 
+// NewGetPingSourceRequest constructs an http.Request for the GetPingSource method
+func NewGetPingSourceRequest(server string, checkId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "check_id", checkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/checks/%s/ping-source", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetCheckPreferencesRequest constructs an http.Request for the GetCheckPreferences method
 func NewGetCheckPreferencesRequest(server string, checkId int) (*http.Request, error) {
 	var err error
@@ -14390,8 +14316,8 @@ func NewUpdateCheckProviderDependencyRequestWithBody(server string, checkId int,
 	return req, nil
 }
 
-// NewRotateCheckUuidRequest constructs an http.Request for the RotateCheckUuid method
-func NewRotateCheckUuidRequest(server string, checkId int) (*http.Request, error) {
+// NewGetRegionPercentilesRequest constructs an http.Request for the GetRegionPercentiles method
+func NewGetRegionPercentilesRequest(server string, checkId int, params *GetRegionPercentilesParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -14406,7 +14332,7 @@ func NewRotateCheckUuidRequest(server string, checkId int) (*http.Request, error
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/checks/%s/rotate-uuid", pathParam0)
+	operationPath := fmt.Sprintf("/api/checks/%s/region-percentiles", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -14416,7 +14342,34 @@ func NewRotateCheckUuidRequest(server string, checkId int) (*http.Request, error
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Period != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -15321,6 +15274,18 @@ func NewListIncidentsRequest(server string, params *ListIncidentsParams) (*http.
 
 		}
 
+		if params.CheckId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "check_id", *params.CheckId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -15328,74 +15293,6 @@ func NewListIncidentsRequest(server string, params *ListIncidentsParams) (*http.
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewAcknowledgeIncidentPageRequest constructs an http.Request for the AcknowledgeIncidentPage method
-func NewAcknowledgeIncidentPageRequest(server string, token string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "token", token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/incidents/ack/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewAcknowledgeIncidentByTokenRequest constructs an http.Request for the AcknowledgeIncidentByToken method
-func NewAcknowledgeIncidentByTokenRequest(server string, token string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "token", token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/incidents/ack/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -15440,6 +15337,33 @@ func NewListLifecycleEventsRequest(server string) (*http.Request, error) {
 	}
 
 	operationPath := fmt.Sprintf("/api/lifecycle/events")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListLifecycleSourcesRequest constructs an http.Request for the ListLifecycleSources method
+func NewListLifecycleSourcesRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/lifecycle/sources")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -15739,67 +15663,6 @@ func NewUpdateMaintenanceWindowRequestWithBody(server string, windowId int, cont
 	return req, nil
 }
 
-// NewGetMetricsByKeyRequest constructs an http.Request for the GetMetricsByKey method
-func NewGetMetricsByKeyRequest(server string, metricsKey string, params *GetMetricsByKeyParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "metrics_key", metricsKey, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/metrics/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Format != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "format", *params.Format, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewListChannelsRequest constructs an http.Request for the ListChannels method
 func NewListChannelsRequest(server string, params *ListChannelsParams) (*http.Request, error) {
 	var err error
@@ -15899,46 +15762,6 @@ func NewCreateChannelRequestWithBody(server string, contentType string, body io.
 	}
 
 	operationPath := fmt.Sprintf("/api/notification-channels/")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewTestSmtpConnectionRequest calls the generic TestSmtpConnection builder with application/json body
-func NewTestSmtpConnectionRequest(server string, body TestSmtpConnectionJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewTestSmtpConnectionRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewTestSmtpConnectionRequestWithBody constructs an http.Request for the TestSmtpConnection method, with any body, and a specified content type
-func NewTestSmtpConnectionRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/notification-channels/test-smtp")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -16073,40 +15896,6 @@ func NewUpdateChannelRequestWithBody(server string, channelId int, contentType s
 	return req, nil
 }
 
-// NewRotateWebhookSecretRequest constructs an http.Request for the RotateWebhookSecret method
-func NewRotateWebhookSecretRequest(server string, channelId int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "channel_id", channelId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/notification-channels/%s/rotate-secret", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewTestChannelRequest constructs an http.Request for the TestChannel method
 func NewTestChannelRequest(server string, channelId int) (*http.Request, error) {
 	var err error
@@ -16235,56 +16024,6 @@ func NewGetOrganizationBySlugRequest(server string, slug string) (*http.Request,
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewAcceptInvitationByTokenRequest constructs an http.Request for the AcceptInvitationByToken method
-func NewAcceptInvitationByTokenRequest(server string, params *AcceptInvitationByTokenParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/organizations/invitations/accept-by-token")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if queryFrag, err := runtime.StyleParamWithOptions("form", true, "token", params.Token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-			return nil, err
-		} else {
-			for _, qp := range strings.Split(queryFrag, "&") {
-				rawQueryFragments = append(rawQueryFragments, qp)
-			}
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -17994,87 +17733,6 @@ func NewUpdatePolicyRequestWithBody(server string, orgId int, policyId int, cont
 	return req, nil
 }
 
-// NewExportOrganizationConfigRequest constructs an http.Request for the ExportOrganizationConfig method
-func NewExportOrganizationConfigRequest(server string, orgId int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/organizations/%s/export", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewImportOrganizationConfigRequest calls the generic ImportOrganizationConfig builder with application/json body
-func NewImportOrganizationConfigRequest(server string, orgId int, body ImportOrganizationConfigJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewImportOrganizationConfigRequestWithBody(server, orgId, "application/json", bodyReader)
-}
-
-// NewImportOrganizationConfigRequestWithBody constructs an http.Request for the ImportOrganizationConfig method, with any body, and a specified content type
-func NewImportOrganizationConfigRequestWithBody(server string, orgId int, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/organizations/%s/import", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewCategorizeIncidentRequest calls the generic CategorizeIncident builder with application/json body
 func NewCategorizeIncidentRequest(server string, orgId int, incidentId int, body CategorizeIncidentJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -18825,6 +18483,60 @@ func NewRevokeIntegrationKeyRequest(server string, orgId int, keyId int) (*http.
 	return req, nil
 }
 
+// NewUpdateIntegrationKeyRequest calls the generic UpdateIntegrationKey builder with application/json body
+func NewUpdateIntegrationKeyRequest(server string, orgId int, keyId int, body UpdateIntegrationKeyJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateIntegrationKeyRequestWithBody(server, orgId, keyId, "application/json", bodyReader)
+}
+
+// NewUpdateIntegrationKeyRequestWithBody constructs an http.Request for the UpdateIntegrationKey method, with any body, and a specified content type
+func NewUpdateIntegrationKeyRequestWithBody(server string, orgId int, keyId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "key_id", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/integration-keys/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListLifecycleWatchesRequest constructs an http.Request for the ListLifecycleWatches method
 func NewListLifecycleWatchesRequest(server string, orgId int) (*http.Request, error) {
 	var err error
@@ -19045,100 +18757,6 @@ func NewListMembersRequest(server string, orgId int, params *ListMembersParams) 
 	if err != nil {
 		return nil, err
 	}
-
-	return req, nil
-}
-
-// NewInviteMemberRequest calls the generic InviteMember builder with application/json body
-func NewInviteMemberRequest(server string, orgId int, body InviteMemberJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewInviteMemberRequestWithBody(server, orgId, "application/json", bodyReader)
-}
-
-// NewInviteMemberRequestWithBody constructs an http.Request for the InviteMember method, with any body, and a specified content type
-func NewInviteMemberRequestWithBody(server string, orgId int, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/organizations/%s/members", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewAcceptInvitationRequest calls the generic AcceptInvitation builder with application/json body
-func NewAcceptInvitationRequest(server string, orgId int, body AcceptInvitationJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewAcceptInvitationRequestWithBody(server, orgId, "application/json", bodyReader)
-}
-
-// NewAcceptInvitationRequestWithBody constructs an http.Request for the AcceptInvitation method, with any body, and a specified content type
-func NewAcceptInvitationRequestWithBody(server string, orgId int, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/organizations/%s/members/accept", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -21166,60 +20784,6 @@ func NewExportPostmortemRequest(server string, orgId int, pmId int, params *Expo
 	return req, nil
 }
 
-// NewToggleShareRequest calls the generic ToggleShare builder with application/json body
-func NewToggleShareRequest(server string, orgId int, pmId int, body ToggleShareJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewToggleShareRequestWithBody(server, orgId, pmId, "application/json", bodyReader)
-}
-
-// NewToggleShareRequestWithBody constructs an http.Request for the ToggleShare method, with any body, and a specified content type
-func NewToggleShareRequestWithBody(server string, orgId int, pmId int, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/share", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewListOrganizationProjectsRequest constructs an http.Request for the ListOrganizationProjects method
 func NewListOrganizationProjectsRequest(server string, orgId int, params *ListOrganizationProjectsParams) (*http.Request, error) {
 	var err error
@@ -22685,128 +22249,6 @@ func NewAssignTeamResourcesRequestWithBody(server string, orgId int, teamId int,
 	return req, nil
 }
 
-// NewListOrganizationTokensRequest constructs an http.Request for the ListOrganizationTokens method
-func NewListOrganizationTokensRequest(server string, orgId int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/organizations/%s/tokens", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateOrganizationTokenRequest calls the generic CreateOrganizationToken builder with application/json body
-func NewCreateOrganizationTokenRequest(server string, orgId int, body CreateOrganizationTokenJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateOrganizationTokenRequestWithBody(server, orgId, "application/json", bodyReader)
-}
-
-// NewCreateOrganizationTokenRequestWithBody constructs an http.Request for the CreateOrganizationToken method, with any body, and a specified content type
-func NewCreateOrganizationTokenRequestWithBody(server string, orgId int, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/organizations/%s/tokens", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteOrganizationTokenRequest constructs an http.Request for the DeleteOrganizationToken method
-func NewDeleteOrganizationTokenRequest(server string, orgId int, tokenId int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "token_id", tokenId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/organizations/%s/tokens/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewGetOrganizationUsageRequest constructs an http.Request for the GetOrganizationUsage method
 func NewGetOrganizationUsageRequest(server string, orgId int) (*http.Request, error) {
 	var err error
@@ -23706,7 +23148,7 @@ func NewUnfurlLinkRequest(server string, orgId int, roomId int, params *UnfurlLi
 }
 
 // NewTestWarroomBotRequest constructs an http.Request for the TestWarroomBot method
-func NewTestWarroomBotRequest(server string, orgId int) (*http.Request, error) {
+func NewTestWarroomBotRequest(server string, orgId int, params *TestWarroomBotParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -23731,41 +23173,34 @@ func NewTestWarroomBotRequest(server string, orgId int) (*http.Request, error) {
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Provider != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "provider", *params.Provider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetPublicPostmortemRequest constructs an http.Request for the GetPublicPostmortem method
-func NewGetPublicPostmortemRequest(server string, shareToken string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "share_token", shareToken, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/postmortems/public/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -24170,209 +23605,6 @@ func NewReplaceNotificationRulesRequestWithBody(server string, contentType strin
 	return req, nil
 }
 
-// NewUpdatePasswordRequest calls the generic UpdatePassword builder with application/json body
-func NewUpdatePasswordRequest(server string, body UpdatePasswordJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdatePasswordRequestWithBody(server, "application/json", bodyReader)
-}
-
-// NewUpdatePasswordRequestWithBody constructs an http.Request for the UpdatePassword method, with any body, and a specified content type
-func NewUpdatePasswordRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/profile/password")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListMetricsKeysRequest constructs an http.Request for the ListMetricsKeys method
-func NewListMetricsKeysRequest(server string, projectId int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/projects/%s/metrics-keys", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateMetricsKeyRequest calls the generic CreateMetricsKey builder with application/json body
-func NewCreateMetricsKeyRequest(server string, projectId int, body CreateMetricsKeyJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateMetricsKeyRequestWithBody(server, projectId, "application/json", bodyReader)
-}
-
-// NewCreateMetricsKeyRequestWithBody constructs an http.Request for the CreateMetricsKey method, with any body, and a specified content type
-func NewCreateMetricsKeyRequestWithBody(server string, projectId int, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/projects/%s/metrics-keys", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeactivateMetricsKeyRequest constructs an http.Request for the DeactivateMetricsKey method
-func NewDeactivateMetricsKeyRequest(server string, projectId int, keyId int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "key_id", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/projects/%s/metrics-keys/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewRotateMetricsKeyRequest constructs an http.Request for the RotateMetricsKey method
-func NewRotateMetricsKeyRequest(server string, projectId int, keyId int) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "project_id", projectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "key_id", keyId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/projects/%s/metrics-keys/%s/rotate", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewListReportsRequest constructs an http.Request for the ListReports method
 func NewListReportsRequest(server string) (*http.Request, error) {
 	var err error
@@ -24751,6 +23983,72 @@ func NewGetReportStatusRequest(server string, reportUuid string) (*http.Request,
 	return req, nil
 }
 
+// NewGetStatusGridRequest constructs an http.Request for the GetStatusGrid method
+func NewGetStatusGridRequest(server string, params *GetStatusGridParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-grid")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CheckIds != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "check_ids", *params.CheckIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Range != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "range", *params.Range, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewListStatusPagesRequest constructs an http.Request for the ListStatusPages method
 func NewListStatusPagesRequest(server string, params *ListStatusPagesParams) (*http.Request, error) {
 	var err error
@@ -24845,40 +24143,6 @@ func NewCreateStatusPageRequestWithBody(server string, contentType string, body 
 	return req, nil
 }
 
-// NewGetStatusPageByDomainRequest constructs an http.Request for the GetStatusPageByDomain method
-func NewGetStatusPageByDomainRequest(server string, domain string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "domain", domain, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/status-pages/by-domain/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
 // NewGetPrivateStatusPageRequest constructs an http.Request for the GetPrivateStatusPage method
 func NewGetPrivateStatusPageRequest(server string, slug string) (*http.Request, error) {
 	var err error
@@ -24913,8 +24177,8 @@ func NewGetPrivateStatusPageRequest(server string, slug string) (*http.Request, 
 	return req, nil
 }
 
-// NewGetPublicStatusPageRequest constructs an http.Request for the GetPublicStatusPage method
-func NewGetPublicStatusPageRequest(server string, slug string) (*http.Request, error) {
+// NewGetPrivateDailyStatusRequest constructs an http.Request for the GetPrivateDailyStatus method
+func NewGetPrivateDailyStatusRequest(server string, slug string, params *GetPrivateDailyStatusParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -24929,82 +24193,7 @@ func NewGetPublicStatusPageRequest(server string, slug string) (*http.Request, e
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/status-pages/public/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewConfirmSubscriptionRequest constructs an http.Request for the ConfirmSubscription method
-func NewConfirmSubscriptionRequest(server string, slug string, token string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "token", token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/status-pages/public/%s/confirm/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetPublicDailyStatusRequest constructs an http.Request for the GetPublicDailyStatus method
-func NewGetPublicDailyStatusRequest(server string, slug string, params *GetPublicDailyStatusParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/status-pages/public/%s/daily-status", pathParam0)
+	operationPath := fmt.Sprintf("/api/status-pages/private/%s/daily-status", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -25049,8 +24238,8 @@ func NewGetPublicDailyStatusRequest(server string, slug string, params *GetPubli
 	return req, nil
 }
 
-// NewGetStatusPageAtomFeedRequest constructs an http.Request for the GetStatusPageAtomFeed method
-func NewGetStatusPageAtomFeedRequest(server string, slug string) (*http.Request, error) {
+// NewGetPrivateIncidentsRequest constructs an http.Request for the GetPrivateIncidents method
+func NewGetPrivateIncidentsRequest(server string, slug string, params *GetPrivateIncidentsParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -25065,41 +24254,7 @@ func NewGetStatusPageAtomFeedRequest(server string, slug string) (*http.Request,
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/status-pages/public/%s/feed.atom", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetPublicIncidentsRequest constructs an http.Request for the GetPublicIncidents method
-func NewGetPublicIncidentsRequest(server string, slug string, params *GetPublicIncidentsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/status-pages/public/%s/incidents", pathParam0)
+	operationPath := fmt.Sprintf("/api/status-pages/private/%s/incidents", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -25132,7 +24287,7 @@ func NewGetPublicIncidentsRequest(server string, slug string, params *GetPublicI
 
 		if params.Day != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "day", *params.Day, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "day", *params.Day, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -25156,8 +24311,8 @@ func NewGetPublicIncidentsRequest(server string, slug string, params *GetPublicI
 	return req, nil
 }
 
-// NewDownloadPublicReportRequest constructs an http.Request for the DownloadPublicReport method
-func NewDownloadPublicReportRequest(server string, slug string, params *DownloadPublicReportParams) (*http.Request, error) {
+// NewGetPrivateUptimeRequest constructs an http.Request for the GetPrivateUptime method
+func NewGetPrivateUptimeRequest(server string, slug string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -25172,168 +24327,7 @@ func NewDownloadPublicReportRequest(server string, slug string, params *Download
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/api/status-pages/public/%s/report", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Format != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "format", *params.Format, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Period != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "period", *params.Period, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewSubscribeToStatusPageRequest calls the generic SubscribeToStatusPage builder with application/json body
-func NewSubscribeToStatusPageRequest(server string, slug string, body SubscribeToStatusPageJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewSubscribeToStatusPageRequestWithBody(server, slug, "application/json", bodyReader)
-}
-
-// NewSubscribeToStatusPageRequestWithBody constructs an http.Request for the SubscribeToStatusPage method, with any body, and a specified content type
-func NewSubscribeToStatusPageRequestWithBody(server string, slug string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/status-pages/public/%s/subscribe", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUnsubscribeRequest constructs an http.Request for the Unsubscribe method
-func NewUnsubscribeRequest(server string, slug string, token string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "token", token, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/status-pages/public/%s/unsubscribe/%s", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetPublicUptimeRequest constructs an http.Request for the GetPublicUptime method
-func NewGetPublicUptimeRequest(server string, slug string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/api/status-pages/public/%s/uptime", pathParam0)
+	operationPath := fmt.Sprintf("/api/status-pages/private/%s/uptime", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -25466,8 +24460,563 @@ func NewUpdateStatusPageRequestWithBody(server string, pageId int, contentType s
 	return req, nil
 }
 
+// NewListChatSubscribersRequest constructs an http.Request for the ListChatSubscribers method
+func NewListChatSubscribersRequest(server string, pageId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/chat-subscribers", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRemoveChatSubscriberRequest constructs an http.Request for the RemoveChatSubscriber method
+func NewRemoveChatSubscriberRequest(server string, pageId int, subscriberId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "subscriber_id", subscriberId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/chat-subscribers/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateGroupRequest calls the generic CreateGroup builder with application/json body
+func NewCreateGroupRequest(server string, pageId int, body CreateGroupJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateGroupRequestWithBody(server, pageId, "application/json", bodyReader)
+}
+
+// NewCreateGroupRequestWithBody constructs an http.Request for the CreateGroup method, with any body, and a specified content type
+func NewCreateGroupRequestWithBody(server string, pageId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/component-groups", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewReorderGroupsRequest calls the generic ReorderGroups builder with application/json body
+func NewReorderGroupsRequest(server string, pageId int, body ReorderGroupsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReorderGroupsRequestWithBody(server, pageId, "application/json", bodyReader)
+}
+
+// NewReorderGroupsRequestWithBody constructs an http.Request for the ReorderGroups method, with any body, and a specified content type
+func NewReorderGroupsRequestWithBody(server string, pageId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/component-groups/reorder", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteGroupRequest constructs an http.Request for the DeleteGroup method
+func NewDeleteGroupRequest(server string, pageId int, groupId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "group_id", groupId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/component-groups/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEditGroupRequest calls the generic EditGroup builder with application/json body
+func NewEditGroupRequest(server string, pageId int, groupId int, body EditGroupJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEditGroupRequestWithBody(server, pageId, groupId, "application/json", bodyReader)
+}
+
+// NewEditGroupRequestWithBody constructs an http.Request for the EditGroup method, with any body, and a specified content type
+func NewEditGroupRequestWithBody(server string, pageId int, groupId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "group_id", groupId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/component-groups/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListComponentsRequest constructs an http.Request for the ListComponents method
+func NewListComponentsRequest(server string, pageId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/components", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateComponentRequest calls the generic CreateComponent builder with application/json body
+func NewCreateComponentRequest(server string, pageId int, body CreateComponentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateComponentRequestWithBody(server, pageId, "application/json", bodyReader)
+}
+
+// NewCreateComponentRequestWithBody constructs an http.Request for the CreateComponent method, with any body, and a specified content type
+func NewCreateComponentRequestWithBody(server string, pageId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/components", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAdoptChecksRequest constructs an http.Request for the AdoptChecks method
+func NewAdoptChecksRequest(server string, pageId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/components/adopt", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListAgentSourcesRequest constructs an http.Request for the ListAgentSources method
+func NewListAgentSourcesRequest(server string, pageId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/components/agent-sources", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewReorderComponentsRequest calls the generic ReorderComponents builder with application/json body
+func NewReorderComponentsRequest(server string, pageId int, body ReorderComponentsJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewReorderComponentsRequestWithBody(server, pageId, "application/json", bodyReader)
+}
+
+// NewReorderComponentsRequestWithBody constructs an http.Request for the ReorderComponents method, with any body, and a specified content type
+func NewReorderComponentsRequestWithBody(server string, pageId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/components/reorder", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteComponentRequest constructs an http.Request for the DeleteComponent method
+func NewDeleteComponentRequest(server string, pageId int, componentId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "component_id", componentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/components/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEditComponentRequest calls the generic EditComponent builder with application/json body
+func NewEditComponentRequest(server string, pageId int, componentId int, body EditComponentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEditComponentRequestWithBody(server, pageId, componentId, "application/json", bodyReader)
+}
+
+// NewEditComponentRequestWithBody constructs an http.Request for the EditComponent method, with any body, and a specified content type
+func NewEditComponentRequestWithBody(server string, pageId int, componentId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "component_id", componentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/components/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewGetDomainStatusRequest constructs an http.Request for the GetDomainStatus method
-func NewGetDomainStatusRequest(server string, pageId int) (*http.Request, error) {
+func NewGetDomainStatusRequest(server string, pageId int, params *GetDomainStatusParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -25492,6 +25041,33 @@ func NewGetDomainStatusRequest(server string, pageId int) (*http.Request, error)
 		return nil, err
 	}
 
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CheckLive != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "check_live", *params.CheckLive, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
@@ -25500,8 +25076,556 @@ func NewGetDomainStatusRequest(server string, pageId int) (*http.Request, error)
 	return req, nil
 }
 
+// NewListStatusPageIncidentsRequest constructs an http.Request for the ListStatusPageIncidents method
+func NewListStatusPageIncidentsRequest(server string, pageId int, params *ListStatusPageIncidentsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/incidents", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateStatusPageIncidentRequest calls the generic CreateStatusPageIncident builder with application/json body
+func NewCreateStatusPageIncidentRequest(server string, pageId int, body CreateStatusPageIncidentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateStatusPageIncidentRequestWithBody(server, pageId, "application/json", bodyReader)
+}
+
+// NewCreateStatusPageIncidentRequestWithBody constructs an http.Request for the CreateStatusPageIncident method, with any body, and a specified content type
+func NewCreateStatusPageIncidentRequestWithBody(server string, pageId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/incidents", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteStatusPageIncidentRequest constructs an http.Request for the DeleteStatusPageIncident method
+func NewDeleteStatusPageIncidentRequest(server string, pageId int, incidentId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "incident_id", incidentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/incidents/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEditStatusPageIncidentRequest calls the generic EditStatusPageIncident builder with application/json body
+func NewEditStatusPageIncidentRequest(server string, pageId int, incidentId int, body EditStatusPageIncidentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEditStatusPageIncidentRequestWithBody(server, pageId, incidentId, "application/json", bodyReader)
+}
+
+// NewEditStatusPageIncidentRequestWithBody constructs an http.Request for the EditStatusPageIncident method, with any body, and a specified content type
+func NewEditStatusPageIncidentRequestWithBody(server string, pageId int, incidentId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "incident_id", incidentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/incidents/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewAddStatusPageIncidentUpdateRequest calls the generic AddStatusPageIncidentUpdate builder with application/json body
+func NewAddStatusPageIncidentUpdateRequest(server string, pageId int, incidentId int, body AddStatusPageIncidentUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddStatusPageIncidentUpdateRequestWithBody(server, pageId, incidentId, "application/json", bodyReader)
+}
+
+// NewAddStatusPageIncidentUpdateRequestWithBody constructs an http.Request for the AddStatusPageIncidentUpdate method, with any body, and a specified content type
+func NewAddStatusPageIncidentUpdateRequestWithBody(server string, pageId int, incidentId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "incident_id", incidentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/incidents/%s/updates", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListPageMaintenanceRequest constructs an http.Request for the ListPageMaintenance method
+func NewListPageMaintenanceRequest(server string, pageId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/maintenance", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateAnnouncementRequest calls the generic CreateAnnouncement builder with application/json body
+func NewCreateAnnouncementRequest(server string, pageId int, body CreateAnnouncementJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAnnouncementRequestWithBody(server, pageId, "application/json", bodyReader)
+}
+
+// NewCreateAnnouncementRequestWithBody constructs an http.Request for the CreateAnnouncement method, with any body, and a specified content type
+func NewCreateAnnouncementRequestWithBody(server string, pageId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/maintenance", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListAnnouncementsRequest constructs an http.Request for the ListAnnouncements method
+func NewListAnnouncementsRequest(server string, pageId int, params *ListAnnouncementsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/maintenance/announcements", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.State != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "state", *params.State, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewDeleteAnnouncementRequest constructs an http.Request for the DeleteAnnouncement method
+func NewDeleteAnnouncementRequest(server string, pageId int, maintenanceId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "maintenance_id", maintenanceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/maintenance/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEditAnnouncementRequest calls the generic EditAnnouncement builder with application/json body
+func NewEditAnnouncementRequest(server string, pageId int, maintenanceId int, body EditAnnouncementJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewEditAnnouncementRequestWithBody(server, pageId, maintenanceId, "application/json", bodyReader)
+}
+
+// NewEditAnnouncementRequestWithBody constructs an http.Request for the EditAnnouncement method, with any body, and a specified content type
+func NewEditAnnouncementRequestWithBody(server string, pageId int, maintenanceId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "maintenance_id", maintenanceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/maintenance/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPostUpdateRequest calls the generic PostUpdate builder with application/json body
+func NewPostUpdateRequest(server string, pageId int, maintenanceId int, body PostUpdateJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPostUpdateRequestWithBody(server, pageId, maintenanceId, "application/json", bodyReader)
+}
+
+// NewPostUpdateRequestWithBody constructs an http.Request for the PostUpdate method, with any body, and a specified content type
+func NewPostUpdateRequestWithBody(server string, pageId int, maintenanceId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "maintenance_id", maintenanceId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/%s/maintenance/%s/updates", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewVerifyCustomDomainRequest constructs an http.Request for the VerifyCustomDomain method
-func NewVerifyCustomDomainRequest(server string, pageId int) (*http.Request, error) {
+func NewVerifyCustomDomainRequest(server string, pageId int, params *VerifyCustomDomainParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -25524,6 +25648,33 @@ func NewVerifyCustomDomainRequest(server string, pageId int) (*http.Request, err
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.CheckLive != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "check_live", *params.CheckLive, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
@@ -25578,13 +25729,6 @@ func WithBaseURL(baseURL string) ClientOption {
 // ClientWithResponsesInterface is the interface specification for the client with responses above.
 type ClientWithResponsesInterface interface {
 
-	// HomeWithResponse Home
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET / (the `Home` operationId).
-	HomeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HomeResponse, error)
-
 	// CreateChangeEventWithBodyWithResponse Create Change Event
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
@@ -25625,6 +25769,24 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/checks/ (the `CreateNewCheck` operationId).
 	CreateNewCheckWithResponse(ctx context.Context, body CreateNewCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateNewCheckResponse, error)
+
+	// BulkCheckActionWithBodyWithResponse Apply one action to many checks
+	//
+	// Pause, resume, delete or move checks to another project. Each check goes through the same permission and plan checks as the single-check endpoints; failures are reported per check.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/checks/bulk (the `BulkCheckAction` operationId).
+	BulkCheckActionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BulkCheckActionResponse, error)
+
+	// BulkCheckActionWithResponse Apply one action to many checks
+	//
+	// Pause, resume, delete or move checks to another project. Each check goes through the same permission and plan checks as the single-check endpoints; failures are reported per check.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/checks/bulk (the `BulkCheckAction` operationId).
+	BulkCheckActionWithResponse(ctx context.Context, body BulkCheckActionJSONRequestBody, reqEditors ...RequestEditorFn) (*BulkCheckActionResponse, error)
 
 	// GetSloSummaryWithResponse SLO summary for all user-accessible checks
 	//
@@ -25670,6 +25832,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/checks/{check_id} (the `UpdateCheck` operationId).
 	UpdateCheckWithResponse(ctx context.Context, checkId int, body UpdateCheckJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCheckResponse, error)
+
+	// GetCheckAgentEventsWithResponse Get private agent liveness events
+	//
+	// When a private agent of the check stopped reporting and when it reported again, newest first, within the period (24h, 7d, 30d, 90d). Not status transitions: uptime and SLA ignore them.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/checks/{check_id}/agent-events (the `GetCheckAgentEvents` operationId).
+	GetCheckAgentEventsWithResponse(ctx context.Context, checkId int, params *GetCheckAgentEventsParams, reqEditors ...RequestEditorFn) (*GetCheckAgentEventsResponse, error)
 
 	// GetCheckChannelsWithResponse Get notification channels assigned to check
 	//
@@ -25849,6 +26020,13 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/checks/{check_id}/geo-histogram (the `GetGeoHistogram` operationId).
 	GetGeoHistogramWithResponse(ctx context.Context, checkId int, params *GetGeoHistogramParams, reqEditors ...RequestEditorFn) (*GetGeoHistogramResponse, error)
 
+	// GetCheckHeatmapWithResponse Hourly p95 and failures for the last 28 days
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/checks/{check_id}/heatmap (the `GetCheckHeatmap` operationId).
+	GetCheckHeatmapWithResponse(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*GetCheckHeatmapResponse, error)
+
 	// GetCheckIncidentsWithResponse Get check incidents
 	//
 	// Retrieves downtime incidents with duration for a specific check.
@@ -25921,6 +26099,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/checks/{check_id}/pagespeed/history (the `GetCheckPagespeedHistory` operationId).
 	GetCheckPagespeedHistoryWithResponse(ctx context.Context, checkId int, params *GetCheckPagespeedHistoryParams, reqEditors ...RequestEditorFn) (*GetCheckPagespeedHistoryResponse, error)
+
+	// GetPingSourceWithResponse Where the last heartbeat ping came from
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/checks/{check_id}/ping-source (the `GetPingSource` operationId).
+	GetPingSourceWithResponse(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*GetPingSourceResponse, error)
 
 	// GetCheckPreferencesWithResponse Get user preferences for check display
 	//
@@ -26003,14 +26188,12 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/checks/{check_id}/provider-dependencies/{link_id} (the `UpdateCheckProviderDependency` operationId).
 	UpdateCheckProviderDependencyWithResponse(ctx context.Context, checkId int, linkId int, body UpdateCheckProviderDependencyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateCheckProviderDependencyResponse, error)
 
-	// RotateCheckUuidWithResponse Rotate check ping UUID
-	//
-	// Generates a new UUID for the check's ping URL. Old ping URLs will stop working immediately.
+	// GetRegionPercentilesWithResponse p50/p95/p99 response time per geo location
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with POST /api/checks/{check_id}/rotate-uuid (the `RotateCheckUuid` operationId).
-	RotateCheckUuidWithResponse(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*RotateCheckUuidResponse, error)
+	// Corresponds with GET /api/checks/{check_id}/region-percentiles (the `GetRegionPercentiles` operationId).
+	GetRegionPercentilesWithResponse(ctx context.Context, checkId int, params *GetRegionPercentilesParams, reqEditors ...RequestEditorFn) (*GetRegionPercentilesResponse, error)
 
 	// RunCheckNowWithResponse Run a check immediately
 	//
@@ -26122,7 +26305,7 @@ type ClientWithResponsesInterface interface {
 
 	// SendTestAlertWithBodyWithResponse Send test alert notification
 	//
-	// Send a test notification to verify alert templates (for admins/testing).
+	// Send a test alert through every active channel of the check, formatted like a real one.
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26131,7 +26314,7 @@ type ClientWithResponsesInterface interface {
 
 	// SendTestAlertWithResponse Send test alert notification
 	//
-	// Send a test notification to verify alert templates (for admins/testing).
+	// Send a test alert through every active channel of the check, formatted like a real one.
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -26197,23 +26380,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/incidents (the `ListIncidents` operationId).
 	ListIncidentsWithResponse(ctx context.Context, params *ListIncidentsParams, reqEditors ...RequestEditorFn) (*ListIncidentsResponse, error)
 
-	// AcknowledgeIncidentPageWithResponse Acknowledge incident via notification link (confirmation page)
-	//
-	// Render a confirmation page for public ACK links without performing the ACK on GET.
-	// Prevents auto-ACK by link previewers and scanners.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/incidents/ack/{token} (the `AcknowledgeIncidentPage` operationId).
-	AcknowledgeIncidentPageWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*AcknowledgeIncidentPageResponse, error)
-
-	// AcknowledgeIncidentByTokenWithResponse Acknowledge incident via notification link (POST)
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/incidents/ack/{token} (the `AcknowledgeIncidentByToken` operationId).
-	AcknowledgeIncidentByTokenWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*AcknowledgeIncidentByTokenResponse, error)
-
 	// GetLifecycleCatalogueWithResponse Distinct lifecycle resources seen in events
 	//
 	// Powers watch-creation suggestions in the UI/IaC providers.
@@ -26231,6 +26397,13 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/lifecycle/events (the `ListLifecycleEvents` operationId).
 	ListLifecycleEventsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListLifecycleEventsResponse, error)
+
+	// ListLifecycleSourcesWithResponse Health of each AI lifecycle source
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/lifecycle/sources (the `ListLifecycleSources` operationId).
+	ListLifecycleSourcesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListLifecycleSourcesResponse, error)
 
 	// ListMaintenanceWindowsWithResponse List maintenance windows
 	//
@@ -26313,15 +26486,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/maintenance/{window_id} (the `UpdateMaintenanceWindow` operationId).
 	UpdateMaintenanceWindowWithResponse(ctx context.Context, windowId int, body UpdateMaintenanceWindowJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMaintenanceWindowResponse, error)
 
-	// GetMetricsByKeyWithResponse Metrics scrape endpoint (key-in-URL auth)
-	//
-	// Returns metrics for all active checks in the project. Authenticated via metrics key in URL. Supports Prometheus text (?format=prometheus, default) and OTLP JSON (?format=otlp).
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/metrics/{metrics_key} (the `GetMetricsByKey` operationId).
-	GetMetricsByKeyWithResponse(ctx context.Context, metricsKey string, params *GetMetricsByKeyParams, reqEditors ...RequestEditorFn) (*GetMetricsByKeyResponse, error)
-
 	// ListChannelsWithResponse List Channels
 	//
 	// List notification channels accessible by the current user.
@@ -26359,24 +26523,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/notification-channels/ (the `CreateChannel` operationId).
 	CreateChannelWithResponse(ctx context.Context, body CreateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateChannelResponse, error)
 
-	// TestSmtpConnectionWithBodyWithResponse Test Smtp Connection
-	//
-	// Test SMTP connection with provided configuration (without saving the channel).
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/notification-channels/test-smtp (the `TestSmtpConnection` operationId).
-	TestSmtpConnectionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TestSmtpConnectionResponse, error)
-
-	// TestSmtpConnectionWithResponse Test Smtp Connection
-	//
-	// Test SMTP connection with provided configuration (without saving the channel).
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/notification-channels/test-smtp (the `TestSmtpConnection` operationId).
-	TestSmtpConnectionWithResponse(ctx context.Context, body TestSmtpConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*TestSmtpConnectionResponse, error)
-
 	// DeleteChannelWithResponse Delete Channel
 	//
 	// Delete a notification channel.
@@ -26412,15 +26558,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
 	UpdateChannelWithResponse(ctx context.Context, channelId int, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateChannelResponse, error)
-
-	// RotateWebhookSecretWithResponse Rotate Webhook Secret
-	//
-	// Rotate the webhook signing secret. Returns the new secret (shown only once).
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/notification-channels/{channel_id}/rotate-secret (the `RotateWebhookSecret` operationId).
-	RotateWebhookSecretWithResponse(ctx context.Context, channelId int, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error)
 
 	// TestChannelWithResponse Test Channel
 	//
@@ -26468,15 +26605,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/organizations/by-slug/{slug} (the `GetOrganizationBySlug` operationId).
 	GetOrganizationBySlugWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetOrganizationBySlugResponse, error)
-
-	// AcceptInvitationByTokenWithResponse Accept Invitation By Token
-	//
-	// Accept an organization invitation using only the token (no org_id required).
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/invitations/accept-by-token (the `AcceptInvitationByToken` operationId).
-	AcceptInvitationByTokenWithResponse(ctx context.Context, params *AcceptInvitationByTokenParams, reqEditors ...RequestEditorFn) (*AcceptInvitationByTokenResponse, error)
 
 	// ListAvailablePlansWithResponse List Available Plans
 	//
@@ -26696,6 +26824,8 @@ type ClientWithResponsesInterface interface {
 
 	// DeclineCoverRequestWithResponse Decline Cover Request
 	//
+	// The requester withdraws the request; anyone else only says they cannot take it.
+	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/organizations/{org_id}/cover-requests/{cr_id}/decline (the `DeclineCoverRequest` operationId).
@@ -26807,33 +26937,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/organizations/{org_id}/escalation-policies/{policy_id} (the `UpdatePolicy` operationId).
 	UpdatePolicyWithResponse(ctx context.Context, orgId int, policyId int, body UpdatePolicyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePolicyResponse, error)
-
-	// ExportOrganizationConfigWithResponse Export Organization Config
-	//
-	// Export organization configuration as JSON. Requires ADMIN role.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/organizations/{org_id}/export (the `ExportOrganizationConfig` operationId).
-	ExportOrganizationConfigWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*ExportOrganizationConfigResponse, error)
-
-	// ImportOrganizationConfigWithBodyWithResponse Import Organization Config
-	//
-	// Import organization configuration from JSON. Requires ADMIN role. Creates new resources only.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/import (the `ImportOrganizationConfig` operationId).
-	ImportOrganizationConfigWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportOrganizationConfigResponse, error)
-
-	// ImportOrganizationConfigWithResponse Import Organization Config
-	//
-	// Import organization configuration from JSON. Requires ADMIN role. Creates new resources only.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/import (the `ImportOrganizationConfig` operationId).
-	ImportOrganizationConfigWithResponse(ctx context.Context, orgId int, body ImportOrganizationConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ImportOrganizationConfigResponse, error)
 
 	// CategorizeIncidentWithBodyWithResponse Categorize Incident
 	//
@@ -26979,6 +27082,32 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with DELETE /api/organizations/{org_id}/integration-keys/{key_id} (the `RevokeIntegrationKey` operationId).
 	RevokeIntegrationKeyWithResponse(ctx context.Context, orgId int, keyId int, reqEditors ...RequestEditorFn) (*RevokeIntegrationKeyResponse, error)
 
+	// UpdateIntegrationKeyWithBodyWithResponse Update Integration Key
+	//
+	// Change how long an alert from this key may go unrenewed before expiring.
+	//
+	// Per key rather than global because a sender's repeat_interval is a property
+	// of that sender: a Prometheus repeating every 4h and a script that fires once
+	// cannot share one timeout.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/organizations/{org_id}/integration-keys/{key_id} (the `UpdateIntegrationKey` operationId).
+	UpdateIntegrationKeyWithBodyWithResponse(ctx context.Context, orgId int, keyId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateIntegrationKeyResponse, error)
+
+	// UpdateIntegrationKeyWithResponse Update Integration Key
+	//
+	// Change how long an alert from this key may go unrenewed before expiring.
+	//
+	// Per key rather than global because a sender's repeat_interval is a property
+	// of that sender: a Prometheus repeating every 4h and a script that fires once
+	// cannot share one timeout.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/organizations/{org_id}/integration-keys/{key_id} (the `UpdateIntegrationKey` operationId).
+	UpdateIntegrationKeyWithResponse(ctx context.Context, orgId int, keyId int, body UpdateIntegrationKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateIntegrationKeyResponse, error)
+
 	// ListLifecycleWatchesWithResponse List org lifecycle watches
 	//
 	// Returns a wrapper object for the known response body format(s).
@@ -27024,42 +27153,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/organizations/{org_id}/members (the `ListMembers` operationId).
 	ListMembersWithResponse(ctx context.Context, orgId int, params *ListMembersParams, reqEditors ...RequestEditorFn) (*ListMembersResponse, error)
-
-	// InviteMemberWithBodyWithResponse Invite Member
-	//
-	// Invite a new member to the organization.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/members (the `InviteMember` operationId).
-	InviteMemberWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InviteMemberResponse, error)
-
-	// InviteMemberWithResponse Invite Member
-	//
-	// Invite a new member to the organization.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/members (the `InviteMember` operationId).
-	InviteMemberWithResponse(ctx context.Context, orgId int, body InviteMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*InviteMemberResponse, error)
-
-	// AcceptInvitationWithBodyWithResponse Accept Invitation
-	//
-	// Accept an organization invitation.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/members/accept (the `AcceptInvitation` operationId).
-	AcceptInvitationWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptInvitationResponse, error)
-
-	// AcceptInvitationWithResponse Accept Invitation
-	//
-	// Accept an organization invitation.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/members/accept (the `AcceptInvitation` operationId).
-	AcceptInvitationWithResponse(ctx context.Context, orgId int, body AcceptInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptInvitationResponse, error)
 
 	// RemoveMemberWithResponse Remove Member
 	//
@@ -27262,7 +27355,7 @@ type ClientWithResponsesInterface interface {
 
 	// MarkUnavailableWithResponse Mark Unavailable
 	//
-	// Mark current user as unavailable — auto-assigns next rotation participant.
+	// Hand the caller's current shift to the next participant, until the shift ends (max 24h).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -27433,24 +27526,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/export (the `ExportPostmortem` operationId).
 	ExportPostmortemWithResponse(ctx context.Context, orgId int, pmId int, params *ExportPostmortemParams, reqEditors ...RequestEditorFn) (*ExportPostmortemResponse, error)
-
-	// ToggleShareWithBodyWithResponse Toggle Share
-	//
-	// Toggle public sharing for a postmortem. Optionally set expiry.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/share (the `ToggleShare` operationId).
-	ToggleShareWithBodyWithResponse(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ToggleShareResponse, error)
-
-	// ToggleShareWithResponse Toggle Share
-	//
-	// Toggle public sharing for a postmortem. Optionally set expiry.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/share (the `ToggleShare` operationId).
-	ToggleShareWithResponse(ctx context.Context, orgId int, pmId int, body ToggleShareJSONRequestBody, reqEditors ...RequestEditorFn) (*ToggleShareResponse, error)
 
 	// ListOrganizationProjectsWithResponse List Organization Projects
 	//
@@ -27686,7 +27761,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateOrganizationSettingsWithBodyWithResponse Update Organization Settings
 	//
-	// Update organization settings. Requires ADMIN access.
+	// Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 	//
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27695,7 +27770,7 @@ type ClientWithResponsesInterface interface {
 
 	// UpdateOrganizationSettingsWithResponse Update Organization Settings
 	//
-	// Update organization settings. Requires ADMIN access.
+	// Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 	//
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
@@ -27815,48 +27890,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/organizations/{org_id}/teams/{team_id}/resources (the `AssignTeamResources` operationId).
 	AssignTeamResourcesWithResponse(ctx context.Context, orgId int, teamId int, body AssignTeamResourcesJSONRequestBody, reqEditors ...RequestEditorFn) (*AssignTeamResourcesResponse, error)
-
-	// ListOrganizationTokensWithResponse List Organization Tokens
-	//
-	// List all Personal Access Tokens for an organization.
-	// Requires ADMIN access.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/organizations/{org_id}/tokens (the `ListOrganizationTokens` operationId).
-	ListOrganizationTokensWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*ListOrganizationTokensResponse, error)
-
-	// CreateOrganizationTokenWithBodyWithResponse Create Organization Token
-	//
-	// Create a new Personal Access Token for an organization.
-	// Requires ADMIN access.
-	// The token is returned ONLY ONCE at creation time.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/tokens (the `CreateOrganizationToken` operationId).
-	CreateOrganizationTokenWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationTokenResponse, error)
-
-	// CreateOrganizationTokenWithResponse Create Organization Token
-	//
-	// Create a new Personal Access Token for an organization.
-	// Requires ADMIN access.
-	// The token is returned ONLY ONCE at creation time.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/organizations/{org_id}/tokens (the `CreateOrganizationToken` operationId).
-	CreateOrganizationTokenWithResponse(ctx context.Context, orgId int, body CreateOrganizationTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationTokenResponse, error)
-
-	// DeleteOrganizationTokenWithResponse Delete Organization Token
-	//
-	// Delete (revoke) a Personal Access Token for an organization.
-	// Requires ADMIN access.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/organizations/{org_id}/tokens/{token_id} (the `DeleteOrganizationToken` operationId).
-	DeleteOrganizationTokenWithResponse(ctx context.Context, orgId int, tokenId int, reqEditors ...RequestEditorFn) (*DeleteOrganizationTokenResponse, error)
 
 	// GetOrganizationUsageWithResponse Get Organization Usage
 	//
@@ -28016,21 +28049,14 @@ type ClientWithResponsesInterface interface {
 
 	// TestWarroomBotWithResponse Test Warroom Bot
 	//
-	// Test war room bot configuration by creating and deleting a test channel.
+	// Test the saved war-room credentials with read-only calls; nothing is created on the platform.
+	//
+	// Tests `provider` when given, otherwise the org's default channel AND call providers.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/organizations/{org_id}/warroom-bot-test (the `TestWarroomBot` operationId).
-	TestWarroomBotWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*TestWarroomBotResponse, error)
-
-	// GetPublicPostmortemWithResponse Get Public Postmortem
-	//
-	// View a publicly shared postmortem (no auth required).
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/postmortems/public/{share_token} (the `GetPublicPostmortem` operationId).
-	GetPublicPostmortemWithResponse(ctx context.Context, shareToken string, reqEditors ...RequestEditorFn) (*GetPublicPostmortemResponse, error)
+	TestWarroomBotWithResponse(ctx context.Context, orgId int, params *TestWarroomBotParams, reqEditors ...RequestEditorFn) (*TestWarroomBotResponse, error)
 
 	// GetProfileWithResponse Get current user profile
 	//
@@ -28149,69 +28175,6 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with PUT /api/profile/notification-rules (the `ReplaceNotificationRules` operationId).
 	ReplaceNotificationRulesWithResponse(ctx context.Context, body ReplaceNotificationRulesJSONRequestBody, reqEditors ...RequestEditorFn) (*ReplaceNotificationRulesResponse, error)
-
-	// UpdatePasswordWithBodyWithResponse Change user password
-	//
-	// Allows the currently authenticated user to change their password. Requires the old password for verification.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/profile/password (the `UpdatePassword` operationId).
-	UpdatePasswordWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePasswordResponse, error)
-
-	// UpdatePasswordWithResponse Change user password
-	//
-	// Allows the currently authenticated user to change their password. Requires the old password for verification.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with PUT /api/profile/password (the `UpdatePassword` operationId).
-	UpdatePasswordWithResponse(ctx context.Context, body UpdatePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePasswordResponse, error)
-
-	// ListMetricsKeysWithResponse List metrics keys
-	//
-	// List all metrics keys for a project. Requires ADMIN access.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/projects/{project_id}/metrics-keys (the `ListMetricsKeys` operationId).
-	ListMetricsKeysWithResponse(ctx context.Context, projectId int, reqEditors ...RequestEditorFn) (*ListMetricsKeysResponse, error)
-
-	// CreateMetricsKeyWithBodyWithResponse Create metrics key
-	//
-	// Create a new metrics key for Prometheus scraping. Requires ADMIN access to the project's organization.
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/projects/{project_id}/metrics-keys (the `CreateMetricsKey` operationId).
-	CreateMetricsKeyWithBodyWithResponse(ctx context.Context, projectId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMetricsKeyResponse, error)
-
-	// CreateMetricsKeyWithResponse Create metrics key
-	//
-	// Create a new metrics key for Prometheus scraping. Requires ADMIN access to the project's organization.
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/projects/{project_id}/metrics-keys (the `CreateMetricsKey` operationId).
-	CreateMetricsKeyWithResponse(ctx context.Context, projectId int, body CreateMetricsKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMetricsKeyResponse, error)
-
-	// DeactivateMetricsKeyWithResponse Deactivate metrics key
-	//
-	// Deactivate a metrics key (soft delete). Requires ADMIN access.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with DELETE /api/projects/{project_id}/metrics-keys/{key_id} (the `DeactivateMetricsKey` operationId).
-	DeactivateMetricsKeyWithResponse(ctx context.Context, projectId int, keyId int, reqEditors ...RequestEditorFn) (*DeactivateMetricsKeyResponse, error)
-
-	// RotateMetricsKeyWithResponse Rotate metrics key
-	//
-	// Deactivate the old key and create a new one with the same name. Requires ADMIN access.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/projects/{project_id}/metrics-keys/{key_id}/rotate (the `RotateMetricsKey` operationId).
-	RotateMetricsKeyWithResponse(ctx context.Context, projectId int, keyId int, reqEditors ...RequestEditorFn) (*RotateMetricsKeyResponse, error)
 
 	// ListReportsWithResponse List Reports
 	//
@@ -28336,6 +28299,13 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/reports/{report_uuid}/status (the `GetReportStatus` operationId).
 	GetReportStatusWithResponse(ctx context.Context, reportUuid string, reqEditors ...RequestEditorFn) (*GetReportStatusResponse, error)
 
+	// GetStatusGridWithResponse Worst status per time bucket for a set of checks
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status-grid (the `GetStatusGrid` operationId).
+	GetStatusGridWithResponse(ctx context.Context, params *GetStatusGridParams, reqEditors ...RequestEditorFn) (*GetStatusGridResponse, error)
+
 	// ListStatusPagesWithResponse List Status Pages
 	//
 	// List status pages filtered by organization. Uses organization_id on StatusPage model.
@@ -28363,15 +28333,6 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with POST /api/status-pages/ (the `CreateStatusPage` operationId).
 	CreateStatusPageWithResponse(ctx context.Context, body CreateStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateStatusPageResponse, error)
 
-	// GetStatusPageByDomainWithResponse Get Status Page By Domain
-	//
-	// Look up a public status page by custom domain (no auth required).
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/status-pages/by-domain/{domain} (the `GetStatusPageByDomain` operationId).
-	GetStatusPageByDomainWithResponse(ctx context.Context, domain string, reqEditors ...RequestEditorFn) (*GetStatusPageByDomainResponse, error)
-
 	// GetPrivateStatusPageWithResponse Get Private Status Page
 	//
 	// Get a private status page (authentication required, owner or org member).
@@ -28381,102 +28342,26 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with GET /api/status-pages/private/{slug} (the `GetPrivateStatusPage` operationId).
 	GetPrivateStatusPageWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetPrivateStatusPageResponse, error)
 
-	// GetPublicStatusPageWithResponse Get Public Status Page
-	//
-	// Get public status page by slug (no authentication required).
+	// GetPrivateDailyStatusWithResponse Get Private Daily Status
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/status-pages/public/{slug} (the `GetPublicStatusPage` operationId).
-	GetPublicStatusPageWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetPublicStatusPageResponse, error)
+	// Corresponds with GET /api/status-pages/private/{slug}/daily-status (the `GetPrivateDailyStatus` operationId).
+	GetPrivateDailyStatusWithResponse(ctx context.Context, slug string, params *GetPrivateDailyStatusParams, reqEditors ...RequestEditorFn) (*GetPrivateDailyStatusResponse, error)
 
-	// ConfirmSubscriptionWithResponse Confirm Subscription
-	//
-	// Confirm email subscription via token link.
+	// GetPrivateIncidentsWithResponse Get Private Incidents
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/status-pages/public/{slug}/confirm/{token} (the `ConfirmSubscription` operationId).
-	ConfirmSubscriptionWithResponse(ctx context.Context, slug string, token string, reqEditors ...RequestEditorFn) (*ConfirmSubscriptionResponse, error)
+	// Corresponds with GET /api/status-pages/private/{slug}/incidents (the `GetPrivateIncidents` operationId).
+	GetPrivateIncidentsWithResponse(ctx context.Context, slug string, params *GetPrivateIncidentsParams, reqEditors ...RequestEditorFn) (*GetPrivateIncidentsResponse, error)
 
-	// GetPublicDailyStatusWithResponse Get Public Daily Status
-	//
-	// Per-day worst status for each check on the page (no auth). Cached 5 min.
-	//
-	// Feeds the clickable 90-day bars on the public status page (K12).
+	// GetPrivateUptimeWithResponse Get Private Uptime
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
-	// Corresponds with GET /api/status-pages/public/{slug}/daily-status (the `GetPublicDailyStatus` operationId).
-	GetPublicDailyStatusWithResponse(ctx context.Context, slug string, params *GetPublicDailyStatusParams, reqEditors ...RequestEditorFn) (*GetPublicDailyStatusResponse, error)
-
-	// GetStatusPageAtomFeedWithResponse Get Status Page Atom Feed
-	//
-	// Atom feed for status page incidents (no auth). Subscribe in any RSS reader.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/feed.atom (the `GetStatusPageAtomFeed` operationId).
-	GetStatusPageAtomFeedWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetStatusPageAtomFeedResponse, error)
-
-	// GetPublicIncidentsWithResponse Get Public Incidents
-	//
-	// Recent incidents for a public status page (no auth).
-	//
-	// With `?day=YYYY-MM-DD`, returns that one day instead of the rolling window. The 90-day bars are
-	// clickable for all 90 days, but the rolling feed's transition cap only reaches back ~17 days on a
-	// busy page, so the older bars had no card to scroll to and the click died silently. A day is
-	// bounded by nature, so it can be answered in full.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/incidents (the `GetPublicIncidents` operationId).
-	GetPublicIncidentsWithResponse(ctx context.Context, slug string, params *GetPublicIncidentsParams, reqEditors ...RequestEditorFn) (*GetPublicIncidentsResponse, error)
-
-	// DownloadPublicReportWithResponse Download Public Report
-	//
-	// Download a public status page report (CSV or JSON only).
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/report (the `DownloadPublicReport` operationId).
-	DownloadPublicReportWithResponse(ctx context.Context, slug string, params *DownloadPublicReportParams, reqEditors ...RequestEditorFn) (*DownloadPublicReportResponse, error)
-
-	// SubscribeToStatusPageWithBodyWithResponse Subscribe To Status Page
-	//
-	// Subscribe to email notifications for a status page (no auth).
-	//
-	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/status-pages/public/{slug}/subscribe (the `SubscribeToStatusPage` operationId).
-	SubscribeToStatusPageWithBodyWithResponse(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubscribeToStatusPageResponse, error)
-
-	// SubscribeToStatusPageWithResponse Subscribe To Status Page
-	//
-	// Subscribe to email notifications for a status page (no auth).
-	//
-	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with POST /api/status-pages/public/{slug}/subscribe (the `SubscribeToStatusPage` operationId).
-	SubscribeToStatusPageWithResponse(ctx context.Context, slug string, body SubscribeToStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*SubscribeToStatusPageResponse, error)
-
-	// UnsubscribeWithResponse Unsubscribe
-	//
-	// Unsubscribe from status page notifications via token link.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/unsubscribe/{token} (the `Unsubscribe` operationId).
-	UnsubscribeWithResponse(ctx context.Context, slug string, token string, reqEditors ...RequestEditorFn) (*UnsubscribeResponse, error)
-
-	// GetPublicUptimeWithResponse Get Public Uptime
-	//
-	// Public uptime/SLA data for a status page (no auth). Cached 5 min.
-	//
-	// Returns a wrapper object for the known response body format(s).
-	//
-	// Corresponds with GET /api/status-pages/public/{slug}/uptime (the `GetPublicUptime` operationId).
-	GetPublicUptimeWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetPublicUptimeResponse, error)
+	// Corresponds with GET /api/status-pages/private/{slug}/uptime (the `GetPrivateUptime` operationId).
+	GetPrivateUptimeWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetPrivateUptimeResponse, error)
 
 	// DeleteStatusPageWithResponse Delete Status Page
 	//
@@ -28514,64 +28399,284 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/status-pages/{page_id} (the `UpdateStatusPage` operationId).
 	UpdateStatusPageWithResponse(ctx context.Context, pageId int, body UpdateStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateStatusPageResponse, error)
 
+	// ListChatSubscribersWithResponse List Chat Subscribers
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/chat-subscribers (the `ListChatSubscribers` operationId).
+	ListChatSubscribersWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*ListChatSubscribersResponse, error)
+
+	// RemoveChatSubscriberWithResponse Remove Chat Subscriber
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/chat-subscribers/{subscriber_id} (the `RemoveChatSubscriber` operationId).
+	RemoveChatSubscriberWithResponse(ctx context.Context, pageId int, subscriberId int, reqEditors ...RequestEditorFn) (*RemoveChatSubscriberResponse, error)
+
+	// CreateGroupWithBodyWithResponse Create Group
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/component-groups (the `CreateGroup` operationId).
+	CreateGroupWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateGroupResponse, error)
+
+	// CreateGroupWithResponse Create Group
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/component-groups (the `CreateGroup` operationId).
+	CreateGroupWithResponse(ctx context.Context, pageId int, body CreateGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateGroupResponse, error)
+
+	// ReorderGroupsWithBodyWithResponse Reorder Groups
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/component-groups/reorder (the `ReorderGroups` operationId).
+	ReorderGroupsWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReorderGroupsResponse, error)
+
+	// ReorderGroupsWithResponse Reorder Groups
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/component-groups/reorder (the `ReorderGroups` operationId).
+	ReorderGroupsWithResponse(ctx context.Context, pageId int, body ReorderGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderGroupsResponse, error)
+
+	// DeleteGroupWithResponse Delete Group
+	//
+	// Delete a group; its components stay, moved to the end of the ungrouped list.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/component-groups/{group_id} (the `DeleteGroup` operationId).
+	DeleteGroupWithResponse(ctx context.Context, pageId int, groupId int, reqEditors ...RequestEditorFn) (*DeleteGroupResponse, error)
+
+	// EditGroupWithBodyWithResponse Edit Group
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/component-groups/{group_id} (the `EditGroup` operationId).
+	EditGroupWithBodyWithResponse(ctx context.Context, pageId int, groupId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditGroupResponse, error)
+
+	// EditGroupWithResponse Edit Group
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/component-groups/{group_id} (the `EditGroup` operationId).
+	EditGroupWithResponse(ctx context.Context, pageId int, groupId int, body EditGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*EditGroupResponse, error)
+
+	// ListComponentsWithResponse List Components
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/components (the `ListComponents` operationId).
+	ListComponentsWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*ListComponentsResponse, error)
+
+	// CreateComponentWithBodyWithResponse Create Component
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components (the `CreateComponent` operationId).
+	CreateComponentWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateComponentResponse, error)
+
+	// CreateComponentWithResponse Create Component
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components (the `CreateComponent` operationId).
+	CreateComponentWithResponse(ctx context.Context, pageId int, body CreateComponentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateComponentResponse, error)
+
+	// AdoptChecksWithResponse Adopt Checks
+	//
+	// Turn the page's checks into components without changing anything else (idempotent).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components/adopt (the `AdoptChecks` operationId).
+	AdoptChecksWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*AdoptChecksResponse, error)
+
+	// ListAgentSourcesWithResponse List Agent Sources
+	//
+	// The editor's agent picker: the page org's private agents and the global monitoring regions.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/components/agent-sources (the `ListAgentSources` operationId).
+	ListAgentSourcesWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*ListAgentSourcesResponse, error)
+
+	// ReorderComponentsWithBodyWithResponse Reorder Components
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components/reorder (the `ReorderComponents` operationId).
+	ReorderComponentsWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReorderComponentsResponse, error)
+
+	// ReorderComponentsWithResponse Reorder Components
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/components/reorder (the `ReorderComponents` operationId).
+	ReorderComponentsWithResponse(ctx context.Context, pageId int, body ReorderComponentsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderComponentsResponse, error)
+
+	// DeleteComponentWithResponse Delete Component
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/components/{component_id} (the `DeleteComponent` operationId).
+	DeleteComponentWithResponse(ctx context.Context, pageId int, componentId int, reqEditors ...RequestEditorFn) (*DeleteComponentResponse, error)
+
+	// EditComponentWithBodyWithResponse Edit Component
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/components/{component_id} (the `EditComponent` operationId).
+	EditComponentWithBodyWithResponse(ctx context.Context, pageId int, componentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditComponentResponse, error)
+
+	// EditComponentWithResponse Edit Component
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/components/{component_id} (the `EditComponent` operationId).
+	EditComponentWithResponse(ctx context.Context, pageId int, componentId int, body EditComponentJSONRequestBody, reqEditors ...RequestEditorFn) (*EditComponentResponse, error)
+
 	// GetDomainStatusWithResponse Get Domain Status
 	//
-	// Get custom domain verification status and setup instructions.
+	// Get custom domain verification status and setup instructions. `?check_live=1` adds
+	// per-record `live` diagnostics (cached ~20 s per domain, rate-limited per user). Read-only:
+	// it never promotes verification (POST verify-domain?check_live=1 and the retry task do).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/status-pages/{page_id}/domain-status (the `GetDomainStatus` operationId).
-	GetDomainStatusWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*GetDomainStatusResponse, error)
+	GetDomainStatusWithResponse(ctx context.Context, pageId int, params *GetDomainStatusParams, reqEditors ...RequestEditorFn) (*GetDomainStatusResponse, error)
+
+	// ListStatusPageIncidentsWithResponse List Incidents
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/incidents (the `ListStatusPageIncidents` operationId).
+	ListStatusPageIncidentsWithResponse(ctx context.Context, pageId int, params *ListStatusPageIncidentsParams, reqEditors ...RequestEditorFn) (*ListStatusPageIncidentsResponse, error)
+
+	// CreateStatusPageIncidentWithBodyWithResponse Create Incident
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/incidents (the `CreateStatusPageIncident` operationId).
+	CreateStatusPageIncidentWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateStatusPageIncidentResponse, error)
+
+	// CreateStatusPageIncidentWithResponse Create Incident
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/incidents (the `CreateStatusPageIncident` operationId).
+	CreateStatusPageIncidentWithResponse(ctx context.Context, pageId int, body CreateStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateStatusPageIncidentResponse, error)
+
+	// DeleteStatusPageIncidentWithResponse Delete Incident
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/incidents/{incident_id} (the `DeleteStatusPageIncident` operationId).
+	DeleteStatusPageIncidentWithResponse(ctx context.Context, pageId int, incidentId int, reqEditors ...RequestEditorFn) (*DeleteStatusPageIncidentResponse, error)
+
+	// EditStatusPageIncidentWithBodyWithResponse Edit Incident
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/incidents/{incident_id} (the `EditStatusPageIncident` operationId).
+	EditStatusPageIncidentWithBodyWithResponse(ctx context.Context, pageId int, incidentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditStatusPageIncidentResponse, error)
+
+	// EditStatusPageIncidentWithResponse Edit Incident
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/incidents/{incident_id} (the `EditStatusPageIncident` operationId).
+	EditStatusPageIncidentWithResponse(ctx context.Context, pageId int, incidentId int, body EditStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*EditStatusPageIncidentResponse, error)
+
+	// AddStatusPageIncidentUpdateWithBodyWithResponse Add Update
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/incidents/{incident_id}/updates (the `AddStatusPageIncidentUpdate` operationId).
+	AddStatusPageIncidentUpdateWithBodyWithResponse(ctx context.Context, pageId int, incidentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddStatusPageIncidentUpdateResponse, error)
+
+	// AddStatusPageIncidentUpdateWithResponse Add Update
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/incidents/{incident_id}/updates (the `AddStatusPageIncidentUpdate` operationId).
+	AddStatusPageIncidentUpdateWithResponse(ctx context.Context, pageId int, incidentId int, body AddStatusPageIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AddStatusPageIncidentUpdateResponse, error)
+
+	// ListPageMaintenanceWithResponse List Page Maintenance
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/maintenance (the `ListPageMaintenance` operationId).
+	ListPageMaintenanceWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*ListPageMaintenanceResponse, error)
+
+	// CreateAnnouncementWithBodyWithResponse Create Announcement
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/maintenance (the `CreateAnnouncement` operationId).
+	CreateAnnouncementWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAnnouncementResponse, error)
+
+	// CreateAnnouncementWithResponse Create Announcement
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/maintenance (the `CreateAnnouncement` operationId).
+	CreateAnnouncementWithResponse(ctx context.Context, pageId int, body CreateAnnouncementJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAnnouncementResponse, error)
+
+	// ListAnnouncementsWithResponse List Announcements
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status-pages/{page_id}/maintenance/announcements (the `ListAnnouncements` operationId).
+	ListAnnouncementsWithResponse(ctx context.Context, pageId int, params *ListAnnouncementsParams, reqEditors ...RequestEditorFn) (*ListAnnouncementsResponse, error)
+
+	// DeleteAnnouncementWithResponse Delete Announcement
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `DeleteAnnouncement` operationId).
+	DeleteAnnouncementWithResponse(ctx context.Context, pageId int, maintenanceId int, reqEditors ...RequestEditorFn) (*DeleteAnnouncementResponse, error)
+
+	// EditAnnouncementWithBodyWithResponse Edit Announcement
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `EditAnnouncement` operationId).
+	EditAnnouncementWithBodyWithResponse(ctx context.Context, pageId int, maintenanceId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditAnnouncementResponse, error)
+
+	// EditAnnouncementWithResponse Edit Announcement
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PATCH /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `EditAnnouncement` operationId).
+	EditAnnouncementWithResponse(ctx context.Context, pageId int, maintenanceId int, body EditAnnouncementJSONRequestBody, reqEditors ...RequestEditorFn) (*EditAnnouncementResponse, error)
+
+	// PostUpdateWithBodyWithResponse Post Update
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/maintenance/{maintenance_id}/updates (the `PostUpdate` operationId).
+	PostUpdateWithBodyWithResponse(ctx context.Context, pageId int, maintenanceId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostUpdateResponse, error)
+
+	// PostUpdateWithResponse Post Update
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/status-pages/{page_id}/maintenance/{maintenance_id}/updates (the `PostUpdate` operationId).
+	PostUpdateWithResponse(ctx context.Context, pageId int, maintenanceId int, body PostUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*PostUpdateResponse, error)
 
 	// VerifyCustomDomainWithResponse Verify Custom Domain
 	//
-	// Trigger domain verification for a status page.
+	// Trigger domain verification for a status page. `?check_live=1` adds per-record `live`
+	// diagnostics (fresh, not served from the cache).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/status-pages/{page_id}/verify-domain (the `VerifyCustomDomain` operationId).
-	VerifyCustomDomainWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*VerifyCustomDomainResponse, error)
-}
-
-type HomeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r HomeResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetBody returns the raw response body bytes
-func (r HomeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r HomeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r HomeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r HomeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
+	VerifyCustomDomainWithResponse(ctx context.Context, pageId int, params *VerifyCustomDomainParams, reqEditors ...RequestEditorFn) (*VerifyCustomDomainResponse, error)
 }
 
 type CreateChangeEventResponse struct {
@@ -28712,6 +28817,54 @@ func (r CreateNewCheckResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateNewCheckResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type BulkCheckActionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r BulkCheckActionResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r BulkCheckActionResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r BulkCheckActionResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r BulkCheckActionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r BulkCheckActionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r BulkCheckActionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -28897,6 +29050,54 @@ func (r UpdateCheckResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateCheckResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCheckAgentEventsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *[]CheckAgentEventResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCheckAgentEventsResponse) GetJSON200() *[]CheckAgentEventResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetCheckAgentEventsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCheckAgentEventsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCheckAgentEventsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCheckAgentEventsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCheckAgentEventsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -29671,6 +29872,54 @@ func (r GetGeoHistogramResponse) ContentType() string {
 	return ""
 }
 
+type GetCheckHeatmapResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCheckHeatmapResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetCheckHeatmapResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCheckHeatmapResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCheckHeatmapResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCheckHeatmapResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCheckHeatmapResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetCheckIncidentsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -30055,6 +30304,54 @@ func (r GetCheckPagespeedHistoryResponse) ContentType() string {
 	return ""
 }
 
+type GetPingSourceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPingSourceResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetPingSourceResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPingSourceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPingSourceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPingSourceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPingSourceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetCheckPreferencesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -30343,7 +30640,7 @@ func (r UpdateCheckProviderDependencyResponse) ContentType() string {
 	return ""
 }
 
-type RotateCheckUuidResponse struct {
+type GetRegionPercentilesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -30353,22 +30650,22 @@ type RotateCheckUuidResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RotateCheckUuidResponse) GetJSON200() *interface{} {
+func (r GetRegionPercentilesResponse) GetJSON200() *interface{} {
 	return r.JSON200
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r RotateCheckUuidResponse) GetJSON422() *HTTPValidationError {
+func (r GetRegionPercentilesResponse) GetJSON422() *HTTPValidationError {
 	return r.JSON422
 }
 
 // GetBody returns the raw response body bytes
-func (r RotateCheckUuidResponse) GetBody() []byte {
+func (r GetRegionPercentilesResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r RotateCheckUuidResponse) Status() string {
+func (r GetRegionPercentilesResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -30376,7 +30673,7 @@ func (r RotateCheckUuidResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r RotateCheckUuidResponse) StatusCode() int {
+func (r GetRegionPercentilesResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -30384,7 +30681,7 @@ func (r RotateCheckUuidResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RotateCheckUuidResponse) ContentType() string {
+func (r GetRegionPercentilesResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -31234,88 +31531,6 @@ func (r ListIncidentsResponse) ContentType() string {
 	return ""
 }
 
-type AcknowledgeIncidentPageResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r AcknowledgeIncidentPageResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r AcknowledgeIncidentPageResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AcknowledgeIncidentPageResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AcknowledgeIncidentPageResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AcknowledgeIncidentPageResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AcknowledgeIncidentByTokenResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r AcknowledgeIncidentByTokenResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r AcknowledgeIncidentByTokenResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AcknowledgeIncidentByTokenResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AcknowledgeIncidentByTokenResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AcknowledgeIncidentByTokenResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetLifecycleCatalogueResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -31398,17 +31613,58 @@ func (r ListLifecycleEventsResponse) ContentType() string {
 	return ""
 }
 
+type ListLifecycleSourcesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListLifecycleSourcesResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetBody returns the raw response body bytes
+func (r ListLifecycleSourcesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListLifecycleSourcesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListLifecycleSourcesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListLifecycleSourcesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListMaintenanceWindowsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]MaintenanceWindowResponse
+	JSON200 *[]MaintenanceWindowOut
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListMaintenanceWindowsResponse) GetJSON200() *[]MaintenanceWindowResponse {
+func (r ListMaintenanceWindowsResponse) GetJSON200() *[]MaintenanceWindowOut {
 	return r.JSON200
 }
 
@@ -31450,13 +31706,13 @@ type CreateMaintenanceWindowResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MaintenanceWindowResponse
+	JSON200 *MaintenanceWindowOut
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r CreateMaintenanceWindowResponse) GetJSON200() *MaintenanceWindowResponse {
+func (r CreateMaintenanceWindowResponse) GetJSON200() *MaintenanceWindowOut {
 	return r.JSON200
 }
 
@@ -31498,11 +31754,11 @@ type ListActiveMaintenanceWindowsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]MaintenanceWindowResponse
+	JSON200 *[]MaintenanceWindowOut
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListActiveMaintenanceWindowsResponse) GetJSON200() *[]MaintenanceWindowResponse {
+func (r ListActiveMaintenanceWindowsResponse) GetJSON200() *[]MaintenanceWindowOut {
 	return r.JSON200
 }
 
@@ -31635,13 +31891,13 @@ type GetMaintenanceWindowResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MaintenanceWindowResponse
+	JSON200 *MaintenanceWindowOut
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMaintenanceWindowResponse) GetJSON200() *MaintenanceWindowResponse {
+func (r GetMaintenanceWindowResponse) GetJSON200() *MaintenanceWindowOut {
 	return r.JSON200
 }
 
@@ -31683,13 +31939,13 @@ type UpdateMaintenanceWindowResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MaintenanceWindowResponse
+	JSON200 *MaintenanceWindowOut
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdateMaintenanceWindowResponse) GetJSON200() *MaintenanceWindowResponse {
+func (r UpdateMaintenanceWindowResponse) GetJSON200() *MaintenanceWindowOut {
 	return r.JSON200
 }
 
@@ -31721,54 +31977,6 @@ func (r UpdateMaintenanceWindowResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateMaintenanceWindowResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetMetricsByKeyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetMetricsByKeyResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetMetricsByKeyResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r GetMetricsByKeyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetMetricsByKeyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetMetricsByKeyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetMetricsByKeyResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -31865,54 +32073,6 @@ func (r CreateChannelResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateChannelResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type TestSmtpConnectionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *ChannelTestResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r TestSmtpConnectionResponse) GetJSON200() *ChannelTestResponse {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r TestSmtpConnectionResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r TestSmtpConnectionResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r TestSmtpConnectionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r TestSmtpConnectionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r TestSmtpConnectionResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -32057,54 +32217,6 @@ func (r UpdateChannelResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateChannelResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RotateWebhookSecretResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RotateWebhookSecretResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r RotateWebhookSecretResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r RotateWebhookSecretResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RotateWebhookSecretResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RotateWebhookSecretResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RotateWebhookSecretResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -32290,54 +32402,6 @@ func (r GetOrganizationBySlugResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetOrganizationBySlugResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AcceptInvitationByTokenResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r AcceptInvitationByTokenResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r AcceptInvitationByTokenResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r AcceptInvitationByTokenResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AcceptInvitationByTokenResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AcceptInvitationByTokenResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AcceptInvitationByTokenResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -33886,102 +33950,6 @@ func (r UpdatePolicyResponse) ContentType() string {
 	return ""
 }
 
-type ExportOrganizationConfigResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ExportOrganizationConfigResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ExportOrganizationConfigResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r ExportOrganizationConfigResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ExportOrganizationConfigResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ExportOrganizationConfigResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ExportOrganizationConfigResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ImportOrganizationConfigResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ImportOrganizationConfigResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ImportOrganizationConfigResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r ImportOrganizationConfigResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ImportOrganizationConfigResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ImportOrganizationConfigResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ImportOrganizationConfigResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type CategorizeIncidentResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -34695,6 +34663,54 @@ func (r RevokeIntegrationKeyResponse) ContentType() string {
 	return ""
 }
 
+type UpdateIntegrationKeyResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r UpdateIntegrationKeyResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r UpdateIntegrationKeyResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r UpdateIntegrationKeyResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateIntegrationKeyResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateIntegrationKeyResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateIntegrationKeyResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListLifecycleWatchesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -34922,102 +34938,6 @@ func (r ListMembersResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ListMembersResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type InviteMemberResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *MembershipResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r InviteMemberResponse) GetJSON201() *MembershipResponse {
-	return r.JSON201
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r InviteMemberResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r InviteMemberResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r InviteMemberResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r InviteMemberResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r InviteMemberResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type AcceptInvitationResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r AcceptInvitationResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r AcceptInvitationResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r AcceptInvitationResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r AcceptInvitationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r AcceptInvitationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r AcceptInvitationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -36882,54 +36802,6 @@ func (r ExportPostmortemResponse) ContentType() string {
 	return ""
 }
 
-type ToggleShareResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ToggleShareResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ToggleShareResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r ToggleShareResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ToggleShareResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ToggleShareResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ToggleShareResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ListOrganizationProjectsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -38383,143 +38255,6 @@ func (r AssignTeamResourcesResponse) ContentType() string {
 	return ""
 }
 
-type ListOrganizationTokensResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]PersonalAccessTokenResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListOrganizationTokensResponse) GetJSON200() *[]PersonalAccessTokenResponse {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ListOrganizationTokensResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r ListOrganizationTokensResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListOrganizationTokensResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListOrganizationTokensResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListOrganizationTokensResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateOrganizationTokenResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *PersonalAccessTokenCreatedResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateOrganizationTokenResponse) GetJSON201() *PersonalAccessTokenCreatedResponse {
-	return r.JSON201
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r CreateOrganizationTokenResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateOrganizationTokenResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateOrganizationTokenResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateOrganizationTokenResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateOrganizationTokenResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteOrganizationTokenResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r DeleteOrganizationTokenResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r DeleteOrganizationTokenResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteOrganizationTokenResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteOrganizationTokenResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteOrganizationTokenResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetOrganizationUsageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -39432,54 +39167,6 @@ func (r TestWarroomBotResponse) ContentType() string {
 	return ""
 }
 
-type GetPublicPostmortemResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPublicPostmortemResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetPublicPostmortemResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r GetPublicPostmortemResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetPublicPostmortemResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetPublicPostmortemResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetPublicPostmortemResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetProfileResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -39614,13 +39301,13 @@ type CreateContactMethodResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *ContactMethodResponse
+	JSON201 *ContactMethodCreatedResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateContactMethodResponse) GetJSON201() *ContactMethodResponse {
+func (r CreateContactMethodResponse) GetJSON201() *ContactMethodCreatedResponse {
 	return r.JSON201
 }
 
@@ -39974,239 +39661,6 @@ func (r ReplaceNotificationRulesResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ReplaceNotificationRulesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdatePasswordResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *UserResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UpdatePasswordResponse) GetJSON200() *UserResponse {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r UpdatePasswordResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r UpdatePasswordResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdatePasswordResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdatePasswordResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdatePasswordResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListMetricsKeysResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *[]MetricsKeyResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ListMetricsKeysResponse) GetJSON200() *[]MetricsKeyResponse {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ListMetricsKeysResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r ListMetricsKeysResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r ListMetricsKeysResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListMetricsKeysResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListMetricsKeysResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateMetricsKeyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON201 the response for an HTTP 201 `application/json` response
-	JSON201 *MetricsKeyCreatedResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON201 returns the response for an HTTP 201 `application/json` response
-func (r CreateMetricsKeyResponse) GetJSON201() *MetricsKeyCreatedResponse {
-	return r.JSON201
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r CreateMetricsKeyResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r CreateMetricsKeyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateMetricsKeyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateMetricsKeyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateMetricsKeyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeactivateMetricsKeyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r DeactivateMetricsKeyResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r DeactivateMetricsKeyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DeactivateMetricsKeyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeactivateMetricsKeyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeactivateMetricsKeyResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type RotateMetricsKeyResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *MetricsKeyCreatedResponse
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RotateMetricsKeyResponse) GetJSON200() *MetricsKeyCreatedResponse {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r RotateMetricsKeyResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r RotateMetricsKeyResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r RotateMetricsKeyResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r RotateMetricsKeyResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r RotateMetricsKeyResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -40686,6 +40140,54 @@ func (r GetReportStatusResponse) ContentType() string {
 	return ""
 }
 
+type GetStatusGridResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetStatusGridResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetStatusGridResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetStatusGridResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetStatusGridResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetStatusGridResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetStatusGridResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListStatusPagesResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -40782,54 +40284,6 @@ func (r CreateStatusPageResponse) ContentType() string {
 	return ""
 }
 
-type GetStatusPageByDomainResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetStatusPageByDomainResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetStatusPageByDomainResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r GetStatusPageByDomainResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetStatusPageByDomainResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetStatusPageByDomainResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetStatusPageByDomainResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type GetPrivateStatusPageResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -40878,7 +40332,7 @@ func (r GetPrivateStatusPageResponse) ContentType() string {
 	return ""
 }
 
-type GetPublicStatusPageResponse struct {
+type GetPrivateDailyStatusResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -40888,22 +40342,22 @@ type GetPublicStatusPageResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPublicStatusPageResponse) GetJSON200() *interface{} {
+func (r GetPrivateDailyStatusResponse) GetJSON200() *interface{} {
 	return r.JSON200
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetPublicStatusPageResponse) GetJSON422() *HTTPValidationError {
+func (r GetPrivateDailyStatusResponse) GetJSON422() *HTTPValidationError {
 	return r.JSON422
 }
 
 // GetBody returns the raw response body bytes
-func (r GetPublicStatusPageResponse) GetBody() []byte {
+func (r GetPrivateDailyStatusResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r GetPublicStatusPageResponse) Status() string {
+func (r GetPrivateDailyStatusResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -40911,7 +40365,7 @@ func (r GetPublicStatusPageResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetPublicStatusPageResponse) StatusCode() int {
+func (r GetPrivateDailyStatusResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -40919,14 +40373,14 @@ func (r GetPublicStatusPageResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetPublicStatusPageResponse) ContentType() string {
+func (r GetPrivateDailyStatusResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type ConfirmSubscriptionResponse struct {
+type GetPrivateIncidentsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -40936,22 +40390,22 @@ type ConfirmSubscriptionResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r ConfirmSubscriptionResponse) GetJSON200() *interface{} {
+func (r GetPrivateIncidentsResponse) GetJSON200() *interface{} {
 	return r.JSON200
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r ConfirmSubscriptionResponse) GetJSON422() *HTTPValidationError {
+func (r GetPrivateIncidentsResponse) GetJSON422() *HTTPValidationError {
 	return r.JSON422
 }
 
 // GetBody returns the raw response body bytes
-func (r ConfirmSubscriptionResponse) GetBody() []byte {
+func (r GetPrivateIncidentsResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r ConfirmSubscriptionResponse) Status() string {
+func (r GetPrivateIncidentsResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -40959,7 +40413,7 @@ func (r ConfirmSubscriptionResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r ConfirmSubscriptionResponse) StatusCode() int {
+func (r GetPrivateIncidentsResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -40967,14 +40421,14 @@ func (r ConfirmSubscriptionResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ConfirmSubscriptionResponse) ContentType() string {
+func (r GetPrivateIncidentsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
 }
 
-type GetPublicDailyStatusResponse struct {
+type GetPrivateUptimeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
@@ -40984,22 +40438,22 @@ type GetPublicDailyStatusResponse struct {
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPublicDailyStatusResponse) GetJSON200() *interface{} {
+func (r GetPrivateUptimeResponse) GetJSON200() *interface{} {
 	return r.JSON200
 }
 
 // GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetPublicDailyStatusResponse) GetJSON422() *HTTPValidationError {
+func (r GetPrivateUptimeResponse) GetJSON422() *HTTPValidationError {
 	return r.JSON422
 }
 
 // GetBody returns the raw response body bytes
-func (r GetPublicDailyStatusResponse) GetBody() []byte {
+func (r GetPrivateUptimeResponse) GetBody() []byte {
 	return r.Body
 }
 
 // Status returns HTTPResponse.Status
-func (r GetPublicDailyStatusResponse) Status() string {
+func (r GetPrivateUptimeResponse) Status() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Status
 	}
@@ -41007,7 +40461,7 @@ func (r GetPublicDailyStatusResponse) Status() string {
 }
 
 // StatusCode returns HTTPResponse.StatusCode
-func (r GetPublicDailyStatusResponse) StatusCode() int {
+func (r GetPrivateUptimeResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -41015,295 +40469,7 @@ func (r GetPublicDailyStatusResponse) StatusCode() int {
 }
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetPublicDailyStatusResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetStatusPageAtomFeedResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetStatusPageAtomFeedResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetStatusPageAtomFeedResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r GetStatusPageAtomFeedResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetStatusPageAtomFeedResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetStatusPageAtomFeedResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetStatusPageAtomFeedResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetPublicIncidentsResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPublicIncidentsResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetPublicIncidentsResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r GetPublicIncidentsResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetPublicIncidentsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetPublicIncidentsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetPublicIncidentsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DownloadPublicReportResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r DownloadPublicReportResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r DownloadPublicReportResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r DownloadPublicReportResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r DownloadPublicReportResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DownloadPublicReportResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DownloadPublicReportResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type SubscribeToStatusPageResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r SubscribeToStatusPageResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r SubscribeToStatusPageResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r SubscribeToStatusPageResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r SubscribeToStatusPageResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r SubscribeToStatusPageResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r SubscribeToStatusPageResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UnsubscribeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r UnsubscribeResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r UnsubscribeResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r UnsubscribeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r UnsubscribeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UnsubscribeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UnsubscribeResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetPublicUptimeResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
-	// JSON422 the response for an HTTP 422 `application/json` response
-	JSON422 *HTTPValidationError
-}
-
-// GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r GetPublicUptimeResponse) GetJSON200() *interface{} {
-	return r.JSON200
-}
-
-// GetJSON422 returns the response for an HTTP 422 `application/json` response
-func (r GetPublicUptimeResponse) GetJSON422() *HTTPValidationError {
-	return r.JSON422
-}
-
-// GetBody returns the raw response body bytes
-func (r GetPublicUptimeResponse) GetBody() []byte {
-	return r.Body
-}
-
-// Status returns HTTPResponse.Status
-func (r GetPublicUptimeResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetPublicUptimeResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetPublicUptimeResponse) ContentType() string {
+func (r GetPrivateUptimeResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -41454,6 +40620,623 @@ func (r UpdateStatusPageResponse) ContentType() string {
 	return ""
 }
 
+type ListChatSubscribersResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *ChatSubscribersOut
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListChatSubscribersResponse) GetJSON200() *ChatSubscribersOut {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListChatSubscribersResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListChatSubscribersResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListChatSubscribersResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListChatSubscribersResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListChatSubscribersResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveChatSubscriberResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RemoveChatSubscriberResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveChatSubscriberResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveChatSubscriberResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveChatSubscriberResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveChatSubscriberResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateGroupResponse) GetJSON201() *interface{} {
+	return r.JSON201
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateGroupResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateGroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReorderGroupsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReorderGroupsResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReorderGroupsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ReorderGroupsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReorderGroupsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReorderGroupsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReorderGroupsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteGroupResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteGroupResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteGroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EditGroupResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EditGroupResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EditGroupResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r EditGroupResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EditGroupResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EditGroupResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EditGroupResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListComponentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListComponentsResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListComponentsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListComponentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListComponentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListComponentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListComponentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateComponentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateComponentResponse) GetJSON201() *interface{} {
+	return r.JSON201
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateComponentResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateComponentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateComponentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateComponentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateComponentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AdoptChecksResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AdoptChecksResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AdoptChecksResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AdoptChecksResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AdoptChecksResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AdoptChecksResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AdoptChecksResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAgentSourcesResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAgentSourcesResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListAgentSourcesResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAgentSourcesResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAgentSourcesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAgentSourcesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAgentSourcesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ReorderComponentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ReorderComponentsResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ReorderComponentsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ReorderComponentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ReorderComponentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ReorderComponentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ReorderComponentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteComponentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteComponentResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteComponentResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteComponentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteComponentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteComponentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteComponentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EditComponentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EditComponentResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EditComponentResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r EditComponentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EditComponentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EditComponentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EditComponentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetDomainStatusResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -41496,6 +41279,520 @@ func (r GetDomainStatusResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetDomainStatusResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListStatusPageIncidentsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListStatusPageIncidentsResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListStatusPageIncidentsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListStatusPageIncidentsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListStatusPageIncidentsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListStatusPageIncidentsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListStatusPageIncidentsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateStatusPageIncidentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateStatusPageIncidentResponse) GetJSON201() *interface{} {
+	return r.JSON201
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateStatusPageIncidentResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateStatusPageIncidentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateStatusPageIncidentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateStatusPageIncidentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateStatusPageIncidentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteStatusPageIncidentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteStatusPageIncidentResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteStatusPageIncidentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteStatusPageIncidentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteStatusPageIncidentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteStatusPageIncidentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EditStatusPageIncidentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EditStatusPageIncidentResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EditStatusPageIncidentResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r EditStatusPageIncidentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EditStatusPageIncidentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EditStatusPageIncidentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EditStatusPageIncidentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type AddStatusPageIncidentUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r AddStatusPageIncidentUpdateResponse) GetJSON201() *interface{} {
+	return r.JSON201
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AddStatusPageIncidentUpdateResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AddStatusPageIncidentUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddStatusPageIncidentUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddStatusPageIncidentUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddStatusPageIncidentUpdateResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListPageMaintenanceResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListPageMaintenanceResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListPageMaintenanceResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListPageMaintenanceResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPageMaintenanceResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPageMaintenanceResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPageMaintenanceResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateAnnouncementResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r CreateAnnouncementResponse) GetJSON201() *interface{} {
+	return r.JSON201
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateAnnouncementResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateAnnouncementResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAnnouncementResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAnnouncementResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAnnouncementResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAnnouncementsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListAnnouncementsResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListAnnouncementsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListAnnouncementsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAnnouncementsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAnnouncementsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAnnouncementsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAnnouncementResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteAnnouncementResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteAnnouncementResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAnnouncementResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAnnouncementResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAnnouncementResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type EditAnnouncementResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r EditAnnouncementResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r EditAnnouncementResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r EditAnnouncementResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r EditAnnouncementResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EditAnnouncementResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r EditAnnouncementResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PostUpdateResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON201 the response for an HTTP 201 `application/json` response
+	JSON201 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON201 returns the response for an HTTP 201 `application/json` response
+func (r PostUpdateResponse) GetJSON201() *interface{} {
+	return r.JSON201
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PostUpdateResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r PostUpdateResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PostUpdateResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PostUpdateResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PostUpdateResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -41548,19 +41845,6 @@ func (r VerifyCustomDomainResponse) ContentType() string {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
 	return ""
-}
-
-// HomeWithResponse Home
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET / (the `Home` operationId).
-func (c *ClientWithResponses) HomeWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*HomeResponse, error) {
-	rsp, err := c.Home(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseHomeResponse(rsp)
 }
 
 // CreateChangeEventWithBodyWithResponse Create Change Event
@@ -41632,6 +41916,36 @@ func (c *ClientWithResponses) CreateNewCheckWithResponse(ctx context.Context, bo
 		return nil, err
 	}
 	return ParseCreateNewCheckResponse(rsp)
+}
+
+// BulkCheckActionWithBodyWithResponse Apply one action to many checks
+//
+// Pause, resume, delete or move checks to another project. Each check goes through the same permission and plan checks as the single-check endpoints; failures are reported per check.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/checks/bulk (the `BulkCheckAction` operationId).
+func (c *ClientWithResponses) BulkCheckActionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*BulkCheckActionResponse, error) {
+	rsp, err := c.BulkCheckActionWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBulkCheckActionResponse(rsp)
+}
+
+// BulkCheckActionWithResponse Apply one action to many checks
+//
+// Pause, resume, delete or move checks to another project. Each check goes through the same permission and plan checks as the single-check endpoints; failures are reported per check.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/checks/bulk (the `BulkCheckAction` operationId).
+func (c *ClientWithResponses) BulkCheckActionWithResponse(ctx context.Context, body BulkCheckActionJSONRequestBody, reqEditors ...RequestEditorFn) (*BulkCheckActionResponse, error) {
+	rsp, err := c.BulkCheckAction(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseBulkCheckActionResponse(rsp)
 }
 
 // GetSloSummaryWithResponse SLO summary for all user-accessible checks
@@ -41707,6 +42021,21 @@ func (c *ClientWithResponses) UpdateCheckWithResponse(ctx context.Context, check
 		return nil, err
 	}
 	return ParseUpdateCheckResponse(rsp)
+}
+
+// GetCheckAgentEventsWithResponse Get private agent liveness events
+//
+// When a private agent of the check stopped reporting and when it reported again, newest first, within the period (24h, 7d, 30d, 90d). Not status transitions: uptime and SLA ignore them.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/checks/{check_id}/agent-events (the `GetCheckAgentEvents` operationId).
+func (c *ClientWithResponses) GetCheckAgentEventsWithResponse(ctx context.Context, checkId int, params *GetCheckAgentEventsParams, reqEditors ...RequestEditorFn) (*GetCheckAgentEventsResponse, error) {
+	rsp, err := c.GetCheckAgentEvents(ctx, checkId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCheckAgentEventsResponse(rsp)
 }
 
 // GetCheckChannelsWithResponse Get notification channels assigned to check
@@ -42007,6 +42336,19 @@ func (c *ClientWithResponses) GetGeoHistogramWithResponse(ctx context.Context, c
 	return ParseGetGeoHistogramResponse(rsp)
 }
 
+// GetCheckHeatmapWithResponse Hourly p95 and failures for the last 28 days
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/checks/{check_id}/heatmap (the `GetCheckHeatmap` operationId).
+func (c *ClientWithResponses) GetCheckHeatmapWithResponse(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*GetCheckHeatmapResponse, error) {
+	rsp, err := c.GetCheckHeatmap(ctx, checkId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCheckHeatmapResponse(rsp)
+}
+
 // GetCheckIncidentsWithResponse Get check incidents
 //
 // Retrieves downtime incidents with duration for a specific check.
@@ -42132,6 +42474,19 @@ func (c *ClientWithResponses) GetCheckPagespeedHistoryWithResponse(ctx context.C
 		return nil, err
 	}
 	return ParseGetCheckPagespeedHistoryResponse(rsp)
+}
+
+// GetPingSourceWithResponse Where the last heartbeat ping came from
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/checks/{check_id}/ping-source (the `GetPingSource` operationId).
+func (c *ClientWithResponses) GetPingSourceWithResponse(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*GetPingSourceResponse, error) {
+	rsp, err := c.GetPingSource(ctx, checkId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPingSourceResponse(rsp)
 }
 
 // GetCheckPreferencesWithResponse Get user preferences for check display
@@ -42269,19 +42624,17 @@ func (c *ClientWithResponses) UpdateCheckProviderDependencyWithResponse(ctx cont
 	return ParseUpdateCheckProviderDependencyResponse(rsp)
 }
 
-// RotateCheckUuidWithResponse Rotate check ping UUID
-//
-// Generates a new UUID for the check's ping URL. Old ping URLs will stop working immediately.
+// GetRegionPercentilesWithResponse p50/p95/p99 response time per geo location
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with POST /api/checks/{check_id}/rotate-uuid (the `RotateCheckUuid` operationId).
-func (c *ClientWithResponses) RotateCheckUuidWithResponse(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*RotateCheckUuidResponse, error) {
-	rsp, err := c.RotateCheckUuid(ctx, checkId, reqEditors...)
+// Corresponds with GET /api/checks/{check_id}/region-percentiles (the `GetRegionPercentiles` operationId).
+func (c *ClientWithResponses) GetRegionPercentilesWithResponse(ctx context.Context, checkId int, params *GetRegionPercentilesParams, reqEditors ...RequestEditorFn) (*GetRegionPercentilesResponse, error) {
+	rsp, err := c.GetRegionPercentiles(ctx, checkId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseRotateCheckUuidResponse(rsp)
+	return ParseGetRegionPercentilesResponse(rsp)
 }
 
 // RunCheckNowWithResponse Run a check immediately
@@ -42466,7 +42819,7 @@ func (c *ClientWithResponses) GetCheckStatsWithResponse(ctx context.Context, che
 
 // SendTestAlertWithBodyWithResponse Send test alert notification
 //
-// Send a test notification to verify alert templates (for admins/testing).
+// Send a test alert through every active channel of the check, formatted like a real one.
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42481,7 +42834,7 @@ func (c *ClientWithResponses) SendTestAlertWithBodyWithResponse(ctx context.Cont
 
 // SendTestAlertWithResponse Send test alert notification
 //
-// Send a test notification to verify alert templates (for admins/testing).
+// Send a test alert through every active channel of the check, formatted like a real one.
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -42595,35 +42948,6 @@ func (c *ClientWithResponses) ListIncidentsWithResponse(ctx context.Context, par
 	return ParseListIncidentsResponse(rsp)
 }
 
-// AcknowledgeIncidentPageWithResponse Acknowledge incident via notification link (confirmation page)
-//
-// Render a confirmation page for public ACK links without performing the ACK on GET.
-// Prevents auto-ACK by link previewers and scanners.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/incidents/ack/{token} (the `AcknowledgeIncidentPage` operationId).
-func (c *ClientWithResponses) AcknowledgeIncidentPageWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*AcknowledgeIncidentPageResponse, error) {
-	rsp, err := c.AcknowledgeIncidentPage(ctx, token, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAcknowledgeIncidentPageResponse(rsp)
-}
-
-// AcknowledgeIncidentByTokenWithResponse Acknowledge incident via notification link (POST)
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/incidents/ack/{token} (the `AcknowledgeIncidentByToken` operationId).
-func (c *ClientWithResponses) AcknowledgeIncidentByTokenWithResponse(ctx context.Context, token string, reqEditors ...RequestEditorFn) (*AcknowledgeIncidentByTokenResponse, error) {
-	rsp, err := c.AcknowledgeIncidentByToken(ctx, token, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAcknowledgeIncidentByTokenResponse(rsp)
-}
-
 // GetLifecycleCatalogueWithResponse Distinct lifecycle resources seen in events
 //
 // Powers watch-creation suggestions in the UI/IaC providers.
@@ -42652,6 +42976,19 @@ func (c *ClientWithResponses) ListLifecycleEventsWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseListLifecycleEventsResponse(rsp)
+}
+
+// ListLifecycleSourcesWithResponse Health of each AI lifecycle source
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/lifecycle/sources (the `ListLifecycleSources` operationId).
+func (c *ClientWithResponses) ListLifecycleSourcesWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListLifecycleSourcesResponse, error) {
+	rsp, err := c.ListLifecycleSources(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListLifecycleSourcesResponse(rsp)
 }
 
 // ListMaintenanceWindowsWithResponse List maintenance windows
@@ -42789,21 +43126,6 @@ func (c *ClientWithResponses) UpdateMaintenanceWindowWithResponse(ctx context.Co
 	return ParseUpdateMaintenanceWindowResponse(rsp)
 }
 
-// GetMetricsByKeyWithResponse Metrics scrape endpoint (key-in-URL auth)
-//
-// Returns metrics for all active checks in the project. Authenticated via metrics key in URL. Supports Prometheus text (?format=prometheus, default) and OTLP JSON (?format=otlp).
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/metrics/{metrics_key} (the `GetMetricsByKey` operationId).
-func (c *ClientWithResponses) GetMetricsByKeyWithResponse(ctx context.Context, metricsKey string, params *GetMetricsByKeyParams, reqEditors ...RequestEditorFn) (*GetMetricsByKeyResponse, error) {
-	rsp, err := c.GetMetricsByKey(ctx, metricsKey, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetMetricsByKeyResponse(rsp)
-}
-
 // ListChannelsWithResponse List Channels
 //
 // List notification channels accessible by the current user.
@@ -42857,36 +43179,6 @@ func (c *ClientWithResponses) CreateChannelWithResponse(ctx context.Context, bod
 		return nil, err
 	}
 	return ParseCreateChannelResponse(rsp)
-}
-
-// TestSmtpConnectionWithBodyWithResponse Test Smtp Connection
-//
-// Test SMTP connection with provided configuration (without saving the channel).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/notification-channels/test-smtp (the `TestSmtpConnection` operationId).
-func (c *ClientWithResponses) TestSmtpConnectionWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TestSmtpConnectionResponse, error) {
-	rsp, err := c.TestSmtpConnectionWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseTestSmtpConnectionResponse(rsp)
-}
-
-// TestSmtpConnectionWithResponse Test Smtp Connection
-//
-// Test SMTP connection with provided configuration (without saving the channel).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/notification-channels/test-smtp (the `TestSmtpConnection` operationId).
-func (c *ClientWithResponses) TestSmtpConnectionWithResponse(ctx context.Context, body TestSmtpConnectionJSONRequestBody, reqEditors ...RequestEditorFn) (*TestSmtpConnectionResponse, error) {
-	rsp, err := c.TestSmtpConnection(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseTestSmtpConnectionResponse(rsp)
 }
 
 // DeleteChannelWithResponse Delete Channel
@@ -42947,21 +43239,6 @@ func (c *ClientWithResponses) UpdateChannelWithResponse(ctx context.Context, cha
 		return nil, err
 	}
 	return ParseUpdateChannelResponse(rsp)
-}
-
-// RotateWebhookSecretWithResponse Rotate Webhook Secret
-//
-// Rotate the webhook signing secret. Returns the new secret (shown only once).
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/notification-channels/{channel_id}/rotate-secret (the `RotateWebhookSecret` operationId).
-func (c *ClientWithResponses) RotateWebhookSecretWithResponse(ctx context.Context, channelId int, reqEditors ...RequestEditorFn) (*RotateWebhookSecretResponse, error) {
-	rsp, err := c.RotateWebhookSecret(ctx, channelId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRotateWebhookSecretResponse(rsp)
 }
 
 // TestChannelWithResponse Test Channel
@@ -43039,21 +43316,6 @@ func (c *ClientWithResponses) GetOrganizationBySlugWithResponse(ctx context.Cont
 		return nil, err
 	}
 	return ParseGetOrganizationBySlugResponse(rsp)
-}
-
-// AcceptInvitationByTokenWithResponse Accept Invitation By Token
-//
-// Accept an organization invitation using only the token (no org_id required).
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/invitations/accept-by-token (the `AcceptInvitationByToken` operationId).
-func (c *ClientWithResponses) AcceptInvitationByTokenWithResponse(ctx context.Context, params *AcceptInvitationByTokenParams, reqEditors ...RequestEditorFn) (*AcceptInvitationByTokenResponse, error) {
-	rsp, err := c.AcceptInvitationByToken(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAcceptInvitationByTokenResponse(rsp)
 }
 
 // ListAvailablePlansWithResponse List Available Plans
@@ -43418,6 +43680,8 @@ func (c *ClientWithResponses) AcceptCoverRequestWithResponse(ctx context.Context
 
 // DeclineCoverRequestWithResponse Decline Cover Request
 //
+// The requester withdraws the request; anyone else only says they cannot take it.
+//
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/organizations/{org_id}/cover-requests/{cr_id}/decline (the `DeclineCoverRequest` operationId).
@@ -43624,51 +43888,6 @@ func (c *ClientWithResponses) UpdatePolicyWithResponse(ctx context.Context, orgI
 		return nil, err
 	}
 	return ParseUpdatePolicyResponse(rsp)
-}
-
-// ExportOrganizationConfigWithResponse Export Organization Config
-//
-// Export organization configuration as JSON. Requires ADMIN role.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/organizations/{org_id}/export (the `ExportOrganizationConfig` operationId).
-func (c *ClientWithResponses) ExportOrganizationConfigWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*ExportOrganizationConfigResponse, error) {
-	rsp, err := c.ExportOrganizationConfig(ctx, orgId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseExportOrganizationConfigResponse(rsp)
-}
-
-// ImportOrganizationConfigWithBodyWithResponse Import Organization Config
-//
-// Import organization configuration from JSON. Requires ADMIN role. Creates new resources only.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/import (the `ImportOrganizationConfig` operationId).
-func (c *ClientWithResponses) ImportOrganizationConfigWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ImportOrganizationConfigResponse, error) {
-	rsp, err := c.ImportOrganizationConfigWithBody(ctx, orgId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseImportOrganizationConfigResponse(rsp)
-}
-
-// ImportOrganizationConfigWithResponse Import Organization Config
-//
-// Import organization configuration from JSON. Requires ADMIN role. Creates new resources only.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/import (the `ImportOrganizationConfig` operationId).
-func (c *ClientWithResponses) ImportOrganizationConfigWithResponse(ctx context.Context, orgId int, body ImportOrganizationConfigJSONRequestBody, reqEditors ...RequestEditorFn) (*ImportOrganizationConfigResponse, error) {
-	rsp, err := c.ImportOrganizationConfig(ctx, orgId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseImportOrganizationConfigResponse(rsp)
 }
 
 // CategorizeIncidentWithBodyWithResponse Categorize Incident
@@ -43929,6 +44148,44 @@ func (c *ClientWithResponses) RevokeIntegrationKeyWithResponse(ctx context.Conte
 	return ParseRevokeIntegrationKeyResponse(rsp)
 }
 
+// UpdateIntegrationKeyWithBodyWithResponse Update Integration Key
+//
+// Change how long an alert from this key may go unrenewed before expiring.
+//
+// Per key rather than global because a sender's repeat_interval is a property
+// of that sender: a Prometheus repeating every 4h and a script that fires once
+// cannot share one timeout.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/organizations/{org_id}/integration-keys/{key_id} (the `UpdateIntegrationKey` operationId).
+func (c *ClientWithResponses) UpdateIntegrationKeyWithBodyWithResponse(ctx context.Context, orgId int, keyId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateIntegrationKeyResponse, error) {
+	rsp, err := c.UpdateIntegrationKeyWithBody(ctx, orgId, keyId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateIntegrationKeyResponse(rsp)
+}
+
+// UpdateIntegrationKeyWithResponse Update Integration Key
+//
+// Change how long an alert from this key may go unrenewed before expiring.
+//
+// Per key rather than global because a sender's repeat_interval is a property
+// of that sender: a Prometheus repeating every 4h and a script that fires once
+// cannot share one timeout.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/organizations/{org_id}/integration-keys/{key_id} (the `UpdateIntegrationKey` operationId).
+func (c *ClientWithResponses) UpdateIntegrationKeyWithResponse(ctx context.Context, orgId int, keyId int, body UpdateIntegrationKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateIntegrationKeyResponse, error) {
+	rsp, err := c.UpdateIntegrationKey(ctx, orgId, keyId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateIntegrationKeyResponse(rsp)
+}
+
 // ListLifecycleWatchesWithResponse List org lifecycle watches
 //
 // Returns a wrapper object for the known response body format(s).
@@ -44009,66 +44266,6 @@ func (c *ClientWithResponses) ListMembersWithResponse(ctx context.Context, orgId
 		return nil, err
 	}
 	return ParseListMembersResponse(rsp)
-}
-
-// InviteMemberWithBodyWithResponse Invite Member
-//
-// Invite a new member to the organization.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/members (the `InviteMember` operationId).
-func (c *ClientWithResponses) InviteMemberWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*InviteMemberResponse, error) {
-	rsp, err := c.InviteMemberWithBody(ctx, orgId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseInviteMemberResponse(rsp)
-}
-
-// InviteMemberWithResponse Invite Member
-//
-// Invite a new member to the organization.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/members (the `InviteMember` operationId).
-func (c *ClientWithResponses) InviteMemberWithResponse(ctx context.Context, orgId int, body InviteMemberJSONRequestBody, reqEditors ...RequestEditorFn) (*InviteMemberResponse, error) {
-	rsp, err := c.InviteMember(ctx, orgId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseInviteMemberResponse(rsp)
-}
-
-// AcceptInvitationWithBodyWithResponse Accept Invitation
-//
-// Accept an organization invitation.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/members/accept (the `AcceptInvitation` operationId).
-func (c *ClientWithResponses) AcceptInvitationWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AcceptInvitationResponse, error) {
-	rsp, err := c.AcceptInvitationWithBody(ctx, orgId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAcceptInvitationResponse(rsp)
-}
-
-// AcceptInvitationWithResponse Accept Invitation
-//
-// Accept an organization invitation.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/members/accept (the `AcceptInvitation` operationId).
-func (c *ClientWithResponses) AcceptInvitationWithResponse(ctx context.Context, orgId int, body AcceptInvitationJSONRequestBody, reqEditors ...RequestEditorFn) (*AcceptInvitationResponse, error) {
-	rsp, err := c.AcceptInvitation(ctx, orgId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseAcceptInvitationResponse(rsp)
 }
 
 // RemoveMemberWithResponse Remove Member
@@ -44434,7 +44631,7 @@ func (c *ClientWithResponses) GetScheduleTimelineWithResponse(ctx context.Contex
 
 // MarkUnavailableWithResponse Mark Unavailable
 //
-// Mark current user as unavailable — auto-assigns next rotation participant.
+// Hand the caller's current shift to the next participant, until the shift ends (max 24h).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -44748,36 +44945,6 @@ func (c *ClientWithResponses) ExportPostmortemWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseExportPostmortemResponse(rsp)
-}
-
-// ToggleShareWithBodyWithResponse Toggle Share
-//
-// Toggle public sharing for a postmortem. Optionally set expiry.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/share (the `ToggleShare` operationId).
-func (c *ClientWithResponses) ToggleShareWithBodyWithResponse(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ToggleShareResponse, error) {
-	rsp, err := c.ToggleShareWithBody(ctx, orgId, pmId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseToggleShareResponse(rsp)
-}
-
-// ToggleShareWithResponse Toggle Share
-//
-// Toggle public sharing for a postmortem. Optionally set expiry.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/share (the `ToggleShare` operationId).
-func (c *ClientWithResponses) ToggleShareWithResponse(ctx context.Context, orgId int, pmId int, body ToggleShareJSONRequestBody, reqEditors ...RequestEditorFn) (*ToggleShareResponse, error) {
-	rsp, err := c.ToggleShare(ctx, orgId, pmId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseToggleShareResponse(rsp)
 }
 
 // ListOrganizationProjectsWithResponse List Organization Projects
@@ -45182,7 +45349,7 @@ func (c *ClientWithResponses) GetOrganizationSettingsWithResponse(ctx context.Co
 
 // UpdateOrganizationSettingsWithBodyWithResponse Update Organization Settings
 //
-// Update organization settings. Requires ADMIN access.
+// Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 //
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45197,7 +45364,7 @@ func (c *ClientWithResponses) UpdateOrganizationSettingsWithBodyWithResponse(ctx
 
 // UpdateOrganizationSettingsWithResponse Update Organization Settings
 //
-// Update organization settings. Requires ADMIN access.
+// Update organization settings. Requires ADMIN access (OWNER to change SSO policies).
 //
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
@@ -45418,72 +45585,6 @@ func (c *ClientWithResponses) AssignTeamResourcesWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseAssignTeamResourcesResponse(rsp)
-}
-
-// ListOrganizationTokensWithResponse List Organization Tokens
-//
-// List all Personal Access Tokens for an organization.
-// Requires ADMIN access.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/organizations/{org_id}/tokens (the `ListOrganizationTokens` operationId).
-func (c *ClientWithResponses) ListOrganizationTokensWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*ListOrganizationTokensResponse, error) {
-	rsp, err := c.ListOrganizationTokens(ctx, orgId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListOrganizationTokensResponse(rsp)
-}
-
-// CreateOrganizationTokenWithBodyWithResponse Create Organization Token
-//
-// Create a new Personal Access Token for an organization.
-// Requires ADMIN access.
-// The token is returned ONLY ONCE at creation time.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/tokens (the `CreateOrganizationToken` operationId).
-func (c *ClientWithResponses) CreateOrganizationTokenWithBodyWithResponse(ctx context.Context, orgId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateOrganizationTokenResponse, error) {
-	rsp, err := c.CreateOrganizationTokenWithBody(ctx, orgId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOrganizationTokenResponse(rsp)
-}
-
-// CreateOrganizationTokenWithResponse Create Organization Token
-//
-// Create a new Personal Access Token for an organization.
-// Requires ADMIN access.
-// The token is returned ONLY ONCE at creation time.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/organizations/{org_id}/tokens (the `CreateOrganizationToken` operationId).
-func (c *ClientWithResponses) CreateOrganizationTokenWithResponse(ctx context.Context, orgId int, body CreateOrganizationTokenJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateOrganizationTokenResponse, error) {
-	rsp, err := c.CreateOrganizationToken(ctx, orgId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateOrganizationTokenResponse(rsp)
-}
-
-// DeleteOrganizationTokenWithResponse Delete Organization Token
-//
-// Delete (revoke) a Personal Access Token for an organization.
-// Requires ADMIN access.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/organizations/{org_id}/tokens/{token_id} (the `DeleteOrganizationToken` operationId).
-func (c *ClientWithResponses) DeleteOrganizationTokenWithResponse(ctx context.Context, orgId int, tokenId int, reqEditors ...RequestEditorFn) (*DeleteOrganizationTokenResponse, error) {
-	rsp, err := c.DeleteOrganizationToken(ctx, orgId, tokenId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteOrganizationTokenResponse(rsp)
 }
 
 // GetOrganizationUsageWithResponse Get Organization Usage
@@ -45776,32 +45877,19 @@ func (c *ClientWithResponses) UnfurlLinkWithResponse(ctx context.Context, orgId 
 
 // TestWarroomBotWithResponse Test Warroom Bot
 //
-// Test war room bot configuration by creating and deleting a test channel.
+// Test the saved war-room credentials with read-only calls; nothing is created on the platform.
+//
+// Tests `provider` when given, otherwise the org's default channel AND call providers.
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/organizations/{org_id}/warroom-bot-test (the `TestWarroomBot` operationId).
-func (c *ClientWithResponses) TestWarroomBotWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*TestWarroomBotResponse, error) {
-	rsp, err := c.TestWarroomBot(ctx, orgId, reqEditors...)
+func (c *ClientWithResponses) TestWarroomBotWithResponse(ctx context.Context, orgId int, params *TestWarroomBotParams, reqEditors ...RequestEditorFn) (*TestWarroomBotResponse, error) {
+	rsp, err := c.TestWarroomBot(ctx, orgId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseTestWarroomBotResponse(rsp)
-}
-
-// GetPublicPostmortemWithResponse Get Public Postmortem
-//
-// View a publicly shared postmortem (no auth required).
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/postmortems/public/{share_token} (the `GetPublicPostmortem` operationId).
-func (c *ClientWithResponses) GetPublicPostmortemWithResponse(ctx context.Context, shareToken string, reqEditors ...RequestEditorFn) (*GetPublicPostmortemResponse, error) {
-	rsp, err := c.GetPublicPostmortem(ctx, shareToken, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetPublicPostmortemResponse(rsp)
 }
 
 // GetProfileWithResponse Get current user profile
@@ -46018,111 +46106,6 @@ func (c *ClientWithResponses) ReplaceNotificationRulesWithResponse(ctx context.C
 	return ParseReplaceNotificationRulesResponse(rsp)
 }
 
-// UpdatePasswordWithBodyWithResponse Change user password
-//
-// Allows the currently authenticated user to change their password. Requires the old password for verification.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/profile/password (the `UpdatePassword` operationId).
-func (c *ClientWithResponses) UpdatePasswordWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdatePasswordResponse, error) {
-	rsp, err := c.UpdatePasswordWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdatePasswordResponse(rsp)
-}
-
-// UpdatePasswordWithResponse Change user password
-//
-// Allows the currently authenticated user to change their password. Requires the old password for verification.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with PUT /api/profile/password (the `UpdatePassword` operationId).
-func (c *ClientWithResponses) UpdatePasswordWithResponse(ctx context.Context, body UpdatePasswordJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePasswordResponse, error) {
-	rsp, err := c.UpdatePassword(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdatePasswordResponse(rsp)
-}
-
-// ListMetricsKeysWithResponse List metrics keys
-//
-// List all metrics keys for a project. Requires ADMIN access.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/projects/{project_id}/metrics-keys (the `ListMetricsKeys` operationId).
-func (c *ClientWithResponses) ListMetricsKeysWithResponse(ctx context.Context, projectId int, reqEditors ...RequestEditorFn) (*ListMetricsKeysResponse, error) {
-	rsp, err := c.ListMetricsKeys(ctx, projectId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListMetricsKeysResponse(rsp)
-}
-
-// CreateMetricsKeyWithBodyWithResponse Create metrics key
-//
-// Create a new metrics key for Prometheus scraping. Requires ADMIN access to the project's organization.
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/projects/{project_id}/metrics-keys (the `CreateMetricsKey` operationId).
-func (c *ClientWithResponses) CreateMetricsKeyWithBodyWithResponse(ctx context.Context, projectId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateMetricsKeyResponse, error) {
-	rsp, err := c.CreateMetricsKeyWithBody(ctx, projectId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateMetricsKeyResponse(rsp)
-}
-
-// CreateMetricsKeyWithResponse Create metrics key
-//
-// Create a new metrics key for Prometheus scraping. Requires ADMIN access to the project's organization.
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/projects/{project_id}/metrics-keys (the `CreateMetricsKey` operationId).
-func (c *ClientWithResponses) CreateMetricsKeyWithResponse(ctx context.Context, projectId int, body CreateMetricsKeyJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateMetricsKeyResponse, error) {
-	rsp, err := c.CreateMetricsKey(ctx, projectId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateMetricsKeyResponse(rsp)
-}
-
-// DeactivateMetricsKeyWithResponse Deactivate metrics key
-//
-// Deactivate a metrics key (soft delete). Requires ADMIN access.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with DELETE /api/projects/{project_id}/metrics-keys/{key_id} (the `DeactivateMetricsKey` operationId).
-func (c *ClientWithResponses) DeactivateMetricsKeyWithResponse(ctx context.Context, projectId int, keyId int, reqEditors ...RequestEditorFn) (*DeactivateMetricsKeyResponse, error) {
-	rsp, err := c.DeactivateMetricsKey(ctx, projectId, keyId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeactivateMetricsKeyResponse(rsp)
-}
-
-// RotateMetricsKeyWithResponse Rotate metrics key
-//
-// Deactivate the old key and create a new one with the same name. Requires ADMIN access.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/projects/{project_id}/metrics-keys/{key_id}/rotate (the `RotateMetricsKey` operationId).
-func (c *ClientWithResponses) RotateMetricsKeyWithResponse(ctx context.Context, projectId int, keyId int, reqEditors ...RequestEditorFn) (*RotateMetricsKeyResponse, error) {
-	rsp, err := c.RotateMetricsKey(ctx, projectId, keyId, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseRotateMetricsKeyResponse(rsp)
-}
-
 // ListReportsWithResponse List Reports
 //
 // List user's generated reports (most recent first).
@@ -46324,6 +46307,19 @@ func (c *ClientWithResponses) GetReportStatusWithResponse(ctx context.Context, r
 	return ParseGetReportStatusResponse(rsp)
 }
 
+// GetStatusGridWithResponse Worst status per time bucket for a set of checks
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status-grid (the `GetStatusGrid` operationId).
+func (c *ClientWithResponses) GetStatusGridWithResponse(ctx context.Context, params *GetStatusGridParams, reqEditors ...RequestEditorFn) (*GetStatusGridResponse, error) {
+	rsp, err := c.GetStatusGrid(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetStatusGridResponse(rsp)
+}
+
 // ListStatusPagesWithResponse List Status Pages
 //
 // List status pages filtered by organization. Uses organization_id on StatusPage model.
@@ -46369,21 +46365,6 @@ func (c *ClientWithResponses) CreateStatusPageWithResponse(ctx context.Context, 
 	return ParseCreateStatusPageResponse(rsp)
 }
 
-// GetStatusPageByDomainWithResponse Get Status Page By Domain
-//
-// Look up a public status page by custom domain (no auth required).
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/status-pages/by-domain/{domain} (the `GetStatusPageByDomain` operationId).
-func (c *ClientWithResponses) GetStatusPageByDomainWithResponse(ctx context.Context, domain string, reqEditors ...RequestEditorFn) (*GetStatusPageByDomainResponse, error) {
-	rsp, err := c.GetStatusPageByDomain(ctx, domain, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetStatusPageByDomainResponse(rsp)
-}
-
 // GetPrivateStatusPageWithResponse Get Private Status Page
 //
 // Get a private status page (authentication required, owner or org member).
@@ -46399,161 +46380,43 @@ func (c *ClientWithResponses) GetPrivateStatusPageWithResponse(ctx context.Conte
 	return ParseGetPrivateStatusPageResponse(rsp)
 }
 
-// GetPublicStatusPageWithResponse Get Public Status Page
-//
-// Get public status page by slug (no authentication required).
+// GetPrivateDailyStatusWithResponse Get Private Daily Status
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/status-pages/public/{slug} (the `GetPublicStatusPage` operationId).
-func (c *ClientWithResponses) GetPublicStatusPageWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetPublicStatusPageResponse, error) {
-	rsp, err := c.GetPublicStatusPage(ctx, slug, reqEditors...)
+// Corresponds with GET /api/status-pages/private/{slug}/daily-status (the `GetPrivateDailyStatus` operationId).
+func (c *ClientWithResponses) GetPrivateDailyStatusWithResponse(ctx context.Context, slug string, params *GetPrivateDailyStatusParams, reqEditors ...RequestEditorFn) (*GetPrivateDailyStatusResponse, error) {
+	rsp, err := c.GetPrivateDailyStatus(ctx, slug, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetPublicStatusPageResponse(rsp)
+	return ParseGetPrivateDailyStatusResponse(rsp)
 }
 
-// ConfirmSubscriptionWithResponse Confirm Subscription
-//
-// Confirm email subscription via token link.
+// GetPrivateIncidentsWithResponse Get Private Incidents
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/status-pages/public/{slug}/confirm/{token} (the `ConfirmSubscription` operationId).
-func (c *ClientWithResponses) ConfirmSubscriptionWithResponse(ctx context.Context, slug string, token string, reqEditors ...RequestEditorFn) (*ConfirmSubscriptionResponse, error) {
-	rsp, err := c.ConfirmSubscription(ctx, slug, token, reqEditors...)
+// Corresponds with GET /api/status-pages/private/{slug}/incidents (the `GetPrivateIncidents` operationId).
+func (c *ClientWithResponses) GetPrivateIncidentsWithResponse(ctx context.Context, slug string, params *GetPrivateIncidentsParams, reqEditors ...RequestEditorFn) (*GetPrivateIncidentsResponse, error) {
+	rsp, err := c.GetPrivateIncidents(ctx, slug, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseConfirmSubscriptionResponse(rsp)
+	return ParseGetPrivateIncidentsResponse(rsp)
 }
 
-// GetPublicDailyStatusWithResponse Get Public Daily Status
-//
-// Per-day worst status for each check on the page (no auth). Cached 5 min.
-//
-// Feeds the clickable 90-day bars on the public status page (K12).
+// GetPrivateUptimeWithResponse Get Private Uptime
 //
 // Returns a wrapper object for the known response body format(s).
 //
-// Corresponds with GET /api/status-pages/public/{slug}/daily-status (the `GetPublicDailyStatus` operationId).
-func (c *ClientWithResponses) GetPublicDailyStatusWithResponse(ctx context.Context, slug string, params *GetPublicDailyStatusParams, reqEditors ...RequestEditorFn) (*GetPublicDailyStatusResponse, error) {
-	rsp, err := c.GetPublicDailyStatus(ctx, slug, params, reqEditors...)
+// Corresponds with GET /api/status-pages/private/{slug}/uptime (the `GetPrivateUptime` operationId).
+func (c *ClientWithResponses) GetPrivateUptimeWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetPrivateUptimeResponse, error) {
+	rsp, err := c.GetPrivateUptime(ctx, slug, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
-	return ParseGetPublicDailyStatusResponse(rsp)
-}
-
-// GetStatusPageAtomFeedWithResponse Get Status Page Atom Feed
-//
-// Atom feed for status page incidents (no auth). Subscribe in any RSS reader.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/status-pages/public/{slug}/feed.atom (the `GetStatusPageAtomFeed` operationId).
-func (c *ClientWithResponses) GetStatusPageAtomFeedWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetStatusPageAtomFeedResponse, error) {
-	rsp, err := c.GetStatusPageAtomFeed(ctx, slug, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetStatusPageAtomFeedResponse(rsp)
-}
-
-// GetPublicIncidentsWithResponse Get Public Incidents
-//
-// Recent incidents for a public status page (no auth).
-//
-// With `?day=YYYY-MM-DD`, returns that one day instead of the rolling window. The 90-day bars are
-// clickable for all 90 days, but the rolling feed's transition cap only reaches back ~17 days on a
-// busy page, so the older bars had no card to scroll to and the click died silently. A day is
-// bounded by nature, so it can be answered in full.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/status-pages/public/{slug}/incidents (the `GetPublicIncidents` operationId).
-func (c *ClientWithResponses) GetPublicIncidentsWithResponse(ctx context.Context, slug string, params *GetPublicIncidentsParams, reqEditors ...RequestEditorFn) (*GetPublicIncidentsResponse, error) {
-	rsp, err := c.GetPublicIncidents(ctx, slug, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetPublicIncidentsResponse(rsp)
-}
-
-// DownloadPublicReportWithResponse Download Public Report
-//
-// Download a public status page report (CSV or JSON only).
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/status-pages/public/{slug}/report (the `DownloadPublicReport` operationId).
-func (c *ClientWithResponses) DownloadPublicReportWithResponse(ctx context.Context, slug string, params *DownloadPublicReportParams, reqEditors ...RequestEditorFn) (*DownloadPublicReportResponse, error) {
-	rsp, err := c.DownloadPublicReport(ctx, slug, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDownloadPublicReportResponse(rsp)
-}
-
-// SubscribeToStatusPageWithBodyWithResponse Subscribe To Status Page
-//
-// Subscribe to email notifications for a status page (no auth).
-//
-// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/status-pages/public/{slug}/subscribe (the `SubscribeToStatusPage` operationId).
-func (c *ClientWithResponses) SubscribeToStatusPageWithBodyWithResponse(ctx context.Context, slug string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SubscribeToStatusPageResponse, error) {
-	rsp, err := c.SubscribeToStatusPageWithBody(ctx, slug, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSubscribeToStatusPageResponse(rsp)
-}
-
-// SubscribeToStatusPageWithResponse Subscribe To Status Page
-//
-// Subscribe to email notifications for a status page (no auth).
-//
-// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
-//
-// Corresponds with POST /api/status-pages/public/{slug}/subscribe (the `SubscribeToStatusPage` operationId).
-func (c *ClientWithResponses) SubscribeToStatusPageWithResponse(ctx context.Context, slug string, body SubscribeToStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*SubscribeToStatusPageResponse, error) {
-	rsp, err := c.SubscribeToStatusPage(ctx, slug, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseSubscribeToStatusPageResponse(rsp)
-}
-
-// UnsubscribeWithResponse Unsubscribe
-//
-// Unsubscribe from status page notifications via token link.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/status-pages/public/{slug}/unsubscribe/{token} (the `Unsubscribe` operationId).
-func (c *ClientWithResponses) UnsubscribeWithResponse(ctx context.Context, slug string, token string, reqEditors ...RequestEditorFn) (*UnsubscribeResponse, error) {
-	rsp, err := c.Unsubscribe(ctx, slug, token, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUnsubscribeResponse(rsp)
-}
-
-// GetPublicUptimeWithResponse Get Public Uptime
-//
-// Public uptime/SLA data for a status page (no auth). Cached 5 min.
-//
-// Returns a wrapper object for the known response body format(s).
-//
-// Corresponds with GET /api/status-pages/public/{slug}/uptime (the `GetPublicUptime` operationId).
-func (c *ClientWithResponses) GetPublicUptimeWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetPublicUptimeResponse, error) {
-	rsp, err := c.GetPublicUptime(ctx, slug, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetPublicUptimeResponse(rsp)
+	return ParseGetPrivateUptimeResponse(rsp)
 }
 
 // DeleteStatusPageWithResponse Delete Status Page
@@ -46616,60 +46479,511 @@ func (c *ClientWithResponses) UpdateStatusPageWithResponse(ctx context.Context, 
 	return ParseUpdateStatusPageResponse(rsp)
 }
 
+// ListChatSubscribersWithResponse List Chat Subscribers
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status-pages/{page_id}/chat-subscribers (the `ListChatSubscribers` operationId).
+func (c *ClientWithResponses) ListChatSubscribersWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*ListChatSubscribersResponse, error) {
+	rsp, err := c.ListChatSubscribers(ctx, pageId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListChatSubscribersResponse(rsp)
+}
+
+// RemoveChatSubscriberWithResponse Remove Chat Subscriber
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/chat-subscribers/{subscriber_id} (the `RemoveChatSubscriber` operationId).
+func (c *ClientWithResponses) RemoveChatSubscriberWithResponse(ctx context.Context, pageId int, subscriberId int, reqEditors ...RequestEditorFn) (*RemoveChatSubscriberResponse, error) {
+	rsp, err := c.RemoveChatSubscriber(ctx, pageId, subscriberId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveChatSubscriberResponse(rsp)
+}
+
+// CreateGroupWithBodyWithResponse Create Group
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/component-groups (the `CreateGroup` operationId).
+func (c *ClientWithResponses) CreateGroupWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateGroupResponse, error) {
+	rsp, err := c.CreateGroupWithBody(ctx, pageId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateGroupResponse(rsp)
+}
+
+// CreateGroupWithResponse Create Group
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/component-groups (the `CreateGroup` operationId).
+func (c *ClientWithResponses) CreateGroupWithResponse(ctx context.Context, pageId int, body CreateGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateGroupResponse, error) {
+	rsp, err := c.CreateGroup(ctx, pageId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateGroupResponse(rsp)
+}
+
+// ReorderGroupsWithBodyWithResponse Reorder Groups
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/component-groups/reorder (the `ReorderGroups` operationId).
+func (c *ClientWithResponses) ReorderGroupsWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReorderGroupsResponse, error) {
+	rsp, err := c.ReorderGroupsWithBody(ctx, pageId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReorderGroupsResponse(rsp)
+}
+
+// ReorderGroupsWithResponse Reorder Groups
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/component-groups/reorder (the `ReorderGroups` operationId).
+func (c *ClientWithResponses) ReorderGroupsWithResponse(ctx context.Context, pageId int, body ReorderGroupsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderGroupsResponse, error) {
+	rsp, err := c.ReorderGroups(ctx, pageId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReorderGroupsResponse(rsp)
+}
+
+// DeleteGroupWithResponse Delete Group
+//
+// Delete a group; its components stay, moved to the end of the ungrouped list.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/component-groups/{group_id} (the `DeleteGroup` operationId).
+func (c *ClientWithResponses) DeleteGroupWithResponse(ctx context.Context, pageId int, groupId int, reqEditors ...RequestEditorFn) (*DeleteGroupResponse, error) {
+	rsp, err := c.DeleteGroup(ctx, pageId, groupId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteGroupResponse(rsp)
+}
+
+// EditGroupWithBodyWithResponse Edit Group
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/component-groups/{group_id} (the `EditGroup` operationId).
+func (c *ClientWithResponses) EditGroupWithBodyWithResponse(ctx context.Context, pageId int, groupId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditGroupResponse, error) {
+	rsp, err := c.EditGroupWithBody(ctx, pageId, groupId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditGroupResponse(rsp)
+}
+
+// EditGroupWithResponse Edit Group
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/component-groups/{group_id} (the `EditGroup` operationId).
+func (c *ClientWithResponses) EditGroupWithResponse(ctx context.Context, pageId int, groupId int, body EditGroupJSONRequestBody, reqEditors ...RequestEditorFn) (*EditGroupResponse, error) {
+	rsp, err := c.EditGroup(ctx, pageId, groupId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditGroupResponse(rsp)
+}
+
+// ListComponentsWithResponse List Components
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status-pages/{page_id}/components (the `ListComponents` operationId).
+func (c *ClientWithResponses) ListComponentsWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*ListComponentsResponse, error) {
+	rsp, err := c.ListComponents(ctx, pageId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListComponentsResponse(rsp)
+}
+
+// CreateComponentWithBodyWithResponse Create Component
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/components (the `CreateComponent` operationId).
+func (c *ClientWithResponses) CreateComponentWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateComponentResponse, error) {
+	rsp, err := c.CreateComponentWithBody(ctx, pageId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateComponentResponse(rsp)
+}
+
+// CreateComponentWithResponse Create Component
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/components (the `CreateComponent` operationId).
+func (c *ClientWithResponses) CreateComponentWithResponse(ctx context.Context, pageId int, body CreateComponentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateComponentResponse, error) {
+	rsp, err := c.CreateComponent(ctx, pageId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateComponentResponse(rsp)
+}
+
+// AdoptChecksWithResponse Adopt Checks
+//
+// Turn the page's checks into components without changing anything else (idempotent).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/components/adopt (the `AdoptChecks` operationId).
+func (c *ClientWithResponses) AdoptChecksWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*AdoptChecksResponse, error) {
+	rsp, err := c.AdoptChecks(ctx, pageId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAdoptChecksResponse(rsp)
+}
+
+// ListAgentSourcesWithResponse List Agent Sources
+//
+// The editor's agent picker: the page org's private agents and the global monitoring regions.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status-pages/{page_id}/components/agent-sources (the `ListAgentSources` operationId).
+func (c *ClientWithResponses) ListAgentSourcesWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*ListAgentSourcesResponse, error) {
+	rsp, err := c.ListAgentSources(ctx, pageId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAgentSourcesResponse(rsp)
+}
+
+// ReorderComponentsWithBodyWithResponse Reorder Components
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/components/reorder (the `ReorderComponents` operationId).
+func (c *ClientWithResponses) ReorderComponentsWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ReorderComponentsResponse, error) {
+	rsp, err := c.ReorderComponentsWithBody(ctx, pageId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReorderComponentsResponse(rsp)
+}
+
+// ReorderComponentsWithResponse Reorder Components
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/components/reorder (the `ReorderComponents` operationId).
+func (c *ClientWithResponses) ReorderComponentsWithResponse(ctx context.Context, pageId int, body ReorderComponentsJSONRequestBody, reqEditors ...RequestEditorFn) (*ReorderComponentsResponse, error) {
+	rsp, err := c.ReorderComponents(ctx, pageId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseReorderComponentsResponse(rsp)
+}
+
+// DeleteComponentWithResponse Delete Component
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/components/{component_id} (the `DeleteComponent` operationId).
+func (c *ClientWithResponses) DeleteComponentWithResponse(ctx context.Context, pageId int, componentId int, reqEditors ...RequestEditorFn) (*DeleteComponentResponse, error) {
+	rsp, err := c.DeleteComponent(ctx, pageId, componentId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteComponentResponse(rsp)
+}
+
+// EditComponentWithBodyWithResponse Edit Component
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/components/{component_id} (the `EditComponent` operationId).
+func (c *ClientWithResponses) EditComponentWithBodyWithResponse(ctx context.Context, pageId int, componentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditComponentResponse, error) {
+	rsp, err := c.EditComponentWithBody(ctx, pageId, componentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditComponentResponse(rsp)
+}
+
+// EditComponentWithResponse Edit Component
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/components/{component_id} (the `EditComponent` operationId).
+func (c *ClientWithResponses) EditComponentWithResponse(ctx context.Context, pageId int, componentId int, body EditComponentJSONRequestBody, reqEditors ...RequestEditorFn) (*EditComponentResponse, error) {
+	rsp, err := c.EditComponent(ctx, pageId, componentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditComponentResponse(rsp)
+}
+
 // GetDomainStatusWithResponse Get Domain Status
 //
-// Get custom domain verification status and setup instructions.
+// Get custom domain verification status and setup instructions. `?check_live=1` adds
+// per-record `live` diagnostics (cached ~20 s per domain, rate-limited per user). Read-only:
+// it never promotes verification (POST verify-domain?check_live=1 and the retry task do).
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with GET /api/status-pages/{page_id}/domain-status (the `GetDomainStatus` operationId).
-func (c *ClientWithResponses) GetDomainStatusWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*GetDomainStatusResponse, error) {
-	rsp, err := c.GetDomainStatus(ctx, pageId, reqEditors...)
+func (c *ClientWithResponses) GetDomainStatusWithResponse(ctx context.Context, pageId int, params *GetDomainStatusParams, reqEditors ...RequestEditorFn) (*GetDomainStatusResponse, error) {
+	rsp, err := c.GetDomainStatus(ctx, pageId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseGetDomainStatusResponse(rsp)
 }
 
+// ListStatusPageIncidentsWithResponse List Incidents
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status-pages/{page_id}/incidents (the `ListStatusPageIncidents` operationId).
+func (c *ClientWithResponses) ListStatusPageIncidentsWithResponse(ctx context.Context, pageId int, params *ListStatusPageIncidentsParams, reqEditors ...RequestEditorFn) (*ListStatusPageIncidentsResponse, error) {
+	rsp, err := c.ListStatusPageIncidents(ctx, pageId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListStatusPageIncidentsResponse(rsp)
+}
+
+// CreateStatusPageIncidentWithBodyWithResponse Create Incident
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/incidents (the `CreateStatusPageIncident` operationId).
+func (c *ClientWithResponses) CreateStatusPageIncidentWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateStatusPageIncidentResponse, error) {
+	rsp, err := c.CreateStatusPageIncidentWithBody(ctx, pageId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateStatusPageIncidentResponse(rsp)
+}
+
+// CreateStatusPageIncidentWithResponse Create Incident
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/incidents (the `CreateStatusPageIncident` operationId).
+func (c *ClientWithResponses) CreateStatusPageIncidentWithResponse(ctx context.Context, pageId int, body CreateStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateStatusPageIncidentResponse, error) {
+	rsp, err := c.CreateStatusPageIncident(ctx, pageId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateStatusPageIncidentResponse(rsp)
+}
+
+// DeleteStatusPageIncidentWithResponse Delete Incident
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/incidents/{incident_id} (the `DeleteStatusPageIncident` operationId).
+func (c *ClientWithResponses) DeleteStatusPageIncidentWithResponse(ctx context.Context, pageId int, incidentId int, reqEditors ...RequestEditorFn) (*DeleteStatusPageIncidentResponse, error) {
+	rsp, err := c.DeleteStatusPageIncident(ctx, pageId, incidentId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteStatusPageIncidentResponse(rsp)
+}
+
+// EditStatusPageIncidentWithBodyWithResponse Edit Incident
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/incidents/{incident_id} (the `EditStatusPageIncident` operationId).
+func (c *ClientWithResponses) EditStatusPageIncidentWithBodyWithResponse(ctx context.Context, pageId int, incidentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditStatusPageIncidentResponse, error) {
+	rsp, err := c.EditStatusPageIncidentWithBody(ctx, pageId, incidentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditStatusPageIncidentResponse(rsp)
+}
+
+// EditStatusPageIncidentWithResponse Edit Incident
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/incidents/{incident_id} (the `EditStatusPageIncident` operationId).
+func (c *ClientWithResponses) EditStatusPageIncidentWithResponse(ctx context.Context, pageId int, incidentId int, body EditStatusPageIncidentJSONRequestBody, reqEditors ...RequestEditorFn) (*EditStatusPageIncidentResponse, error) {
+	rsp, err := c.EditStatusPageIncident(ctx, pageId, incidentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditStatusPageIncidentResponse(rsp)
+}
+
+// AddStatusPageIncidentUpdateWithBodyWithResponse Add Update
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/incidents/{incident_id}/updates (the `AddStatusPageIncidentUpdate` operationId).
+func (c *ClientWithResponses) AddStatusPageIncidentUpdateWithBodyWithResponse(ctx context.Context, pageId int, incidentId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddStatusPageIncidentUpdateResponse, error) {
+	rsp, err := c.AddStatusPageIncidentUpdateWithBody(ctx, pageId, incidentId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddStatusPageIncidentUpdateResponse(rsp)
+}
+
+// AddStatusPageIncidentUpdateWithResponse Add Update
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/incidents/{incident_id}/updates (the `AddStatusPageIncidentUpdate` operationId).
+func (c *ClientWithResponses) AddStatusPageIncidentUpdateWithResponse(ctx context.Context, pageId int, incidentId int, body AddStatusPageIncidentUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*AddStatusPageIncidentUpdateResponse, error) {
+	rsp, err := c.AddStatusPageIncidentUpdate(ctx, pageId, incidentId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddStatusPageIncidentUpdateResponse(rsp)
+}
+
+// ListPageMaintenanceWithResponse List Page Maintenance
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status-pages/{page_id}/maintenance (the `ListPageMaintenance` operationId).
+func (c *ClientWithResponses) ListPageMaintenanceWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*ListPageMaintenanceResponse, error) {
+	rsp, err := c.ListPageMaintenance(ctx, pageId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPageMaintenanceResponse(rsp)
+}
+
+// CreateAnnouncementWithBodyWithResponse Create Announcement
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/maintenance (the `CreateAnnouncement` operationId).
+func (c *ClientWithResponses) CreateAnnouncementWithBodyWithResponse(ctx context.Context, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAnnouncementResponse, error) {
+	rsp, err := c.CreateAnnouncementWithBody(ctx, pageId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAnnouncementResponse(rsp)
+}
+
+// CreateAnnouncementWithResponse Create Announcement
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/maintenance (the `CreateAnnouncement` operationId).
+func (c *ClientWithResponses) CreateAnnouncementWithResponse(ctx context.Context, pageId int, body CreateAnnouncementJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAnnouncementResponse, error) {
+	rsp, err := c.CreateAnnouncement(ctx, pageId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAnnouncementResponse(rsp)
+}
+
+// ListAnnouncementsWithResponse List Announcements
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status-pages/{page_id}/maintenance/announcements (the `ListAnnouncements` operationId).
+func (c *ClientWithResponses) ListAnnouncementsWithResponse(ctx context.Context, pageId int, params *ListAnnouncementsParams, reqEditors ...RequestEditorFn) (*ListAnnouncementsResponse, error) {
+	rsp, err := c.ListAnnouncements(ctx, pageId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAnnouncementsResponse(rsp)
+}
+
+// DeleteAnnouncementWithResponse Delete Announcement
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `DeleteAnnouncement` operationId).
+func (c *ClientWithResponses) DeleteAnnouncementWithResponse(ctx context.Context, pageId int, maintenanceId int, reqEditors ...RequestEditorFn) (*DeleteAnnouncementResponse, error) {
+	rsp, err := c.DeleteAnnouncement(ctx, pageId, maintenanceId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAnnouncementResponse(rsp)
+}
+
+// EditAnnouncementWithBodyWithResponse Edit Announcement
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `EditAnnouncement` operationId).
+func (c *ClientWithResponses) EditAnnouncementWithBodyWithResponse(ctx context.Context, pageId int, maintenanceId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*EditAnnouncementResponse, error) {
+	rsp, err := c.EditAnnouncementWithBody(ctx, pageId, maintenanceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditAnnouncementResponse(rsp)
+}
+
+// EditAnnouncementWithResponse Edit Announcement
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PATCH /api/status-pages/{page_id}/maintenance/{maintenance_id} (the `EditAnnouncement` operationId).
+func (c *ClientWithResponses) EditAnnouncementWithResponse(ctx context.Context, pageId int, maintenanceId int, body EditAnnouncementJSONRequestBody, reqEditors ...RequestEditorFn) (*EditAnnouncementResponse, error) {
+	rsp, err := c.EditAnnouncement(ctx, pageId, maintenanceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEditAnnouncementResponse(rsp)
+}
+
+// PostUpdateWithBodyWithResponse Post Update
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/maintenance/{maintenance_id}/updates (the `PostUpdate` operationId).
+func (c *ClientWithResponses) PostUpdateWithBodyWithResponse(ctx context.Context, pageId int, maintenanceId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PostUpdateResponse, error) {
+	rsp, err := c.PostUpdateWithBody(ctx, pageId, maintenanceId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostUpdateResponse(rsp)
+}
+
+// PostUpdateWithResponse Post Update
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/status-pages/{page_id}/maintenance/{maintenance_id}/updates (the `PostUpdate` operationId).
+func (c *ClientWithResponses) PostUpdateWithResponse(ctx context.Context, pageId int, maintenanceId int, body PostUpdateJSONRequestBody, reqEditors ...RequestEditorFn) (*PostUpdateResponse, error) {
+	rsp, err := c.PostUpdate(ctx, pageId, maintenanceId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePostUpdateResponse(rsp)
+}
+
 // VerifyCustomDomainWithResponse Verify Custom Domain
 //
-// Trigger domain verification for a status page.
+// Trigger domain verification for a status page. `?check_live=1` adds per-record `live`
+// diagnostics (fresh, not served from the cache).
 //
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with POST /api/status-pages/{page_id}/verify-domain (the `VerifyCustomDomain` operationId).
-func (c *ClientWithResponses) VerifyCustomDomainWithResponse(ctx context.Context, pageId int, reqEditors ...RequestEditorFn) (*VerifyCustomDomainResponse, error) {
-	rsp, err := c.VerifyCustomDomain(ctx, pageId, reqEditors...)
+func (c *ClientWithResponses) VerifyCustomDomainWithResponse(ctx context.Context, pageId int, params *VerifyCustomDomainParams, reqEditors ...RequestEditorFn) (*VerifyCustomDomainResponse, error) {
+	rsp, err := c.VerifyCustomDomain(ctx, pageId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
 	return ParseVerifyCustomDomainResponse(rsp)
-}
-
-// ParseHomeResponse parses an HTTP response from a HomeWithResponse call
-func ParseHomeResponse(rsp *http.Response) (*HomeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &HomeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	}
-
-	return response, nil
 }
 
 // ParseCreateChangeEventResponse parses an HTTP response from a CreateChangeEventWithResponse call
@@ -46754,6 +47068,39 @@ func ParseCreateNewCheckResponse(rsp *http.Response) (*CreateNewCheckResponse, e
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest CheckResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseBulkCheckActionResponse parses an HTTP response from a BulkCheckActionWithResponse call
+func ParseBulkCheckActionResponse(rsp *http.Response) (*BulkCheckActionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &BulkCheckActionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -46879,6 +47226,39 @@ func ParseUpdateCheckResponse(rsp *http.Response) (*UpdateCheckResponse, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest CheckResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCheckAgentEventsResponse parses an HTTP response from a GetCheckAgentEventsWithResponse call
+func ParseGetCheckAgentEventsResponse(rsp *http.Response) (*GetCheckAgentEventsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCheckAgentEventsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest []CheckAgentEventResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -47424,6 +47804,39 @@ func ParseGetGeoHistogramResponse(rsp *http.Response) (*GetGeoHistogramResponse,
 	return response, nil
 }
 
+// ParseGetCheckHeatmapResponse parses an HTTP response from a GetCheckHeatmapWithResponse call
+func ParseGetCheckHeatmapResponse(rsp *http.Response) (*GetCheckHeatmapResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCheckHeatmapResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetCheckIncidentsResponse parses an HTTP response from a GetCheckIncidentsWithResponse call
 func ParseGetCheckIncidentsResponse(rsp *http.Response) (*GetCheckIncidentsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -47688,6 +48101,39 @@ func ParseGetCheckPagespeedHistoryResponse(rsp *http.Response) (*GetCheckPagespe
 	return response, nil
 }
 
+// ParseGetPingSourceResponse parses an HTTP response from a GetPingSourceWithResponse call
+func ParseGetPingSourceResponse(rsp *http.Response) (*GetPingSourceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPingSourceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetCheckPreferencesResponse parses an HTTP response from a GetCheckPreferencesWithResponse call
 func ParseGetCheckPreferencesResponse(rsp *http.Response) (*GetCheckPreferencesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -47886,15 +48332,15 @@ func ParseUpdateCheckProviderDependencyResponse(rsp *http.Response) (*UpdateChec
 	return response, nil
 }
 
-// ParseRotateCheckUuidResponse parses an HTTP response from a RotateCheckUuidWithResponse call
-func ParseRotateCheckUuidResponse(rsp *http.Response) (*RotateCheckUuidResponse, error) {
+// ParseGetRegionPercentilesResponse parses an HTTP response from a GetRegionPercentilesWithResponse call
+func ParseGetRegionPercentilesResponse(rsp *http.Response) (*GetRegionPercentilesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &RotateCheckUuidResponse{
+	response := &GetRegionPercentilesResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -48492,58 +48938,6 @@ func ParseListIncidentsResponse(rsp *http.Response) (*ListIncidentsResponse, err
 	return response, nil
 }
 
-// ParseAcknowledgeIncidentPageResponse parses an HTTP response from a AcknowledgeIncidentPageWithResponse call
-func ParseAcknowledgeIncidentPageResponse(rsp *http.Response) (*AcknowledgeIncidentPageResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AcknowledgeIncidentPageResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseAcknowledgeIncidentByTokenResponse parses an HTTP response from a AcknowledgeIncidentByTokenWithResponse call
-func ParseAcknowledgeIncidentByTokenResponse(rsp *http.Response) (*AcknowledgeIncidentByTokenResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AcknowledgeIncidentByTokenResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetLifecycleCatalogueResponse parses an HTTP response from a GetLifecycleCatalogueWithResponse call
 func ParseGetLifecycleCatalogueResponse(rsp *http.Response) (*GetLifecycleCatalogueResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -48596,6 +48990,32 @@ func ParseListLifecycleEventsResponse(rsp *http.Response) (*ListLifecycleEventsR
 	return response, nil
 }
 
+// ParseListLifecycleSourcesResponse parses an HTTP response from a ListLifecycleSourcesWithResponse call
+func ParseListLifecycleSourcesResponse(rsp *http.Response) (*ListLifecycleSourcesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListLifecycleSourcesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListMaintenanceWindowsResponse parses an HTTP response from a ListMaintenanceWindowsWithResponse call
 func ParseListMaintenanceWindowsResponse(rsp *http.Response) (*ListMaintenanceWindowsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -48611,7 +49031,7 @@ func ParseListMaintenanceWindowsResponse(rsp *http.Response) (*ListMaintenanceWi
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []MaintenanceWindowResponse
+		var dest []MaintenanceWindowOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -48644,7 +49064,7 @@ func ParseCreateMaintenanceWindowResponse(rsp *http.Response) (*CreateMaintenanc
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MaintenanceWindowResponse
+		var dest MaintenanceWindowOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -48677,7 +49097,7 @@ func ParseListActiveMaintenanceWindowsResponse(rsp *http.Response) (*ListActiveM
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []MaintenanceWindowResponse
+		var dest []MaintenanceWindowOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -48769,7 +49189,7 @@ func ParseGetMaintenanceWindowResponse(rsp *http.Response) (*GetMaintenanceWindo
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MaintenanceWindowResponse
+		var dest MaintenanceWindowOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -48802,40 +49222,7 @@ func ParseUpdateMaintenanceWindowResponse(rsp *http.Response) (*UpdateMaintenanc
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MaintenanceWindowResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetMetricsByKeyResponse parses an HTTP response from a GetMetricsByKeyWithResponse call
-func ParseGetMetricsByKeyResponse(rsp *http.Response) (*GetMetricsByKeyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetMetricsByKeyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest MaintenanceWindowOut
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -48906,39 +49293,6 @@ func ParseCreateChannelResponse(rsp *http.Response) (*CreateChannelResponse, err
 			return nil, err
 		}
 		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseTestSmtpConnectionResponse parses an HTTP response from a TestSmtpConnectionWithResponse call
-func ParseTestSmtpConnectionResponse(rsp *http.Response) (*TestSmtpConnectionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &TestSmtpConnectionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ChannelTestResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -49034,39 +49388,6 @@ func ParseUpdateChannelResponse(rsp *http.Response) (*UpdateChannelResponse, err
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest NotificationChannelResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRotateWebhookSecretResponse parses an HTTP response from a RotateWebhookSecretWithResponse call
-func ParseRotateWebhookSecretResponse(rsp *http.Response) (*RotateWebhookSecretResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RotateWebhookSecretResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -49192,39 +49513,6 @@ func ParseGetOrganizationBySlugResponse(rsp *http.Response) (*GetOrganizationByS
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest OrganizationWithPlanResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseAcceptInvitationByTokenResponse parses an HTTP response from a AcceptInvitationByTokenWithResponse call
-func ParseAcceptInvitationByTokenResponse(rsp *http.Response) (*AcceptInvitationByTokenResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AcceptInvitationByTokenResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -50304,72 +50592,6 @@ func ParseUpdatePolicyResponse(rsp *http.Response) (*UpdatePolicyResponse, error
 	return response, nil
 }
 
-// ParseExportOrganizationConfigResponse parses an HTTP response from a ExportOrganizationConfigWithResponse call
-func ParseExportOrganizationConfigResponse(rsp *http.Response) (*ExportOrganizationConfigResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ExportOrganizationConfigResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseImportOrganizationConfigResponse parses an HTTP response from a ImportOrganizationConfigWithResponse call
-func ParseImportOrganizationConfigResponse(rsp *http.Response) (*ImportOrganizationConfigResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ImportOrganizationConfigResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseCategorizeIncidentResponse parses an HTTP response from a CategorizeIncidentWithResponse call
 func ParseCategorizeIncidentResponse(rsp *http.Response) (*CategorizeIncidentResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -50861,6 +51083,39 @@ func ParseRevokeIntegrationKeyResponse(rsp *http.Response) (*RevokeIntegrationKe
 	return response, nil
 }
 
+// ParseUpdateIntegrationKeyResponse parses an HTTP response from a UpdateIntegrationKeyWithResponse call
+func ParseUpdateIntegrationKeyResponse(rsp *http.Response) (*UpdateIntegrationKeyResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateIntegrationKeyResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListLifecycleWatchesResponse parses an HTTP response from a ListLifecycleWatchesWithResponse call
 func ParseListLifecycleWatchesResponse(rsp *http.Response) (*ListLifecycleWatchesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -51005,72 +51260,6 @@ func ParseListMembersResponse(rsp *http.Response) (*ListMembersResponse, error) 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []MembershipWithUserResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseInviteMemberResponse parses an HTTP response from a InviteMemberWithResponse call
-func ParseInviteMemberResponse(rsp *http.Response) (*InviteMemberResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &InviteMemberResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest MembershipResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseAcceptInvitationResponse parses an HTTP response from a AcceptInvitationWithResponse call
-func ParseAcceptInvitationResponse(rsp *http.Response) (*AcceptInvitationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &AcceptInvitationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -52367,39 +52556,6 @@ func ParseExportPostmortemResponse(rsp *http.Response) (*ExportPostmortemRespons
 	return response, nil
 }
 
-// ParseToggleShareResponse parses an HTTP response from a ToggleShareWithResponse call
-func ParseToggleShareResponse(rsp *http.Response) (*ToggleShareResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ToggleShareResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseListOrganizationProjectsResponse parses an HTTP response from a ListOrganizationProjectsWithResponse call
 func ParseListOrganizationProjectsResponse(rsp *http.Response) (*ListOrganizationProjectsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -53403,101 +53559,6 @@ func ParseAssignTeamResourcesResponse(rsp *http.Response) (*AssignTeamResourcesR
 	return response, nil
 }
 
-// ParseListOrganizationTokensResponse parses an HTTP response from a ListOrganizationTokensWithResponse call
-func ParseListOrganizationTokensResponse(rsp *http.Response) (*ListOrganizationTokensResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListOrganizationTokensResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []PersonalAccessTokenResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateOrganizationTokenResponse parses an HTTP response from a CreateOrganizationTokenWithResponse call
-func ParseCreateOrganizationTokenResponse(rsp *http.Response) (*CreateOrganizationTokenResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateOrganizationTokenResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest PersonalAccessTokenCreatedResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteOrganizationTokenResponse parses an HTTP response from a DeleteOrganizationTokenWithResponse call
-func ParseDeleteOrganizationTokenResponse(rsp *http.Response) (*DeleteOrganizationTokenResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteOrganizationTokenResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetOrganizationUsageResponse parses an HTTP response from a GetOrganizationUsageWithResponse call
 func ParseGetOrganizationUsageResponse(rsp *http.Response) (*GetOrganizationUsageResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -54125,39 +54186,6 @@ func ParseTestWarroomBotResponse(rsp *http.Response) (*TestWarroomBotResponse, e
 	return response, nil
 }
 
-// ParseGetPublicPostmortemResponse parses an HTTP response from a GetPublicPostmortemWithResponse call
-func ParseGetPublicPostmortemResponse(rsp *http.Response) (*GetPublicPostmortemResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetPublicPostmortemResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetProfileResponse parses an HTTP response from a GetProfileWithResponse call
 func ParseGetProfileResponse(rsp *http.Response) (*GetProfileResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -54258,7 +54286,7 @@ func ParseCreateContactMethodResponse(rsp *http.Response) (*CreateContactMethodR
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest ContactMethodResponse
+		var dest ContactMethodCreatedResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -54479,167 +54507,6 @@ func ParseReplaceNotificationRulesResponse(rsp *http.Response) (*ReplaceNotifica
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest []NotificationRuleItem
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdatePasswordResponse parses an HTTP response from a UpdatePasswordWithResponse call
-func ParseUpdatePasswordResponse(rsp *http.Response) (*UpdatePasswordResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdatePasswordResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest UserResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListMetricsKeysResponse parses an HTTP response from a ListMetricsKeysWithResponse call
-func ParseListMetricsKeysResponse(rsp *http.Response) (*ListMetricsKeysResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListMetricsKeysResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest []MetricsKeyResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateMetricsKeyResponse parses an HTTP response from a CreateMetricsKeyWithResponse call
-func ParseCreateMetricsKeyResponse(rsp *http.Response) (*CreateMetricsKeyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateMetricsKeyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest MetricsKeyCreatedResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeactivateMetricsKeyResponse parses an HTTP response from a DeactivateMetricsKeyWithResponse call
-func ParseDeactivateMetricsKeyResponse(rsp *http.Response) (*DeactivateMetricsKeyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeactivateMetricsKeyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case rsp.StatusCode == 204:
-		break // No content-type
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseRotateMetricsKeyResponse parses an HTTP response from a RotateMetricsKeyWithResponse call
-func ParseRotateMetricsKeyResponse(rsp *http.Response) (*RotateMetricsKeyResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &RotateMetricsKeyResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest MetricsKeyCreatedResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -54980,6 +54847,39 @@ func ParseGetReportStatusResponse(rsp *http.Response) (*GetReportStatusResponse,
 	return response, nil
 }
 
+// ParseGetStatusGridResponse parses an HTTP response from a GetStatusGridWithResponse call
+func ParseGetStatusGridResponse(rsp *http.Response) (*GetStatusGridResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetStatusGridResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListStatusPagesResponse parses an HTTP response from a ListStatusPagesWithResponse call
 func ParseListStatusPagesResponse(rsp *http.Response) (*ListStatusPagesResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -55046,39 +54946,6 @@ func ParseCreateStatusPageResponse(rsp *http.Response) (*CreateStatusPageRespons
 	return response, nil
 }
 
-// ParseGetStatusPageByDomainResponse parses an HTTP response from a GetStatusPageByDomainWithResponse call
-func ParseGetStatusPageByDomainResponse(rsp *http.Response) (*GetStatusPageByDomainResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetStatusPageByDomainResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseGetPrivateStatusPageResponse parses an HTTP response from a GetPrivateStatusPageWithResponse call
 func ParseGetPrivateStatusPageResponse(rsp *http.Response) (*GetPrivateStatusPageResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -55112,15 +54979,15 @@ func ParseGetPrivateStatusPageResponse(rsp *http.Response) (*GetPrivateStatusPag
 	return response, nil
 }
 
-// ParseGetPublicStatusPageResponse parses an HTTP response from a GetPublicStatusPageWithResponse call
-func ParseGetPublicStatusPageResponse(rsp *http.Response) (*GetPublicStatusPageResponse, error) {
+// ParseGetPrivateDailyStatusResponse parses an HTTP response from a GetPrivateDailyStatusWithResponse call
+func ParseGetPrivateDailyStatusResponse(rsp *http.Response) (*GetPrivateDailyStatusResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetPublicStatusPageResponse{
+	response := &GetPrivateDailyStatusResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -55145,15 +55012,15 @@ func ParseGetPublicStatusPageResponse(rsp *http.Response) (*GetPublicStatusPageR
 	return response, nil
 }
 
-// ParseConfirmSubscriptionResponse parses an HTTP response from a ConfirmSubscriptionWithResponse call
-func ParseConfirmSubscriptionResponse(rsp *http.Response) (*ConfirmSubscriptionResponse, error) {
+// ParseGetPrivateIncidentsResponse parses an HTTP response from a GetPrivateIncidentsWithResponse call
+func ParseGetPrivateIncidentsResponse(rsp *http.Response) (*GetPrivateIncidentsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &ConfirmSubscriptionResponse{
+	response := &GetPrivateIncidentsResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -55178,213 +55045,15 @@ func ParseConfirmSubscriptionResponse(rsp *http.Response) (*ConfirmSubscriptionR
 	return response, nil
 }
 
-// ParseGetPublicDailyStatusResponse parses an HTTP response from a GetPublicDailyStatusWithResponse call
-func ParseGetPublicDailyStatusResponse(rsp *http.Response) (*GetPublicDailyStatusResponse, error) {
+// ParseGetPrivateUptimeResponse parses an HTTP response from a GetPrivateUptimeWithResponse call
+func ParseGetPrivateUptimeResponse(rsp *http.Response) (*GetPrivateUptimeResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
 	defer func() { _ = rsp.Body.Close() }()
 	if err != nil {
 		return nil, err
 	}
 
-	response := &GetPublicDailyStatusResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetStatusPageAtomFeedResponse parses an HTTP response from a GetStatusPageAtomFeedWithResponse call
-func ParseGetStatusPageAtomFeedResponse(rsp *http.Response) (*GetStatusPageAtomFeedResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetStatusPageAtomFeedResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetPublicIncidentsResponse parses an HTTP response from a GetPublicIncidentsWithResponse call
-func ParseGetPublicIncidentsResponse(rsp *http.Response) (*GetPublicIncidentsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetPublicIncidentsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDownloadPublicReportResponse parses an HTTP response from a DownloadPublicReportWithResponse call
-func ParseDownloadPublicReportResponse(rsp *http.Response) (*DownloadPublicReportResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DownloadPublicReportResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseSubscribeToStatusPageResponse parses an HTTP response from a SubscribeToStatusPageWithResponse call
-func ParseSubscribeToStatusPageResponse(rsp *http.Response) (*SubscribeToStatusPageResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &SubscribeToStatusPageResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUnsubscribeResponse parses an HTTP response from a UnsubscribeWithResponse call
-func ParseUnsubscribeResponse(rsp *http.Response) (*UnsubscribeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UnsubscribeResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest HTTPValidationError
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.JSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetPublicUptimeResponse parses an HTTP response from a GetPublicUptimeWithResponse call
-func ParseGetPublicUptimeResponse(rsp *http.Response) (*GetPublicUptimeResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetPublicUptimeResponse{
+	response := &GetPrivateUptimeResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -55508,6 +55177,431 @@ func ParseUpdateStatusPageResponse(rsp *http.Response) (*UpdateStatusPageRespons
 	return response, nil
 }
 
+// ParseListChatSubscribersResponse parses an HTTP response from a ListChatSubscribersWithResponse call
+func ParseListChatSubscribersResponse(rsp *http.Response) (*ListChatSubscribersResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListChatSubscribersResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest ChatSubscribersOut
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveChatSubscriberResponse parses an HTTP response from a RemoveChatSubscriberWithResponse call
+func ParseRemoveChatSubscriberResponse(rsp *http.Response) (*RemoveChatSubscriberResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveChatSubscriberResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateGroupResponse parses an HTTP response from a CreateGroupWithResponse call
+func ParseCreateGroupResponse(rsp *http.Response) (*CreateGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReorderGroupsResponse parses an HTTP response from a ReorderGroupsWithResponse call
+func ParseReorderGroupsResponse(rsp *http.Response) (*ReorderGroupsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReorderGroupsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteGroupResponse parses an HTTP response from a DeleteGroupWithResponse call
+func ParseDeleteGroupResponse(rsp *http.Response) (*DeleteGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEditGroupResponse parses an HTTP response from a EditGroupWithResponse call
+func ParseEditGroupResponse(rsp *http.Response) (*EditGroupResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EditGroupResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListComponentsResponse parses an HTTP response from a ListComponentsWithResponse call
+func ParseListComponentsResponse(rsp *http.Response) (*ListComponentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListComponentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateComponentResponse parses an HTTP response from a CreateComponentWithResponse call
+func ParseCreateComponentResponse(rsp *http.Response) (*CreateComponentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateComponentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAdoptChecksResponse parses an HTTP response from a AdoptChecksWithResponse call
+func ParseAdoptChecksResponse(rsp *http.Response) (*AdoptChecksResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AdoptChecksResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAgentSourcesResponse parses an HTTP response from a ListAgentSourcesWithResponse call
+func ParseListAgentSourcesResponse(rsp *http.Response) (*ListAgentSourcesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAgentSourcesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseReorderComponentsResponse parses an HTTP response from a ReorderComponentsWithResponse call
+func ParseReorderComponentsResponse(rsp *http.Response) (*ReorderComponentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ReorderComponentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteComponentResponse parses an HTTP response from a DeleteComponentWithResponse call
+func ParseDeleteComponentResponse(rsp *http.Response) (*DeleteComponentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteComponentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEditComponentResponse parses an HTTP response from a EditComponentWithResponse call
+func ParseEditComponentResponse(rsp *http.Response) (*EditComponentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EditComponentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetDomainStatusResponse parses an HTTP response from a GetDomainStatusWithResponse call
 func ParseGetDomainStatusResponse(rsp *http.Response) (*GetDomainStatusResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -55528,6 +55622,361 @@ func ParseGetDomainStatusResponse(rsp *http.Response) (*GetDomainStatusResponse,
 			return nil, err
 		}
 		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListStatusPageIncidentsResponse parses an HTTP response from a ListStatusPageIncidentsWithResponse call
+func ParseListStatusPageIncidentsResponse(rsp *http.Response) (*ListStatusPageIncidentsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListStatusPageIncidentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateStatusPageIncidentResponse parses an HTTP response from a CreateStatusPageIncidentWithResponse call
+func ParseCreateStatusPageIncidentResponse(rsp *http.Response) (*CreateStatusPageIncidentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateStatusPageIncidentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteStatusPageIncidentResponse parses an HTTP response from a DeleteStatusPageIncidentWithResponse call
+func ParseDeleteStatusPageIncidentResponse(rsp *http.Response) (*DeleteStatusPageIncidentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteStatusPageIncidentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEditStatusPageIncidentResponse parses an HTTP response from a EditStatusPageIncidentWithResponse call
+func ParseEditStatusPageIncidentResponse(rsp *http.Response) (*EditStatusPageIncidentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EditStatusPageIncidentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseAddStatusPageIncidentUpdateResponse parses an HTTP response from a AddStatusPageIncidentUpdateWithResponse call
+func ParseAddStatusPageIncidentUpdateResponse(rsp *http.Response) (*AddStatusPageIncidentUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddStatusPageIncidentUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListPageMaintenanceResponse parses an HTTP response from a ListPageMaintenanceWithResponse call
+func ParseListPageMaintenanceResponse(rsp *http.Response) (*ListPageMaintenanceResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPageMaintenanceResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateAnnouncementResponse parses an HTTP response from a CreateAnnouncementWithResponse call
+func ParseCreateAnnouncementResponse(rsp *http.Response) (*CreateAnnouncementResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAnnouncementResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAnnouncementsResponse parses an HTTP response from a ListAnnouncementsWithResponse call
+func ParseListAnnouncementsResponse(rsp *http.Response) (*ListAnnouncementsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAnnouncementsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteAnnouncementResponse parses an HTTP response from a DeleteAnnouncementWithResponse call
+func ParseDeleteAnnouncementResponse(rsp *http.Response) (*DeleteAnnouncementResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAnnouncementResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEditAnnouncementResponse parses an HTTP response from a EditAnnouncementWithResponse call
+func ParseEditAnnouncementResponse(rsp *http.Response) (*EditAnnouncementResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EditAnnouncementResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePostUpdateResponse parses an HTTP response from a PostUpdateWithResponse call
+func ParsePostUpdateResponse(rsp *http.Response) (*PostUpdateResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PostUpdateResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
