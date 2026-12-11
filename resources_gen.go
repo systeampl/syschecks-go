@@ -141,6 +141,17 @@ func (r *Checks) ApproveDnsSnapshot(ctx context.Context, checkId int) (json.RawM
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
+func (r *Checks) BulkCheckAction(ctx context.Context, body models.BulkCheckActionJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.BulkCheckActionWithResponse(ctx, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
 func (r *Checks) CloneCheck(ctx context.Context, checkId int) (*models.CheckResponse, error) {
 	resp, err := r.c.CloneCheckWithResponse(ctx, checkId)
 	if err != nil {
@@ -218,6 +229,17 @@ func (r *Checks) ExportCheckLogsCsv(ctx context.Context, checkId int, params *mo
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
+func (r *Checks) GetCheckAgentEvents(ctx context.Context, checkId int, params *models.GetCheckAgentEventsParams) (*[]models.CheckAgentEventResponse, error) {
+	resp, err := r.c.GetCheckAgentEventsWithResponse(ctx, checkId, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
 func (r *Checks) GetCheckChannels(ctx context.Context, checkId int) (*[]models.NotificationChannelBrief, error) {
 	resp, err := r.c.GetCheckChannelsWithResponse(ctx, checkId)
 	if err != nil {
@@ -247,6 +269,17 @@ func (r *Checks) GetCheckDetails(ctx context.Context, checkId int) (*models.Chec
 	}
 	if resp.JSON200 != nil {
 		return resp.JSON200, nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *Checks) GetCheckHeatmap(ctx context.Context, checkId int) (json.RawMessage, error) {
+	resp, err := r.c.GetCheckHeatmapWithResponse(ctx, checkId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -416,6 +449,28 @@ func (r *Checks) GetOidcRealmStatuses(ctx context.Context, checkId int) (json.Ra
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
+func (r *Checks) GetPingSource(ctx context.Context, checkId int) (json.RawMessage, error) {
+	resp, err := r.c.GetPingSourceWithResponse(ctx, checkId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *Checks) GetRegionPercentiles(ctx context.Context, checkId int, params *models.GetRegionPercentilesParams) (json.RawMessage, error) {
+	resp, err := r.c.GetRegionPercentilesWithResponse(ctx, checkId, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
 func (r *Checks) GetSloSummary(ctx context.Context) (*models.SLOSummaryResponse, error) {
 	resp, err := r.c.GetSloSummaryWithResponse(ctx)
 	if err != nil {
@@ -423,6 +478,17 @@ func (r *Checks) GetSloSummary(ctx context.Context) (*models.SLOSummaryResponse,
 	}
 	if resp.JSON200 != nil {
 		return resp.JSON200, nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *Checks) GetStatusGrid(ctx context.Context, params *models.GetStatusGridParams) (json.RawMessage, error) {
+	resp, err := r.c.GetStatusGridWithResponse(ctx, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
 	}
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
@@ -473,17 +539,6 @@ func (r *Checks) RemoveCheckDependency(ctx context.Context, checkId int, depId i
 
 func (r *Checks) ResolveCheckIncident(ctx context.Context, checkId int, logId int) (json.RawMessage, error) {
 	resp, err := r.c.ResolveCheckIncidentWithResponse(ctx, checkId, logId)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Checks) RotateCheckUuid(ctx context.Context, checkId int) (json.RawMessage, error) {
-	resp, err := r.c.RotateCheckUuidWithResponse(ctx, checkId)
 	if err != nil {
 		return nil, err
 	}
@@ -763,7 +818,7 @@ func (r *CloudStatus) UpsertCloudSubscription(ctx context.Context, orgId int, bo
 // ContactMethods groups the ContactMethods endpoints.
 type ContactMethods struct{ c *models.ClientWithResponses }
 
-func (r *ContactMethods) CreateContactMethod(ctx context.Context, body models.CreateContactMethodJSONRequestBody) (*models.ContactMethodResponse, error) {
+func (r *ContactMethods) CreateContactMethod(ctx context.Context, body models.CreateContactMethodJSONRequestBody) (*models.ContactMethodCreatedResponse, error) {
 	resp, err := r.c.CreateContactMethodWithResponse(ctx, body)
 	if err != nil {
 		return nil, err
@@ -906,28 +961,6 @@ type Incidents struct{ c *models.ClientWithResponses }
 
 func (r *Incidents) AcknowledgeIncident(ctx context.Context, checkId int, logId int, body models.AcknowledgeIncidentJSONRequestBody) (json.RawMessage, error) {
 	resp, err := r.c.AcknowledgeIncidentWithResponse(ctx, checkId, logId, body)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Incidents) AcknowledgeIncidentByToken(ctx context.Context, token string) (json.RawMessage, error) {
-	resp, err := r.c.AcknowledgeIncidentByTokenWithResponse(ctx, token)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Incidents) AcknowledgeIncidentPage(ctx context.Context, token string) (json.RawMessage, error) {
-	resp, err := r.c.AcknowledgeIncidentPageWithResponse(ctx, token)
 	if err != nil {
 		return nil, err
 	}
@@ -1094,6 +1127,17 @@ func (r *IntegrationKeys) RevokeIntegrationKey(ctx context.Context, orgId int, k
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
+func (r *IntegrationKeys) UpdateIntegrationKey(ctx context.Context, orgId int, keyId int, body models.UpdateIntegrationKeyJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.UpdateIntegrationKeyWithResponse(ctx, orgId, keyId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
 // Lifecycle groups the Lifecycle endpoints.
 type Lifecycle struct{ c *models.ClientWithResponses }
 
@@ -1141,6 +1185,17 @@ func (r *Lifecycle) ListLifecycleEvents(ctx context.Context) (*[]models.Lifecycl
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
+func (r *Lifecycle) ListLifecycleSources(ctx context.Context) (json.RawMessage, error) {
+	resp, err := r.c.ListLifecycleSourcesWithResponse(ctx)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
 func (r *Lifecycle) ListLifecycleWatches(ctx context.Context, orgId int) (*[]models.LifecycleWatchResponse, error) {
 	resp, err := r.c.ListLifecycleWatchesWithResponse(ctx, orgId)
 	if err != nil {
@@ -1177,7 +1232,7 @@ func (r *Maintenance) CheckMaintenanceStatus(ctx context.Context, checkId int) (
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Maintenance) CreateMaintenanceWindow(ctx context.Context, body models.CreateMaintenanceWindowJSONRequestBody) (*models.MaintenanceWindowResponse, error) {
+func (r *Maintenance) CreateMaintenanceWindow(ctx context.Context, body models.CreateMaintenanceWindowJSONRequestBody) (*models.MaintenanceWindowOut, error) {
 	resp, err := r.c.CreateMaintenanceWindowWithResponse(ctx, body)
 	if err != nil {
 		return nil, err
@@ -1199,7 +1254,7 @@ func (r *Maintenance) DeleteMaintenanceWindow(ctx context.Context, windowId int)
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Maintenance) GetMaintenanceWindow(ctx context.Context, windowId int) (*models.MaintenanceWindowResponse, error) {
+func (r *Maintenance) GetMaintenanceWindow(ctx context.Context, windowId int) (*models.MaintenanceWindowOut, error) {
 	resp, err := r.c.GetMaintenanceWindowWithResponse(ctx, windowId)
 	if err != nil {
 		return nil, err
@@ -1210,7 +1265,7 @@ func (r *Maintenance) GetMaintenanceWindow(ctx context.Context, windowId int) (*
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Maintenance) ListActiveMaintenanceWindows(ctx context.Context) (*[]models.MaintenanceWindowResponse, error) {
+func (r *Maintenance) ListActiveMaintenanceWindows(ctx context.Context) (*[]models.MaintenanceWindowOut, error) {
 	resp, err := r.c.ListActiveMaintenanceWindowsWithResponse(ctx)
 	if err != nil {
 		return nil, err
@@ -1221,7 +1276,7 @@ func (r *Maintenance) ListActiveMaintenanceWindows(ctx context.Context) (*[]mode
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Maintenance) ListMaintenanceWindows(ctx context.Context, params *models.ListMaintenanceWindowsParams) (*[]models.MaintenanceWindowResponse, error) {
+func (r *Maintenance) ListMaintenanceWindows(ctx context.Context, params *models.ListMaintenanceWindowsParams) (*[]models.MaintenanceWindowOut, error) {
 	resp, err := r.c.ListMaintenanceWindowsWithResponse(ctx, params)
 	if err != nil {
 		return nil, err
@@ -1232,66 +1287,8 @@ func (r *Maintenance) ListMaintenanceWindows(ctx context.Context, params *models
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Maintenance) UpdateMaintenanceWindow(ctx context.Context, windowId int, body models.UpdateMaintenanceWindowJSONRequestBody) (*models.MaintenanceWindowResponse, error) {
+func (r *Maintenance) UpdateMaintenanceWindow(ctx context.Context, windowId int, body models.UpdateMaintenanceWindowJSONRequestBody) (*models.MaintenanceWindowOut, error) {
 	resp, err := r.c.UpdateMaintenanceWindowWithResponse(ctx, windowId, body)
-	if err != nil {
-		return nil, err
-	}
-	if resp.JSON200 != nil {
-		return resp.JSON200, nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-// Metrics groups the Metrics endpoints.
-type Metrics struct{ c *models.ClientWithResponses }
-
-func (r *Metrics) CreateMetricsKey(ctx context.Context, projectId int, body models.CreateMetricsKeyJSONRequestBody) (*models.MetricsKeyCreatedResponse, error) {
-	resp, err := r.c.CreateMetricsKeyWithResponse(ctx, projectId, body)
-	if err != nil {
-		return nil, err
-	}
-	if resp.JSON201 != nil {
-		return resp.JSON201, nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Metrics) DeactivateMetricsKey(ctx context.Context, projectId int, keyId int) (json.RawMessage, error) {
-	resp, err := r.c.DeactivateMetricsKeyWithResponse(ctx, projectId, keyId)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Metrics) GetMetricsByKey(ctx context.Context, metricsKey string, params *models.GetMetricsByKeyParams) (json.RawMessage, error) {
-	resp, err := r.c.GetMetricsByKeyWithResponse(ctx, metricsKey, params)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Metrics) ListMetricsKeys(ctx context.Context, projectId int) (*[]models.MetricsKeyResponse, error) {
-	resp, err := r.c.ListMetricsKeysWithResponse(ctx, projectId)
-	if err != nil {
-		return nil, err
-	}
-	if resp.JSON200 != nil {
-		return resp.JSON200, nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Metrics) RotateMetricsKey(ctx context.Context, projectId int, keyId int) (*models.MetricsKeyCreatedResponse, error) {
-	resp, err := r.c.RotateMetricsKeyWithResponse(ctx, projectId, keyId)
 	if err != nil {
 		return nil, err
 	}
@@ -1348,30 +1345,8 @@ func (r *NotificationChannels) ListChannels(ctx context.Context, params *models.
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *NotificationChannels) RotateWebhookSecret(ctx context.Context, channelId int) (json.RawMessage, error) {
-	resp, err := r.c.RotateWebhookSecretWithResponse(ctx, channelId)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
 func (r *NotificationChannels) TestChannel(ctx context.Context, channelId int) (*models.ChannelTestResponse, error) {
 	resp, err := r.c.TestChannelWithResponse(ctx, channelId)
-	if err != nil {
-		return nil, err
-	}
-	if resp.JSON200 != nil {
-		return resp.JSON200, nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *NotificationChannels) TestSmtpConnection(ctx context.Context, body models.TestSmtpConnectionJSONRequestBody) (*models.ChannelTestResponse, error) {
-	resp, err := r.c.TestSmtpConnectionWithResponse(ctx, body)
 	if err != nil {
 		return nil, err
 	}
@@ -1684,28 +1659,6 @@ func (r *Oncall) UpdateSchedule(ctx context.Context, orgId int, scheduleId int, 
 // Organizations groups the Organizations endpoints.
 type Organizations struct{ c *models.ClientWithResponses }
 
-func (r *Organizations) AcceptInvitation(ctx context.Context, orgId int, body models.AcceptInvitationJSONRequestBody) (json.RawMessage, error) {
-	resp, err := r.c.AcceptInvitationWithResponse(ctx, orgId, body)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Organizations) AcceptInvitationByToken(ctx context.Context, params *models.AcceptInvitationByTokenParams) (json.RawMessage, error) {
-	resp, err := r.c.AcceptInvitationByTokenWithResponse(ctx, params)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
 func (r *Organizations) AddProjectMember(ctx context.Context, orgId int, projectId int, body models.AddProjectMemberJSONRequestBody) (*models.ProjectMembershipResponse, error) {
 	resp, err := r.c.AddProjectMemberWithResponse(ctx, orgId, projectId, body)
 	if err != nil {
@@ -1772,17 +1725,6 @@ func (r *Organizations) CreateOrganizationProject(ctx context.Context, orgId int
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Organizations) CreateOrganizationToken(ctx context.Context, orgId int, body models.CreateOrganizationTokenJSONRequestBody) (*models.PersonalAccessTokenCreatedResponse, error) {
-	resp, err := r.c.CreateOrganizationTokenWithResponse(ctx, orgId, body)
-	if err != nil {
-		return nil, err
-	}
-	if resp.JSON201 != nil {
-		return resp.JSON201, nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
 func (r *Organizations) DeleteOrgAgent(ctx context.Context, orgId int, agentId int) (json.RawMessage, error) {
 	resp, err := r.c.DeleteOrgAgentWithResponse(ctx, orgId, agentId)
 	if err != nil {
@@ -1816,30 +1758,8 @@ func (r *Organizations) DeleteOrganizationProject(ctx context.Context, orgId int
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Organizations) DeleteOrganizationToken(ctx context.Context, orgId int, tokenId int) (json.RawMessage, error) {
-	resp, err := r.c.DeleteOrganizationTokenWithResponse(ctx, orgId, tokenId)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
 func (r *Organizations) ExportOrganizationAuditLogs(ctx context.Context, orgId int, params *models.ExportOrganizationAuditLogsParams) (json.RawMessage, error) {
 	resp, err := r.c.ExportOrganizationAuditLogsWithResponse(ctx, orgId, params)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Organizations) ExportOrganizationConfig(ctx context.Context, orgId int) (json.RawMessage, error) {
-	resp, err := r.c.ExportOrganizationConfigWithResponse(ctx, orgId)
 	if err != nil {
 		return nil, err
 	}
@@ -1959,28 +1879,6 @@ func (r *Organizations) GetOrganizationUsage(ctx context.Context, orgId int) (*m
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Organizations) ImportOrganizationConfig(ctx context.Context, orgId int, body models.ImportOrganizationConfigJSONRequestBody) (json.RawMessage, error) {
-	resp, err := r.c.ImportOrganizationConfigWithResponse(ctx, orgId, body)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Organizations) InviteMember(ctx context.Context, orgId int, body models.InviteMemberJSONRequestBody) (*models.MembershipResponse, error) {
-	resp, err := r.c.InviteMemberWithResponse(ctx, orgId, body)
-	if err != nil {
-		return nil, err
-	}
-	if resp.JSON201 != nil {
-		return resp.JSON201, nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
 func (r *Organizations) ListAvailablePlans(ctx context.Context) (*[]models.PlanResponse, error) {
 	resp, err := r.c.ListAvailablePlansWithResponse(ctx)
 	if err != nil {
@@ -2016,17 +1914,6 @@ func (r *Organizations) ListOrgAgents(ctx context.Context, orgId int) (json.RawM
 
 func (r *Organizations) ListOrganizationProjects(ctx context.Context, orgId int, params *models.ListOrganizationProjectsParams) (*[]models.ProjectResponse, error) {
 	resp, err := r.c.ListOrganizationProjectsWithResponse(ctx, orgId, params)
-	if err != nil {
-		return nil, err
-	}
-	if resp.JSON200 != nil {
-		return resp.JSON200, nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Organizations) ListOrganizationTokens(ctx context.Context, orgId int) (*[]models.PersonalAccessTokenResponse, error) {
-	resp, err := r.c.ListOrganizationTokensWithResponse(ctx, orgId)
 	if err != nil {
 		return nil, err
 	}
@@ -2306,30 +2193,8 @@ func (r *Postmortems) GetPostmortem(ctx context.Context, orgId int, pmId int) (j
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *Postmortems) GetPublicPostmortem(ctx context.Context, shareToken string) (json.RawMessage, error) {
-	resp, err := r.c.GetPublicPostmortemWithResponse(ctx, shareToken)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
 func (r *Postmortems) ListPostmortems(ctx context.Context, orgId int, params *models.ListPostmortemsParams) (json.RawMessage, error) {
 	resp, err := r.c.ListPostmortemsWithResponse(ctx, orgId, params)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Postmortems) ToggleShare(ctx context.Context, orgId int, pmId int, body models.ToggleShareJSONRequestBody) (json.RawMessage, error) {
-	resp, err := r.c.ToggleShareWithResponse(ctx, orgId, pmId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2355,17 +2220,6 @@ type Profile struct{ c *models.ClientWithResponses }
 
 func (r *Profile) GetProfile(ctx context.Context) (*models.UserResponse, error) {
 	resp, err := r.c.GetProfileWithResponse(ctx)
-	if err != nil {
-		return nil, err
-	}
-	if resp.JSON200 != nil {
-		return resp.JSON200, nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *Profile) UpdatePassword(ctx context.Context, body models.UpdatePasswordJSONRequestBody) (*models.UserResponse, error) {
-	resp, err := r.c.UpdatePasswordWithResponse(ctx, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2582,8 +2436,52 @@ func (r *Services) UpdateService(ctx context.Context, orgId int, serviceId int, 
 // StatusPages groups the StatusPages endpoints.
 type StatusPages struct{ c *models.ClientWithResponses }
 
-func (r *StatusPages) ConfirmSubscription(ctx context.Context, slug string, token string) (json.RawMessage, error) {
-	resp, err := r.c.ConfirmSubscriptionWithResponse(ctx, slug, token)
+func (r *StatusPages) AddStatusPageIncidentUpdate(ctx context.Context, pageId int, incidentId int, body models.AddStatusPageIncidentUpdateJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.AddStatusPageIncidentUpdateWithResponse(ctx, pageId, incidentId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) AdoptChecks(ctx context.Context, pageId int) (json.RawMessage, error) {
+	resp, err := r.c.AdoptChecksWithResponse(ctx, pageId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) CreateAnnouncement(ctx context.Context, pageId int, body models.CreateAnnouncementJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.CreateAnnouncementWithResponse(ctx, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) CreateComponent(ctx context.Context, pageId int, body models.CreateComponentJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.CreateComponentWithResponse(ctx, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) CreateGroup(ctx context.Context, pageId int, body models.CreateGroupJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.CreateGroupWithResponse(ctx, pageId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2604,6 +2502,50 @@ func (r *StatusPages) CreateStatusPage(ctx context.Context, body models.CreateSt
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
+func (r *StatusPages) CreateStatusPageIncident(ctx context.Context, pageId int, body models.CreateStatusPageIncidentJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.CreateStatusPageIncidentWithResponse(ctx, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) DeleteAnnouncement(ctx context.Context, pageId int, maintenanceId int) (json.RawMessage, error) {
+	resp, err := r.c.DeleteAnnouncementWithResponse(ctx, pageId, maintenanceId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) DeleteComponent(ctx context.Context, pageId int, componentId int) (json.RawMessage, error) {
+	resp, err := r.c.DeleteComponentWithResponse(ctx, pageId, componentId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) DeleteGroup(ctx context.Context, pageId int, groupId int) (json.RawMessage, error) {
+	resp, err := r.c.DeleteGroupWithResponse(ctx, pageId, groupId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
 func (r *StatusPages) DeleteStatusPage(ctx context.Context, pageId int) (json.RawMessage, error) {
 	resp, err := r.c.DeleteStatusPageWithResponse(ctx, pageId)
 	if err != nil {
@@ -2615,8 +2557,8 @@ func (r *StatusPages) DeleteStatusPage(ctx context.Context, pageId int) (json.Ra
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *StatusPages) DownloadPublicReport(ctx context.Context, slug string, params *models.DownloadPublicReportParams) (json.RawMessage, error) {
-	resp, err := r.c.DownloadPublicReportWithResponse(ctx, slug, params)
+func (r *StatusPages) DeleteStatusPageIncident(ctx context.Context, pageId int, incidentId int) (json.RawMessage, error) {
+	resp, err := r.c.DeleteStatusPageIncidentWithResponse(ctx, pageId, incidentId)
 	if err != nil {
 		return nil, err
 	}
@@ -2626,8 +2568,74 @@ func (r *StatusPages) DownloadPublicReport(ctx context.Context, slug string, par
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *StatusPages) GetDomainStatus(ctx context.Context, pageId int) (json.RawMessage, error) {
-	resp, err := r.c.GetDomainStatusWithResponse(ctx, pageId)
+func (r *StatusPages) EditAnnouncement(ctx context.Context, pageId int, maintenanceId int, body models.EditAnnouncementJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.EditAnnouncementWithResponse(ctx, pageId, maintenanceId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) EditComponent(ctx context.Context, pageId int, componentId int, body models.EditComponentJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.EditComponentWithResponse(ctx, pageId, componentId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) EditGroup(ctx context.Context, pageId int, groupId int, body models.EditGroupJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.EditGroupWithResponse(ctx, pageId, groupId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) EditStatusPageIncident(ctx context.Context, pageId int, incidentId int, body models.EditStatusPageIncidentJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.EditStatusPageIncidentWithResponse(ctx, pageId, incidentId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) GetDomainStatus(ctx context.Context, pageId int, params *models.GetDomainStatusParams) (json.RawMessage, error) {
+	resp, err := r.c.GetDomainStatusWithResponse(ctx, pageId, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) GetPrivateDailyStatus(ctx context.Context, slug string, params *models.GetPrivateDailyStatusParams) (json.RawMessage, error) {
+	resp, err := r.c.GetPrivateDailyStatusWithResponse(ctx, slug, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) GetPrivateIncidents(ctx context.Context, slug string, params *models.GetPrivateIncidentsParams) (json.RawMessage, error) {
+	resp, err := r.c.GetPrivateIncidentsWithResponse(ctx, slug, params)
 	if err != nil {
 		return nil, err
 	}
@@ -2648,41 +2656,8 @@ func (r *StatusPages) GetPrivateStatusPage(ctx context.Context, slug string) (js
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *StatusPages) GetPublicDailyStatus(ctx context.Context, slug string, params *models.GetPublicDailyStatusParams) (json.RawMessage, error) {
-	resp, err := r.c.GetPublicDailyStatusWithResponse(ctx, slug, params)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *StatusPages) GetPublicIncidents(ctx context.Context, slug string, params *models.GetPublicIncidentsParams) (json.RawMessage, error) {
-	resp, err := r.c.GetPublicIncidentsWithResponse(ctx, slug, params)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *StatusPages) GetPublicStatusPage(ctx context.Context, slug string) (json.RawMessage, error) {
-	resp, err := r.c.GetPublicStatusPageWithResponse(ctx, slug)
-	if err != nil {
-		return nil, err
-	}
-	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
-		return json.RawMessage(resp.Body), nil
-	}
-	return nil, newError(resp.StatusCode(), resp.Body)
-}
-
-func (r *StatusPages) GetPublicUptime(ctx context.Context, slug string) (json.RawMessage, error) {
-	resp, err := r.c.GetPublicUptimeWithResponse(ctx, slug)
+func (r *StatusPages) GetPrivateUptime(ctx context.Context, slug string) (json.RawMessage, error) {
+	resp, err := r.c.GetPrivateUptimeWithResponse(ctx, slug)
 	if err != nil {
 		return nil, err
 	}
@@ -2703,8 +2678,8 @@ func (r *StatusPages) GetStatusPage(ctx context.Context, pageId int) (*models.St
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *StatusPages) GetStatusPageAtomFeed(ctx context.Context, slug string) (json.RawMessage, error) {
-	resp, err := r.c.GetStatusPageAtomFeedWithResponse(ctx, slug)
+func (r *StatusPages) ListAgentSources(ctx context.Context, pageId int) (json.RawMessage, error) {
+	resp, err := r.c.ListAgentSourcesWithResponse(ctx, pageId)
 	if err != nil {
 		return nil, err
 	}
@@ -2714,8 +2689,52 @@ func (r *StatusPages) GetStatusPageAtomFeed(ctx context.Context, slug string) (j
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *StatusPages) GetStatusPageByDomain(ctx context.Context, domain string) (json.RawMessage, error) {
-	resp, err := r.c.GetStatusPageByDomainWithResponse(ctx, domain)
+func (r *StatusPages) ListAnnouncements(ctx context.Context, pageId int, params *models.ListAnnouncementsParams) (json.RawMessage, error) {
+	resp, err := r.c.ListAnnouncementsWithResponse(ctx, pageId, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) ListChatSubscribers(ctx context.Context, pageId int) (*models.ChatSubscribersOut, error) {
+	resp, err := r.c.ListChatSubscribersWithResponse(ctx, pageId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.JSON200 != nil {
+		return resp.JSON200, nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) ListComponents(ctx context.Context, pageId int) (json.RawMessage, error) {
+	resp, err := r.c.ListComponentsWithResponse(ctx, pageId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) ListPageMaintenance(ctx context.Context, pageId int) (json.RawMessage, error) {
+	resp, err := r.c.ListPageMaintenanceWithResponse(ctx, pageId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) ListStatusPageIncidents(ctx context.Context, pageId int, params *models.ListStatusPageIncidentsParams) (json.RawMessage, error) {
+	resp, err := r.c.ListStatusPageIncidentsWithResponse(ctx, pageId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -2736,8 +2755,8 @@ func (r *StatusPages) ListStatusPages(ctx context.Context, params *models.ListSt
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *StatusPages) SubscribeToStatusPage(ctx context.Context, slug string, body models.SubscribeToStatusPageJSONRequestBody) (json.RawMessage, error) {
-	resp, err := r.c.SubscribeToStatusPageWithResponse(ctx, slug, body)
+func (r *StatusPages) PostUpdate(ctx context.Context, pageId int, maintenanceId int, body models.PostUpdateJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.PostUpdateWithResponse(ctx, pageId, maintenanceId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2747,8 +2766,30 @@ func (r *StatusPages) SubscribeToStatusPage(ctx context.Context, slug string, bo
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *StatusPages) Unsubscribe(ctx context.Context, slug string, token string) (json.RawMessage, error) {
-	resp, err := r.c.UnsubscribeWithResponse(ctx, slug, token)
+func (r *StatusPages) RemoveChatSubscriber(ctx context.Context, pageId int, subscriberId int) (json.RawMessage, error) {
+	resp, err := r.c.RemoveChatSubscriberWithResponse(ctx, pageId, subscriberId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) ReorderComponents(ctx context.Context, pageId int, body models.ReorderComponentsJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.ReorderComponentsWithResponse(ctx, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body)
+}
+
+func (r *StatusPages) ReorderGroups(ctx context.Context, pageId int, body models.ReorderGroupsJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.ReorderGroupsWithResponse(ctx, pageId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2769,8 +2810,8 @@ func (r *StatusPages) UpdateStatusPage(ctx context.Context, pageId int, body mod
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *StatusPages) VerifyCustomDomain(ctx context.Context, pageId int) (json.RawMessage, error) {
-	resp, err := r.c.VerifyCustomDomainWithResponse(ctx, pageId)
+func (r *StatusPages) VerifyCustomDomain(ctx context.Context, pageId int, params *models.VerifyCustomDomainParams) (json.RawMessage, error) {
+	resp, err := r.c.VerifyCustomDomainWithResponse(ctx, pageId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -3050,8 +3091,8 @@ func (r *WarRooms) RemoveWarRoomMember(ctx context.Context, orgId int, roomId in
 	return nil, newError(resp.StatusCode(), resp.Body)
 }
 
-func (r *WarRooms) TestWarroomBot(ctx context.Context, orgId int) (json.RawMessage, error) {
-	resp, err := r.c.TestWarroomBotWithResponse(ctx, orgId)
+func (r *WarRooms) TestWarroomBot(ctx context.Context, orgId int, params *models.TestWarroomBotParams) (json.RawMessage, error) {
+	resp, err := r.c.TestWarroomBotWithResponse(ctx, orgId, params)
 	if err != nil {
 		return nil, err
 	}

@@ -6,6 +6,31 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.6.0]
+
+Regenerated from the fail-closed curated OpenAPI spec (`healtchecks/tools/openapi/syschecks-openapi.json`, `backend_source_sha: 092977b31a4501727e6a0468b49be86a3de856b4`, `curated_sha256: 23378ac9c04f8eb9bdc664a21b3e1895aa75919660165f460d9b219628104c7a`).
+
+### Breaking Changes
+- **Removed non-SDK / internal / public-web / credential-minting surfaces** under the fail-closed curation policy:
+  - Removed the `Metrics` namespace (`GET /api/metrics/{metrics_key}` token-in-URL and project metrics-key management).
+  - Removed `Profile.UpdatePassword`, `Checks.RotateCheckUuid`, `NotificationChannels.RotateWebhookSecret`, `NotificationChannels.TestSmtpConnection`, `Organizations` PAT token/invitation/import/export/transfer routes, `Incidents` token-in-URL ACK routes, `Postmortems` public share routes, and anonymous `/api/status-pages/public/*` / `by-domain` routes.
+- **Renamed schema:** `MaintenanceWindowResponse` was renamed to `MaintenanceWindowOut` by the backend (`Maintenance` methods now return `*models.MaintenanceWindowOut`). A deprecated Go type alias `models.MaintenanceWindowResponse = models.MaintenanceWindowOut` is provided for source compatibility during v0.6.x.
+- **Strict playbook schemas:** `PlaybookCreate` and `PlaybookUpdate` now use typed `PlaybookConditions` (`{logic, conditions}` with operator enum) instead of untyped maps, and the backend rejects unknown keys (`additionalProperties: false`).
+- **Nullable on-call participant `UserId`:** `ParticipantSchema.UserId`, `OncallScheduleParticipantResponse.UserId`, and `OncallScheduleLayerParticipantResponse.UserId` are now `*int` to represent pending invited members (`pending_membership_id`).
+- **Updated return type:** `ContactMethods.CreateContactMethod` now returns `*models.ContactMethodCreatedResponse` (which includes `verification_sent`) instead of `*models.ContactMethodResponse`. Update callers/helpers typed against `*models.ContactMethodResponse` to accept `*models.ContactMethodCreatedResponse` (all base contact-method fields are preserved).
+- **Updated method signatures:** `StatusPages.GetDomainStatus`, `StatusPages.VerifyCustomDomain`, `WarRooms.TestWarroomBot`, and `Incidents.ListIncidents` accept new query parameter structs (`check_live`, `provider`, `check_id`).
+
+### Added
+- `CheckCreate` / `CheckUpdate` / `CheckResponse`: `bot_ua_comparison_enabled`, `bot_ua_interval`, `geo_excluded_locations` (now also on create), plus `Checks.BulkCheckAction`, `GetCheckHeatmap`, `GetRegionPercentiles`, `GetCheckAgentEvents`, `GetPingSource`, `GetStatusGrid`.
+- `StatusPageCreate` / `StatusPageUpdate` / `StatusPageResponse`: `organization_id` (on create), `accent_color`, `theme`, `custom_domain_warning`, optional `check_ids`, plus Status Pages v2 components, component groups, incidents, maintenance announcements, and chat subscribers.
+- `OrganizationSettingsResponse` / `OrganizationSettingsUpdate`: `uptime_exclude_maintenance`, `slo_exclude_maintenance`, `warroom_jitsi_base_url`, `warroom_msteams_organizer_user_id`.
+- `EscalationPolicy*`: `reminder_interval_minutes`.
+- `MaintenanceWindowCreate` / `Update` / `Out`: `show_on_status_page`, `managed_by_status_page_id`.
+- `Schedule*` / `Layer*`: `rotation_start`, `rotation_end`, `rotation_length`, `rotation_unit`, `pending_membership_id`.
+- `IntegrationKeys.UpdateIntegrationKey` (`PATCH`) and `alert_timeout_seconds`.
+- `PlaybookCreate.IsActive`.
+- Bumped `syschecks.Version` (`User-Agent`) to `"0.6.0"`.
+
 ## [0.5.0]
 
 ### Added
