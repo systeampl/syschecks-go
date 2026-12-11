@@ -8,7 +8,7 @@ import (
 // TestAllNamespacesWired guards against a resource namespace being declared but
 // never initialised in newResourceSet — every field must be a non-nil pointer.
 func TestAllNamespacesWired(t *testing.T) {
-	sc, err := New("https://api.syschecks.com", "tok")
+	sc, err := New("https://syschecks.com", "tok")
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}

@@ -52,7 +52,7 @@ func TestEventStream(t *testing.T) {
 	if gotAccept != "text/event-stream" {
 		t.Errorf("Accept = %q, want text/event-stream", gotAccept)
 	}
-	if gotAuth != "Bearer sk_test" {
-		t.Errorf("Authorization = %q, want Bearer sk_test", gotAuth)
+	if gotAuth != "Bearer pat_test" {
+		t.Errorf("Authorization = %q, want Bearer pat_test", gotAuth)
 	}
 }

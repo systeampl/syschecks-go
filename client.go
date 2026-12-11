@@ -9,7 +9,7 @@ import (
 )
 
 // Version is the SDK release, sent as part of the User-Agent header.
-const Version = "0.6.0"
+const Version = "0.6.1"
 
 // Client is the entry point to the Syschecks API. Every endpoint hangs off a
 // resource namespace, e.g. c.Checks.ListChecks(ctx, nil).
@@ -39,7 +39,7 @@ func WithRequestEditor(fn func(ctx context.Context, req *http.Request) error) Op
 }
 
 // New returns a Client authenticated with a personal access token. baseURL is
-// the API root, e.g. "https://api.syschecks.com".
+// the API root, e.g. "https://syschecks.com".
 func New(baseURL, token string, opts ...Option) (*Client, error) {
 	if baseURL == "" {
 		return nil, errors.New("syschecks: baseURL is required")

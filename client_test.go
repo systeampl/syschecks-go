@@ -17,10 +17,10 @@ func TestNewValidation(t *testing.T) {
 	if _, err := syschecks.New("", "tok"); err == nil {
 		t.Error("expected error for empty baseURL")
 	}
-	if _, err := syschecks.New("https://api.syschecks.com", ""); err == nil {
+	if _, err := syschecks.New("https://syschecks.com", ""); err == nil {
 		t.Error("expected error for empty token")
 	}
-	if _, err := syschecks.New("https://api.syschecks.com", "tok"); err != nil {
+	if _, err := syschecks.New("https://syschecks.com", "tok"); err != nil {
 		t.Errorf("unexpected error: %v", err)
 	}
 }
@@ -48,8 +48,8 @@ func TestGetCheckDetailsTypedSuccess(t *testing.T) {
 	if gotPath != "/api/checks/42" {
 		t.Errorf("path = %q, want /api/checks/42", gotPath)
 	}
-	if gotAuth != "Bearer sk_test" {
-		t.Errorf("Authorization = %q, want Bearer sk_test", gotAuth)
+	if gotAuth != "Bearer pat_test" {
+		t.Errorf("Authorization = %q, want Bearer pat_test", gotAuth)
 	}
 	if !strings.HasPrefix(gotUA, "syschecks-go/") {
 		t.Errorf("User-Agent = %q, want syschecks-go/ prefix", gotUA)
@@ -128,7 +128,7 @@ func TestUntypedEndpointReturnsRawJSON(t *testing.T) {
 
 func mustClient(t *testing.T, baseURL string) *syschecks.Client {
 	t.Helper()
-	sc, err := syschecks.New(baseURL, "sk_test")
+	sc, err := syschecks.New(baseURL, "pat_test")
 	if err != nil {
 		t.Fatalf("New: %v", err)
 	}
