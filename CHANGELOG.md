@@ -17,6 +17,7 @@ Regenerated from the fail-closed curated OpenAPI spec (`healtchecks/tools/openap
 - **Renamed schema:** `MaintenanceWindowResponse` was renamed to `MaintenanceWindowOut` by the backend (`Maintenance` methods now return `*models.MaintenanceWindowOut`). A deprecated Go type alias `models.MaintenanceWindowResponse = models.MaintenanceWindowOut` is provided for source compatibility during v0.6.x.
 - **Strict playbook schemas:** `PlaybookCreate` and `PlaybookUpdate` now use typed `PlaybookConditions` (`{logic, conditions}` with operator enum) instead of untyped maps, and the backend rejects unknown keys (`additionalProperties: false`).
 - **Nullable on-call participant `UserId`:** `ParticipantSchema.UserId`, `OncallScheduleParticipantResponse.UserId`, and `OncallScheduleLayerParticipantResponse.UserId` are now `*int` to represent pending invited members (`pending_membership_id`).
+- **Updated return type:** `ContactMethods.CreateContactMethod` now returns `*models.ContactMethodCreatedResponse` (which includes `verification_sent`) instead of `*models.ContactMethodResponse`. Update callers/helpers typed against `*models.ContactMethodResponse` to accept `*models.ContactMethodCreatedResponse` (all base contact-method fields are preserved).
 - **Updated method signatures:** `StatusPages.GetDomainStatus`, `StatusPages.VerifyCustomDomain`, `WarRooms.TestWarroomBot`, and `Incidents.ListIncidents` accept new query parameter structs (`check_live`, `provider`, `check_id`).
 
 ### Added
