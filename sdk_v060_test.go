@@ -15,8 +15,8 @@ import (
 )
 
 func TestVersionHeaderIs060(t *testing.T) {
-	if syschecks.Version != "0.6.0" {
-		t.Fatalf("Version = %q, want 0.6.0", syschecks.Version)
+	if syschecks.Version != "0.6.1" {
+		t.Fatalf("Version = %q, want 0.6.1", syschecks.Version)
 	}
 	var gotUA string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -29,8 +29,8 @@ func TestVersionHeaderIs060(t *testing.T) {
 	if _, err := mustClient(t, srv.URL).Checks.GetCheckDetails(context.Background(), 1); err != nil {
 		t.Fatalf("GetCheckDetails: %v", err)
 	}
-	if gotUA != "syschecks-go/0.6.0" {
-		t.Fatalf("User-Agent = %q, want syschecks-go/0.6.0", gotUA)
+	if gotUA != "syschecks-go/0.6.1" {
+		t.Fatalf("User-Agent = %q, want syschecks-go/0.6.1", gotUA)
 	}
 }
 

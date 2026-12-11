@@ -6,6 +6,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.6.1]
+
+### Fixed
+- Updated `README.md`, `doc.go`, `client.go` comments, and test fixtures to use the canonical `https://syschecks.com` API root and `pat_...` personal access token prefix instead of the non-existent `api` subdomain and `sk` prefix.
+- Added a unit test and CI guard that fail if the non-existent `api` subdomain or `sk` token prefix reappears in repository files.
+- Bumped `syschecks.Version` (`User-Agent`) to `"0.6.1"`.
+
 ## [0.6.0]
 
 Regenerated from the fail-closed curated OpenAPI spec (`healtchecks/tools/openapi/syschecks-openapi.json`, `backend_source_sha: 092977b31a4501727e6a0468b49be86a3de856b4`, `curated_sha256: 23378ac9c04f8eb9bdc664a21b3e1895aa75919660165f460d9b219628104c7a`).

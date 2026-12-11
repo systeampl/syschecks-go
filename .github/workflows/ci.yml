@@ -24,6 +24,18 @@ jobs:
             echo "$unformatted"
             exit 1
           fi
+      - name: Guard against stale API host and token prefix
+        run: |
+          BAD_HOST="api"".""syschecks.com"
+          BAD_TOK="sk""_"
+          if git grep -nF "$BAD_HOST"; then
+            echo "Found non-existent API host in tracked files"
+            exit 1
+          fi
+          if git grep -nE "\\b${BAD_TOK}"; then
+            echo "Found non-PAT token prefix in tracked files"
+            exit 1
+          fi
       - run: go build ./...
       - run: go vet ./...
       - run: go test -race ./...

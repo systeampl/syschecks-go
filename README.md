@@ -26,7 +26,7 @@ import (
 )
 
 func main() {
-	sc, err := syschecks.New("https://api.syschecks.com", "sk_...")
+	sc, err := syschecks.New("https://syschecks.com", "pat_...")
 	if err != nil {
 		log.Fatal(err)
 	}
