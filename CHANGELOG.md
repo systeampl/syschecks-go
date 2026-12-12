@@ -6,6 +6,14 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-12
+
+Regenerated from the fail-closed curated OpenAPI spec (`healtchecks/tools/openapi/syschecks-openapi.json`, `backend_source_sha: c517771afda6a14301eb6e105db057afb4fbc66e`, `curated_sha256: 6296a0c86cc5d24488456d9921aefa1b6fff31fbcb6fabdc1108521ce2569d45`).
+
+### Added
+- `models.CheckCreate.EscalationPolicyId` (`escalation_policy_id`) so checks can be assigned an active organization escalation policy at creation time (`POST /api/checks/`).
+- Bumped `syschecks.Version` (`User-Agent`) to `"0.6.2"`.
+
 ## [0.6.1]
 
 ### Fixed
