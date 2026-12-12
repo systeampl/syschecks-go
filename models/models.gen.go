@@ -749,6 +749,7 @@ type CheckCreate struct {
 	DnsServer                    *string                 `json:"dns_server,omitempty"`
 	DnsSoaAlertOnChange          *bool                   `json:"dns_soa_alert_on_change,omitempty"`
 	DnsTxtMonitoringEnabled      *bool                   `json:"dns_txt_monitoring_enabled,omitempty"`
+	EscalationPolicyId           *int                    `json:"escalation_policy_id,omitempty"`
 	ExpectedStatusCodes          *[]int                  `json:"expected_status_codes,omitempty"`
 	FlapDetectionEnabled         *bool                   `json:"flap_detection_enabled,omitempty"`
 	FlapThreshold                *int                    `json:"flap_threshold,omitempty"`

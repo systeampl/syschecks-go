@@ -15,8 +15,8 @@ import (
 )
 
 func TestVersionHeaderIs060(t *testing.T) {
-	if syschecks.Version != "0.6.1" {
-		t.Fatalf("Version = %q, want 0.6.1", syschecks.Version)
+	if syschecks.Version != "0.6.2" {
+		t.Fatalf("Version = %q, want 0.6.2", syschecks.Version)
 	}
 	var gotUA string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -29,8 +29,8 @@ func TestVersionHeaderIs060(t *testing.T) {
 	if _, err := mustClient(t, srv.URL).Checks.GetCheckDetails(context.Background(), 1); err != nil {
 		t.Fatalf("GetCheckDetails: %v", err)
 	}
-	if gotUA != "syschecks-go/0.6.1" {
-		t.Fatalf("User-Agent = %q, want syschecks-go/0.6.1", gotUA)
+	if gotUA != "syschecks-go/0.6.2" {
+		t.Fatalf("User-Agent = %q, want syschecks-go/0.6.2", gotUA)
 	}
 }
 
@@ -284,5 +284,25 @@ func TestGeneratedModelsExcludeAdminAndBillingAdminSurface(t *testing.T) {
 		if strings.Contains(src, forbiddenPath) {
 			t.Fatalf("forbidden path %q leaked into models/models.gen.go", forbiddenPath)
 		}
+	}
+}
+
+func TestCheckCreateIncludesEscalationPolicyId(t *testing.T) {
+	polID := 42
+	body := models.CheckCreate{
+		Name:               "API Health",
+		ProjectId:          93,
+		EscalationPolicyId: &polID,
+	}
+	raw, err := json.Marshal(body)
+	if err != nil {
+		t.Fatalf("marshal CheckCreate: %v", err)
+	}
+	var got map[string]any
+	if err := json.Unmarshal(raw, &got); err != nil {
+		t.Fatalf("unmarshal CheckCreate: %v", err)
+	}
+	if v, ok := got["escalation_policy_id"]; !ok || v != float64(42) {
+		t.Fatalf("expected escalation_policy_id=42 in JSON body, got %#v (raw=%s)", v, string(raw))
 	}
 }
