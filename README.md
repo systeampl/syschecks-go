@@ -121,6 +121,19 @@ if err := stream.Err(); err != nil {
 the full client API surface, including the multipart war-room attachment upload
 (`sc.WarRooms.UploadAttachment`).
 
+## Learn more
+
+[SysChecks](https://syschecks.com) is uptime monitoring, status pages and on-call in one platform.
+
+- [SysChecks SDK documentation (Python, Go)](https://syschecks.com/docs/sdk)
+- [API reference](https://syschecks.com/docs/api)
+- [Uptime and API monitoring from 17 locations](https://syschecks.com/features/multi-location-monitoring)
+- [Status pages](https://syschecks.com/features/status-pages)
+- [On-call, escalations and incident management](https://syschecks.com/features/incident-management)
+- [SLA / SLO reporting](https://syschecks.com/docs/sla-slo)
+- [AI model deprecation and shutdown dates](https://syschecks.com/ai-model-shutdowns)
+- [Pricing](https://syschecks.com/pricing)
+
 ## Development
 
 ```bash
