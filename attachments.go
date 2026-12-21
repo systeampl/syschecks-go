@@ -32,5 +32,5 @@ func (r *WarRooms) UploadAttachment(ctx context.Context, orgID, roomID int, file
 	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
 		return json.RawMessage(resp.Body), nil
 	}
-	return nil, newError(resp.StatusCode(), resp.Body)
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
 }

@@ -6,6 +6,33 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Regenerated from the curated OpenAPI spec on `pawel-cygal/healtchecks` main
+(`tools/openapi/syschecks-openapi.json`, after PR #599). The next release should be
+`0.7.0`: some generated signatures change (see Breaking Changes).
+
+### Added
+- **Run Now**: `Checks.RunCheckNow` now returns `*models.CheckRunNowResponse` (`RunId`, `Status`,
+  `RequestedAt`, `DeadlineAt`, `Locations`); new `Checks.GetCheckRun` (`*models.CheckRunResponse`
+  with `Result` / `Error`) and the hand-written `Checks.WaitForCheckRun(ctx, checkId, runId,
+  *RunWaitOptions)` that polls until `succeeded`, `failed` or `timeout`, waits `RetryAfter` on a
+  rate-limited poll, and returns an error wrapping `ErrRunWaitTimeout` with the last run after
+  the timeout. Plus `CheckRunTerminal`, `DefaultRunWaitTimeout`, `DefaultRunPollInterval`.
+- `Error.RetryAfter` (from `Retry-After`, seconds or HTTP date, falling back to the body's
+  `retry_after`), `Error.RateLimited()` (HTTP 429) and `Error.Detail()` (the API message). Set for
+  every endpoint, so any 429 (Run Now cooldown, pending run, per-user or per-organization limits,
+  or the general API rate limit) tells the caller when to retry.
+- `CloudStatus.GetCloudStatusHistory` with `models.CloudStatusHistoryResponse`.
+- `models.CheckResponse`: `BadgeId`, `EffectiveInterval`, `EscalationPolicyName` and other fields
+  the backend added since 0.6.2; report period enums (`ReportGenerateRequestPeriod`,
+  `ScheduledReportCreatePeriod`, `ScheduledReportUpdatePeriod`).
+
+### Breaking Changes
+- `Checks.RunCheckNow` returns `*models.CheckRunNowResponse` instead of `json.RawMessage`.
+- New optional query parameters add a `params` argument (pass `nil` for the old behaviour):
+  `NotificationChannels.DeleteChannel` / `UpdateChannel` (`acknowledge_zero_routes`),
+  `Organizations.RemoveMember` / `UpdateMemberRole` (`force`, superadmin only).
+
+
 ## [0.6.2] - 2026-12-12
 
 Regenerated from the fail-closed curated OpenAPI spec (`healtchecks/tools/openapi/syschecks-openapi.json`, `backend_source_sha: c517771afda6a14301eb6e105db057afb4fbc66e`, `curated_sha256: 6296a0c86cc5d24488456d9921aefa1b6fff31fbcb6fabdc1108521ce2569d45`).
