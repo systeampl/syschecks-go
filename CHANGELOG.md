@@ -6,9 +6,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-21
+
 Regenerated from the curated OpenAPI spec on `pawel-cygal/healtchecks` main
-(`tools/openapi/syschecks-openapi.json`, after PR #599). The next release should be
-`0.7.0`: some generated signatures change (see Breaking Changes).
+(`tools/openapi/syschecks-openapi.json`, after PR #599). This is a minor release with
+breaking changes to some generated signatures (see Breaking Changes).
 
 ### Added
 - **Run Now**: `Checks.RunCheckNow` now returns `*models.CheckRunNowResponse` (`RunId`, `Status`,
@@ -159,6 +161,7 @@ Initial release.
 - The war-room attachment upload (`POST .../attachments`, multipart) is not on
   the facade yet; it is reachable through the low-level `models` client.
 
-[Unreleased]: https://github.com/systeampl/syschecks-go/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/systeampl/syschecks-go/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/systeampl/syschecks-go/compare/v0.6.2...v0.7.0
 [0.1.1]: https://github.com/systeampl/syschecks-go/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/systeampl/syschecks-go/releases/tag/v0.1.0
