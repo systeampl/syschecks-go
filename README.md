@@ -72,7 +72,7 @@ from the `Retry-After` header; `Detail()` returns the server's message:
 
 ```go
 if errors.As(err, &apiErr) && apiErr.RateLimited() {
-	fmt.Printf("%s (try again in %s)\n", apiErr.Detail(), apiErr.RetryAfter)
+	fmt.Println(apiErr.Detail(), apiErr.RetryAfter) // the detail says "Try again in N seconds."
 }
 ```
 
@@ -84,7 +84,7 @@ Run a check immediately and wait for its result:
 started, err := sc.Checks.RunCheckNow(ctx, 42)
 var apiErr *syschecks.Error
 if errors.As(err, &apiErr) && apiErr.RateLimited() {
-	log.Fatalf("%s (try again in %s)", apiErr.Detail(), apiErr.RetryAfter)
+	log.Fatalf("%s (retry after %s)", apiErr.Detail(), apiErr.RetryAfter)
 } else if err != nil {
 	log.Fatal(err)
 }
@@ -111,8 +111,9 @@ default: // failed or timeout
   `RunId`, `Status`, `RequestedAt`, `DeadlineAt`, and `Locations` for checks
   run by geo locations or private agents.
 - `GetCheckRun` (`GET /api/checks/{id}/runs/{run_id}`) reads it once.
-- `WaitForCheckRun` polls (every 3 s by default, the status endpoint allows 30
-  requests a minute) until `succeeded`, `failed` or `timeout` and returns the
+- `WaitForCheckRun` polls (every 3 s by default and never faster: a smaller
+  `PollInterval` is raised to `MinRunPollInterval`, because the status endpoint
+  allows 30 requests a minute) until `succeeded`, `failed` or `timeout` and returns the
   run with a nil error; a rate-limited poll waits `RetryAfter`. After the
   timeout (default 4 minutes; the server times a run out at its `DeadlineAt`,
   3 minutes for agent checks) it returns the last run read and an error

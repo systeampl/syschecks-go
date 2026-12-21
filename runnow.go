@@ -21,9 +21,12 @@ const (
 	// server times a run out at its deadline_at (3 minutes for checks run by
 	// geo locations or private agents).
 	DefaultRunWaitTimeout = 4 * time.Minute
-	// DefaultRunPollInterval is the default delay between polls; the run status
-	// endpoint allows 30 requests a minute.
+	// DefaultRunPollInterval is the default delay between polls.
 	DefaultRunPollInterval = 3 * time.Second
+	// MinRunPollInterval is the shortest delay between polls: the run status
+	// endpoint allows 30 requests a minute, so a smaller PollInterval is raised
+	// to this floor.
+	MinRunPollInterval = 3 * time.Second
 )
 
 // ErrRunWaitTimeout is returned (wrapped) by WaitForCheckRun when the run is
@@ -31,7 +34,8 @@ const (
 var ErrRunWaitTimeout = errors.New("syschecks: check run did not finish in time")
 
 // RunWaitOptions tunes WaitForCheckRun. A nil *RunWaitOptions or zero fields
-// use DefaultRunWaitTimeout and DefaultRunPollInterval.
+// use DefaultRunWaitTimeout and DefaultRunPollInterval. A PollInterval below
+// MinRunPollInterval is raised to it.
 type RunWaitOptions struct {
 	Timeout      time.Duration
 	PollInterval time.Duration
@@ -56,7 +60,7 @@ var waitClock = struct {
 // WaitForCheckRun polls GET /api/checks/{checkId}/runs/{runId} until the run
 // reaches a terminal status and returns it (a failed or timed-out run is
 // returned with a nil error; check its Status and Error). When a poll is rate
-// limited it waits the server's RetryAfter. When the run is still pending after
+// limited (HTTP 429) it waits the server's RetryAfter and keeps polling. When the run is still pending after
 // the timeout it returns the last run read (possibly nil) and an error that
 // wraps ErrRunWaitTimeout. Cancelling ctx stops the wait with ctx.Err().
 func (r *Checks) WaitForCheckRun(ctx context.Context, checkId int, runId string, opts *RunWaitOptions) (*models.CheckRunResponse, error) {
@@ -65,7 +69,7 @@ func (r *Checks) WaitForCheckRun(ctx context.Context, checkId int, runId string,
 		timeout = opts.Timeout
 	}
 	if opts != nil && opts.PollInterval > 0 {
-		interval = opts.PollInterval
+		interval = max(opts.PollInterval, MinRunPollInterval)
 	}
 	deadline := waitClock.now().Add(timeout)
 	var last *models.CheckRunResponse

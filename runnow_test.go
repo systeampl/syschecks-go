@@ -206,6 +206,36 @@ func TestWaitForCheckRunHonoursRetryAfterOnPoll(t *testing.T) {
 	}
 }
 
+func TestWaitForCheckRunPollIntervalFloor(t *testing.T) {
+	for _, requested := range []time.Duration{time.Nanosecond, 500 * time.Millisecond, time.Second, 2900 * time.Millisecond} {
+		sleeps := fakeClock(t)
+		sc, _ := scripted(t,
+			step{200, nil, runBody("running", "")},
+			step{200, nil, runBody("running", "")},
+			step{200, nil, runBody("succeeded", `,"result":{"status":"up"}`)},
+		)
+		if _, err := sc.Checks.WaitForCheckRun(context.Background(), 42, testRunID, &RunWaitOptions{PollInterval: requested}); err != nil {
+			t.Fatal(err)
+		}
+		if len(*sleeps) != 2 || (*sleeps)[0] != MinRunPollInterval || (*sleeps)[1] != MinRunPollInterval {
+			t.Errorf("PollInterval %v: sleeps = %v, want two of %v", requested, *sleeps, MinRunPollInterval)
+		}
+	}
+}
+
+func TestWaitForCheckRunKeepsPollingThroughRepeated429(t *testing.T) {
+	sleeps := fakeClock(t)
+	limited := step{429, map[string]string{"Retry-After": "5"}, `{"detail":"Rate limit exceeded: 30 per 1 minute"}`}
+	sc, _ := scripted(t, limited, limited, step{200, nil, runBody("succeeded", `,"result":{"status":"up"}`)})
+	run, err := sc.Checks.WaitForCheckRun(context.Background(), 42, testRunID, nil)
+	if err != nil || run.Status != models.CheckRunResponseStatusSucceeded {
+		t.Fatalf("run = %+v, err = %v", run, err)
+	}
+	if len(*sleeps) != 2 || (*sleeps)[0] != 5*time.Second || (*sleeps)[1] != 5*time.Second {
+		t.Errorf("sleeps = %v, want [5s 5s]", *sleeps)
+	}
+}
+
 func TestWaitForCheckRunTimesOut(t *testing.T) {
 	fakeClock(t)
 	sc, _ := scripted(t, step{200, nil, runBody("running", "")})

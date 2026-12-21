@@ -16,7 +16,8 @@ Regenerated from the curated OpenAPI spec on `pawel-cygal/healtchecks` main
   with `Result` / `Error`) and the hand-written `Checks.WaitForCheckRun(ctx, checkId, runId,
   *RunWaitOptions)` that polls until `succeeded`, `failed` or `timeout`, waits `RetryAfter` on a
   rate-limited poll, and returns an error wrapping `ErrRunWaitTimeout` with the last run after
-  the timeout. Plus `CheckRunTerminal`, `DefaultRunWaitTimeout`, `DefaultRunPollInterval`.
+  the timeout. `PollInterval` has a 3 s floor (`MinRunPollInterval`; the status endpoint allows 30
+  requests a minute). Plus `CheckRunTerminal`, `DefaultRunWaitTimeout`, `DefaultRunPollInterval`.
 - `Error.RetryAfter` (from `Retry-After`, seconds or HTTP date, falling back to the body's
   `retry_after`), `Error.RateLimited()` (HTTP 429) and `Error.Detail()` (the API message). Set for
   every endpoint, so any 429 (Run Now cooldown, pending run, per-user or per-organization limits,
