@@ -230,7 +230,7 @@ func writeMethod(b *bytes.Buffer, recv string, m method) {
 	} else {
 		b.WriteString("\tif resp.StatusCode() >= 200 && resp.StatusCode() < 300 {\n\t\treturn json.RawMessage(resp.Body), nil\n\t}\n")
 	}
-	b.WriteString("\treturn nil, newError(resp.StatusCode(), resp.Body)\n}\n\n")
+	b.WriteString("\treturn nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)\n}\n\n")
 }
 
 func emitClient(outDir string, tags []string) {

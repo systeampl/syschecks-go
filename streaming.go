@@ -58,7 +58,7 @@ func (r *Events) EventStream(ctx context.Context) (*EventStream, error) {
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
 		body, _ := io.ReadAll(resp.Body)
 		_ = resp.Body.Close()
-		return nil, newError(resp.StatusCode, body)
+		return nil, newError(resp.StatusCode, body, resp)
 	}
 
 	sc := bufio.NewScanner(resp.Body)

@@ -296,6 +296,60 @@ func (e ChannelType) Valid() bool {
 	}
 }
 
+// Defines values for CheckRunNowResponseStatus.
+const (
+	CheckRunNowResponseStatusFailed    CheckRunNowResponseStatus = "failed"
+	CheckRunNowResponseStatusQueued    CheckRunNowResponseStatus = "queued"
+	CheckRunNowResponseStatusRunning   CheckRunNowResponseStatus = "running"
+	CheckRunNowResponseStatusSucceeded CheckRunNowResponseStatus = "succeeded"
+	CheckRunNowResponseStatusTimeout   CheckRunNowResponseStatus = "timeout"
+)
+
+// Valid indicates whether the value is a known member of the CheckRunNowResponseStatus enum.
+func (e CheckRunNowResponseStatus) Valid() bool {
+	switch e {
+	case CheckRunNowResponseStatusFailed:
+		return true
+	case CheckRunNowResponseStatusQueued:
+		return true
+	case CheckRunNowResponseStatusRunning:
+		return true
+	case CheckRunNowResponseStatusSucceeded:
+		return true
+	case CheckRunNowResponseStatusTimeout:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for CheckRunResponseStatus.
+const (
+	CheckRunResponseStatusFailed    CheckRunResponseStatus = "failed"
+	CheckRunResponseStatusQueued    CheckRunResponseStatus = "queued"
+	CheckRunResponseStatusRunning   CheckRunResponseStatus = "running"
+	CheckRunResponseStatusSucceeded CheckRunResponseStatus = "succeeded"
+	CheckRunResponseStatusTimeout   CheckRunResponseStatus = "timeout"
+)
+
+// Valid indicates whether the value is a known member of the CheckRunResponseStatus enum.
+func (e CheckRunResponseStatus) Valid() bool {
+	switch e {
+	case CheckRunResponseStatusFailed:
+		return true
+	case CheckRunResponseStatusQueued:
+		return true
+	case CheckRunResponseStatusRunning:
+		return true
+	case CheckRunResponseStatusSucceeded:
+		return true
+	case CheckRunResponseStatusTimeout:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for CheckStatus.
 const (
 	DEGRADED CheckStatus = "DEGRADED"
@@ -303,6 +357,7 @@ const (
 	LATE     CheckStatus = "LATE"
 	NEW      CheckStatus = "NEW"
 	PAUSED   CheckStatus = "PAUSED"
+	UNKNOWN  CheckStatus = "UNKNOWN"
 	UP       CheckStatus = "UP"
 )
 
@@ -318,6 +373,8 @@ func (e CheckStatus) Valid() bool {
 	case NEW:
 		return true
 	case PAUSED:
+		return true
+	case UNKNOWN:
 		return true
 	case UP:
 		return true
@@ -399,6 +456,7 @@ const (
 	ENTERPRISE PlanType = "ENTERPRISE"
 	FREE       PlanType = "FREE"
 	PRO        PlanType = "PRO"
+	SCALE      PlanType = "SCALE"
 )
 
 // Valid indicates whether the value is a known member of the PlanType enum.
@@ -413,6 +471,8 @@ func (e PlanType) Valid() bool {
 	case FREE:
 		return true
 	case PRO:
+		return true
+	case SCALE:
 		return true
 	default:
 		return false
@@ -494,6 +554,30 @@ func (e ProjectRole) Valid() bool {
 	}
 }
 
+// Defines values for ReportGenerateRequestPeriod.
+const (
+	ReportGenerateRequestPeriodN24h ReportGenerateRequestPeriod = "24h"
+	ReportGenerateRequestPeriodN30d ReportGenerateRequestPeriod = "30d"
+	ReportGenerateRequestPeriodN7d  ReportGenerateRequestPeriod = "7d"
+	ReportGenerateRequestPeriodN90d ReportGenerateRequestPeriod = "90d"
+)
+
+// Valid indicates whether the value is a known member of the ReportGenerateRequestPeriod enum.
+func (e ReportGenerateRequestPeriod) Valid() bool {
+	switch e {
+	case ReportGenerateRequestPeriodN24h:
+		return true
+	case ReportGenerateRequestPeriodN30d:
+		return true
+	case ReportGenerateRequestPeriodN7d:
+		return true
+	case ReportGenerateRequestPeriodN90d:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ScheduleType.
 const (
 	CRON     ScheduleType = "CRON"
@@ -506,6 +590,54 @@ func (e ScheduleType) Valid() bool {
 	case CRON:
 		return true
 	case INTERVAL:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScheduledReportCreatePeriod.
+const (
+	ScheduledReportCreatePeriodN24h ScheduledReportCreatePeriod = "24h"
+	ScheduledReportCreatePeriodN30d ScheduledReportCreatePeriod = "30d"
+	ScheduledReportCreatePeriodN7d  ScheduledReportCreatePeriod = "7d"
+	ScheduledReportCreatePeriodN90d ScheduledReportCreatePeriod = "90d"
+)
+
+// Valid indicates whether the value is a known member of the ScheduledReportCreatePeriod enum.
+func (e ScheduledReportCreatePeriod) Valid() bool {
+	switch e {
+	case ScheduledReportCreatePeriodN24h:
+		return true
+	case ScheduledReportCreatePeriodN30d:
+		return true
+	case ScheduledReportCreatePeriodN7d:
+		return true
+	case ScheduledReportCreatePeriodN90d:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ScheduledReportUpdatePeriod.
+const (
+	ScheduledReportUpdatePeriodN24h ScheduledReportUpdatePeriod = "24h"
+	ScheduledReportUpdatePeriodN30d ScheduledReportUpdatePeriod = "30d"
+	ScheduledReportUpdatePeriodN7d  ScheduledReportUpdatePeriod = "7d"
+	ScheduledReportUpdatePeriodN90d ScheduledReportUpdatePeriod = "90d"
+)
+
+// Valid indicates whether the value is a known member of the ScheduledReportUpdatePeriod enum.
+func (e ScheduledReportUpdatePeriod) Valid() bool {
+	switch e {
+	case ScheduledReportUpdatePeriodN24h:
+		return true
+	case ScheduledReportUpdatePeriodN30d:
+		return true
+	case ScheduledReportUpdatePeriodN7d:
+		return true
+	case ScheduledReportUpdatePeriodN90d:
 		return true
 	default:
 		return false
@@ -865,6 +997,7 @@ type CheckResponse struct {
 	AuthMethod                   *AuthMethod             `json:"auth_method,omitempty"`
 	AuthPassword                 *string                 `json:"auth_password,omitempty"`
 	AuthUsername                 *string                 `json:"auth_username,omitempty"`
+	BadgeId                      *string                 `json:"badge_id,omitempty"`
 	BotUaComparisonEnabled       *bool                   `json:"bot_ua_comparison_enabled,omitempty"`
 	BotUaInterval                *int                    `json:"bot_ua_interval,omitempty"`
 	BotUaState                   *BotUaStateResponse     `json:"bot_ua_state,omitempty"`
@@ -926,7 +1059,9 @@ type CheckResponse struct {
 	DomainAlertEnabled           *bool                   `json:"domain_alert_enabled,omitempty"`
 	DomainExpiry                 *string                 `json:"domain_expiry,omitempty"`
 	DomainRegistrar              *string                 `json:"domain_registrar,omitempty"`
+	EffectiveInterval            *int                    `json:"effective_interval,omitempty"`
 	EscalationPolicyId           *int                    `json:"escalation_policy_id,omitempty"`
+	EscalationPolicyName         *string                 `json:"escalation_policy_name,omitempty"`
 	ExpectedStatusCodes          *[]int                  `json:"expected_status_codes,omitempty"`
 	FlapDetectionEnabled         *bool                   `json:"flap_detection_enabled,omitempty"`
 	FlapThreshold                *int                    `json:"flap_threshold,omitempty"`
@@ -948,90 +1083,134 @@ type CheckResponse struct {
 	HttpFormLoginEnabled         *bool                   `json:"http_form_login_enabled,omitempty"`
 	HttpFormLoginSuccessText     *string                 `json:"http_form_login_success_text,omitempty"`
 	HttpFormLoginUrl             *string                 `json:"http_form_login_url,omitempty"`
-	HttpHeaders                  *map[string]interface{} `json:"http_headers,omitempty"`
-	HttpMethod                   *string                 `json:"http_method,omitempty"`
-	Id                           int                     `json:"id"`
-	Interval                     *int                    `json:"interval,omitempty"`
-	IsActive                     *bool                   `json:"is_active,omitempty"`
-	LastDuration                 *int                    `json:"last_duration,omitempty"`
-	LastPing                     *string                 `json:"last_ping,omitempty"`
-	LastPingIp                   *string                 `json:"last_ping_ip,omitempty"`
-	LastPingUserAgent            *string                 `json:"last_ping_user_agent,omitempty"`
-	LastStart                    *string                 `json:"last_start,omitempty"`
-	MailBlacklistServers         *string                 `json:"mail_blacklist_servers,omitempty"`
-	MailCheckBlacklist           *bool                   `json:"mail_check_blacklist,omitempty"`
-	MailCheckDkim                *bool                   `json:"mail_check_dkim,omitempty"`
-	MailCheckDmarc               *bool                   `json:"mail_check_dmarc,omitempty"`
-	MailCheckPtr                 *bool                   `json:"mail_check_ptr,omitempty"`
-	MailCheckSpf                 *bool                   `json:"mail_check_spf,omitempty"`
-	MailDkimSelectors            *string                 `json:"mail_dkim_selectors,omitempty"`
-	MailDomain                   *string                 `json:"mail_domain,omitempty"`
-	MailGrade                    *string                 `json:"mail_grade,omitempty"`
-	MailImapEnabled              *bool                   `json:"mail_imap_enabled,omitempty"`
-	MailImapPort                 *int                    `json:"mail_imap_port,omitempty"`
-	MailImapSsl                  *bool                   `json:"mail_imap_ssl,omitempty"`
-	MailPop3Enabled              *bool                   `json:"mail_pop3_enabled,omitempty"`
-	MailPop3Port                 *int                    `json:"mail_pop3_port,omitempty"`
-	MailPop3Ssl                  *bool                   `json:"mail_pop3_ssl,omitempty"`
-	MailResults                  *map[string]interface{} `json:"mail_results,omitempty"`
-	MailScore                    *int                    `json:"mail_score,omitempty"`
-	MailSmtpEnabled              *bool                   `json:"mail_smtp_enabled,omitempty"`
-	MailSmtpOpenRelay            *bool                   `json:"mail_smtp_open_relay,omitempty"`
-	MailSmtpPort                 *int                    `json:"mail_smtp_port,omitempty"`
-	MailSmtpStarttls             *bool                   `json:"mail_smtp_starttls,omitempty"`
-	Name                         string                  `json:"name"`
-	NoFreshData                  *bool                   `json:"no_fresh_data,omitempty"`
-	OidcConfig                   *map[string]interface{} `json:"oidc_config,omitempty"`
-	OidcRealmStatuses            *map[string]interface{} `json:"oidc_realm_statuses,omitempty"`
-	OrganizationId               *int                    `json:"organization_id,omitempty"`
-	OrganizationName             *string                 `json:"organization_name,omitempty"`
-	OwnerEmail                   *string                 `json:"owner_email,omitempty"`
-	PagespeedBudgetLoadMs        *int                    `json:"pagespeed_budget_load_ms,omitempty"`
-	PagespeedBudgetScore         *int                    `json:"pagespeed_budget_score,omitempty"`
-	PagespeedBudgetSizeKb        *int                    `json:"pagespeed_budget_size_kb,omitempty"`
-	PagespeedEnabled             *bool                   `json:"pagespeed_enabled,omitempty"`
-	PagespeedExcludedLocations   *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
-	PagespeedGrade               *string                 `json:"pagespeed_grade,omitempty"`
-	PagespeedInterval            *int                    `json:"pagespeed_interval,omitempty"`
-	PagespeedResults             *map[string]interface{} `json:"pagespeed_results,omitempty"`
-	PagespeedScore               *int                    `json:"pagespeed_score,omitempty"`
-	PausedAt                     *string                 `json:"paused_at,omitempty"`
-	PingCount                    *int                    `json:"ping_count,omitempty"`
-	Port                         *int                    `json:"port,omitempty"`
-	ProjectId                    *int                    `json:"project_id,omitempty"`
-	ProjectName                  *string                 `json:"project_name,omitempty"`
-	ResponseAssertions           *[]interface{}          `json:"response_assertions,omitempty"`
-	ResponseTime                 *int                    `json:"response_time,omitempty"`
-	RunbookUrl                   *string                 `json:"runbook_url,omitempty"`
-	ScheduleType                 *ScheduleType           `json:"schedule_type,omitempty"`
-	SecurityHeadersGrade         *string                 `json:"security_headers_grade,omitempty"`
-	SecurityHeadersScore         *int                    `json:"security_headers_score,omitempty"`
-	SslAlertChannelIds           *string                 `json:"ssl_alert_channel_ids,omitempty"`
-	SslAlertDays                 *string                 `json:"ssl_alert_days,omitempty"`
-	SslAlertEnabled              *bool                   `json:"ssl_alert_enabled,omitempty"`
-	SslCaaHasRecord              *bool                   `json:"ssl_caa_has_record,omitempty"`
-	SslCaaRecords                *string                 `json:"ssl_caa_records,omitempty"`
-	SslCaaStatus                 *string                 `json:"ssl_caa_status,omitempty"`
-	SslCaaValid                  *bool                   `json:"ssl_caa_valid,omitempty"`
-	SslChainError                *string                 `json:"ssl_chain_error,omitempty"`
-	SslChainValid                *bool                   `json:"ssl_chain_valid,omitempty"`
-	SslChainWarning              *string                 `json:"ssl_chain_warning,omitempty"`
-	SslCipherStrength            *int                    `json:"ssl_cipher_strength,omitempty"`
-	SslCipherSuite               *string                 `json:"ssl_cipher_suite,omitempty"`
-	SslExpiry                    *string                 `json:"ssl_expiry,omitempty"`
-	SslHstsEnabled               *bool                   `json:"ssl_hsts_enabled,omitempty"`
-	SslHstsMaxAge                *int                    `json:"ssl_hsts_max_age,omitempty"`
-	SslIssuer                    *string                 `json:"ssl_issuer,omitempty"`
-	SslTlsVersion                *string                 `json:"ssl_tls_version,omitempty"`
-	SslVerify                    *bool                   `json:"ssl_verify,omitempty"`
-	Status                       CheckStatus             `json:"status"`
-	Timeout                      *int                    `json:"timeout,omitempty"`
-	TracerouteOnTimeout          *bool                   `json:"traceroute_on_timeout,omitempty"`
-	Type                         *string                 `json:"type,omitempty"`
-	UpdatedAt                    string                  `json:"updated_at"`
-	Url                          *string                 `json:"url,omitempty"`
-	UserId                       *int                    `json:"user_id,omitempty"`
-	Uuid                         string                  `json:"uuid"`
+
+	// HttpHeaders Header names; every value is '********'.
+	HttpHeaders                *map[string]interface{} `json:"http_headers,omitempty"`
+	HttpMethod                 *string                 `json:"http_method,omitempty"`
+	Id                         int                     `json:"id"`
+	Interval                   *int                    `json:"interval,omitempty"`
+	IntervalClamped            *bool                   `json:"interval_clamped,omitempty"`
+	IsActive                   *bool                   `json:"is_active,omitempty"`
+	LastDuration               *int                    `json:"last_duration,omitempty"`
+	LastPing                   *string                 `json:"last_ping,omitempty"`
+	LastPingIp                 *string                 `json:"last_ping_ip,omitempty"`
+	LastPingUserAgent          *string                 `json:"last_ping_user_agent,omitempty"`
+	LastStart                  *string                 `json:"last_start,omitempty"`
+	MailBlacklistServers       *string                 `json:"mail_blacklist_servers,omitempty"`
+	MailCheckBlacklist         *bool                   `json:"mail_check_blacklist,omitempty"`
+	MailCheckDkim              *bool                   `json:"mail_check_dkim,omitempty"`
+	MailCheckDmarc             *bool                   `json:"mail_check_dmarc,omitempty"`
+	MailCheckPtr               *bool                   `json:"mail_check_ptr,omitempty"`
+	MailCheckSpf               *bool                   `json:"mail_check_spf,omitempty"`
+	MailDkimSelectors          *string                 `json:"mail_dkim_selectors,omitempty"`
+	MailDomain                 *string                 `json:"mail_domain,omitempty"`
+	MailGrade                  *string                 `json:"mail_grade,omitempty"`
+	MailImapEnabled            *bool                   `json:"mail_imap_enabled,omitempty"`
+	MailImapPort               *int                    `json:"mail_imap_port,omitempty"`
+	MailImapSsl                *bool                   `json:"mail_imap_ssl,omitempty"`
+	MailPop3Enabled            *bool                   `json:"mail_pop3_enabled,omitempty"`
+	MailPop3Port               *int                    `json:"mail_pop3_port,omitempty"`
+	MailPop3Ssl                *bool                   `json:"mail_pop3_ssl,omitempty"`
+	MailResults                *map[string]interface{} `json:"mail_results,omitempty"`
+	MailScore                  *int                    `json:"mail_score,omitempty"`
+	MailSmtpEnabled            *bool                   `json:"mail_smtp_enabled,omitempty"`
+	MailSmtpOpenRelay          *bool                   `json:"mail_smtp_open_relay,omitempty"`
+	MailSmtpPort               *int                    `json:"mail_smtp_port,omitempty"`
+	MailSmtpStarttls           *bool                   `json:"mail_smtp_starttls,omitempty"`
+	Name                       string                  `json:"name"`
+	NoFreshData                *bool                   `json:"no_fresh_data,omitempty"`
+	OidcConfig                 *map[string]interface{} `json:"oidc_config,omitempty"`
+	OidcRealmStatuses          *map[string]interface{} `json:"oidc_realm_statuses,omitempty"`
+	OrganizationId             *int                    `json:"organization_id,omitempty"`
+	OrganizationName           *string                 `json:"organization_name,omitempty"`
+	OwnerEmail                 *string                 `json:"owner_email,omitempty"`
+	PagespeedBudgetLoadMs      *int                    `json:"pagespeed_budget_load_ms,omitempty"`
+	PagespeedBudgetScore       *int                    `json:"pagespeed_budget_score,omitempty"`
+	PagespeedBudgetSizeKb      *int                    `json:"pagespeed_budget_size_kb,omitempty"`
+	PagespeedEnabled           *bool                   `json:"pagespeed_enabled,omitempty"`
+	PagespeedExcludedLocations *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
+	PagespeedGrade             *string                 `json:"pagespeed_grade,omitempty"`
+	PagespeedInterval          *int                    `json:"pagespeed_interval,omitempty"`
+	PagespeedResults           *map[string]interface{} `json:"pagespeed_results,omitempty"`
+	PagespeedScore             *int                    `json:"pagespeed_score,omitempty"`
+	PausedAt                   *string                 `json:"paused_at,omitempty"`
+	PausedReason               *string                 `json:"paused_reason,omitempty"`
+	PingCount                  *int                    `json:"ping_count,omitempty"`
+	Port                       *int                    `json:"port,omitempty"`
+	ProjectId                  *int                    `json:"project_id,omitempty"`
+	ProjectName                *string                 `json:"project_name,omitempty"`
+	ResponseAssertions         *[]interface{}          `json:"response_assertions,omitempty"`
+	ResponseTime               *int                    `json:"response_time,omitempty"`
+	RunbookUrl                 *string                 `json:"runbook_url,omitempty"`
+	ScheduleType               *ScheduleType           `json:"schedule_type,omitempty"`
+	SecurityHeadersGrade       *string                 `json:"security_headers_grade,omitempty"`
+	SecurityHeadersScore       *int                    `json:"security_headers_score,omitempty"`
+	SslAlertChannelIds         *string                 `json:"ssl_alert_channel_ids,omitempty"`
+	SslAlertDays               *string                 `json:"ssl_alert_days,omitempty"`
+	SslAlertEnabled            *bool                   `json:"ssl_alert_enabled,omitempty"`
+	SslCaaHasRecord            *bool                   `json:"ssl_caa_has_record,omitempty"`
+	SslCaaRecords              *string                 `json:"ssl_caa_records,omitempty"`
+	SslCaaStatus               *string                 `json:"ssl_caa_status,omitempty"`
+	SslCaaValid                *bool                   `json:"ssl_caa_valid,omitempty"`
+	SslChainError              *string                 `json:"ssl_chain_error,omitempty"`
+	SslChainValid              *bool                   `json:"ssl_chain_valid,omitempty"`
+	SslChainWarning            *string                 `json:"ssl_chain_warning,omitempty"`
+	SslCipherStrength          *int                    `json:"ssl_cipher_strength,omitempty"`
+	SslCipherSuite             *string                 `json:"ssl_cipher_suite,omitempty"`
+	SslExpiry                  *string                 `json:"ssl_expiry,omitempty"`
+	SslHstsEnabled             *bool                   `json:"ssl_hsts_enabled,omitempty"`
+	SslHstsMaxAge              *int                    `json:"ssl_hsts_max_age,omitempty"`
+	SslIssuer                  *string                 `json:"ssl_issuer,omitempty"`
+	SslTlsVersion              *string                 `json:"ssl_tls_version,omitempty"`
+	SslVerify                  *bool                   `json:"ssl_verify,omitempty"`
+	Status                     CheckStatus             `json:"status"`
+	Timeout                    *int                    `json:"timeout,omitempty"`
+	TracerouteOnTimeout        *bool                   `json:"traceroute_on_timeout,omitempty"`
+	Type                       *string                 `json:"type,omitempty"`
+	UpdatedAt                  string                  `json:"updated_at"`
+	Url                        *string                 `json:"url,omitempty"`
+	UserId                     *int                    `json:"user_id,omitempty"`
+	Uuid                       string                  `json:"uuid"`
+}
+
+// CheckRunNowResponse POST /api/checks/{id}/run-now. queued/check_id/check_type are the original fields.
+type CheckRunNowResponse struct {
+	CheckId     int                       `json:"check_id"`
+	CheckType   string                    `json:"check_type"`
+	DeadlineAt  string                    `json:"deadline_at"`
+	Locations   *int                      `json:"locations,omitempty"`
+	Queued      bool                      `json:"queued"`
+	RequestedAt string                    `json:"requested_at"`
+	RunId       string                    `json:"run_id"`
+	Status      CheckRunNowResponseStatus `json:"status"`
+}
+
+// CheckRunNowResponseStatus defines model for CheckRunNowResponse.Status.
+type CheckRunNowResponseStatus string
+
+// CheckRunResponse GET /api/checks/{id}/runs/{run_id}. result is set only when status is succeeded;
+// error only when status is failed or timeout.
+type CheckRunResponse struct {
+	CheckId     int                    `json:"check_id"`
+	DeadlineAt  string                 `json:"deadline_at"`
+	Error       *string                `json:"error,omitempty"`
+	FinishedAt  *string                `json:"finished_at,omitempty"`
+	RequestedAt string                 `json:"requested_at"`
+	Result      *CheckRunResult        `json:"result,omitempty"`
+	RunId       string                 `json:"run_id"`
+	StartedAt   *string                `json:"started_at,omitempty"`
+	Status      CheckRunResponseStatus `json:"status"`
+}
+
+// CheckRunResponseStatus defines model for CheckRunResponse.Status.
+type CheckRunResponseStatus string
+
+// CheckRunResult defines model for CheckRunResult.
+type CheckRunResult struct {
+	CheckLogId     *int    `json:"check_log_id,omitempty"`
+	Message        *string `json:"message,omitempty"`
+	ResponseTimeMs *int    `json:"response_time_ms,omitempty"`
+	Status         string  `json:"status"`
 }
 
 // CheckStatus defines model for CheckStatus.
@@ -1110,47 +1289,49 @@ type CheckUpdate struct {
 	HttpFormLoginEnabled         *bool                   `json:"http_form_login_enabled,omitempty"`
 	HttpFormLoginSuccessText     *string                 `json:"http_form_login_success_text,omitempty"`
 	HttpFormLoginUrl             *string                 `json:"http_form_login_url,omitempty"`
-	HttpHeaders                  *map[string]interface{} `json:"http_headers,omitempty"`
-	HttpMethod                   *string                 `json:"http_method,omitempty"`
-	Interval                     *int                    `json:"interval,omitempty"`
-	IsActive                     *bool                   `json:"is_active,omitempty"`
-	MailBlacklistServers         *string                 `json:"mail_blacklist_servers,omitempty"`
-	MailCheckBlacklist           *bool                   `json:"mail_check_blacklist,omitempty"`
-	MailCheckDkim                *bool                   `json:"mail_check_dkim,omitempty"`
-	MailCheckDmarc               *bool                   `json:"mail_check_dmarc,omitempty"`
-	MailCheckPtr                 *bool                   `json:"mail_check_ptr,omitempty"`
-	MailCheckSpf                 *bool                   `json:"mail_check_spf,omitempty"`
-	MailDkimSelectors            *string                 `json:"mail_dkim_selectors,omitempty"`
-	MailDomain                   *string                 `json:"mail_domain,omitempty"`
-	MailImapEnabled              *bool                   `json:"mail_imap_enabled,omitempty"`
-	MailImapPort                 *int                    `json:"mail_imap_port,omitempty"`
-	MailImapSsl                  *bool                   `json:"mail_imap_ssl,omitempty"`
-	MailPop3Enabled              *bool                   `json:"mail_pop3_enabled,omitempty"`
-	MailPop3Port                 *int                    `json:"mail_pop3_port,omitempty"`
-	MailPop3Ssl                  *bool                   `json:"mail_pop3_ssl,omitempty"`
-	MailSmtpEnabled              *bool                   `json:"mail_smtp_enabled,omitempty"`
-	MailSmtpOpenRelay            *bool                   `json:"mail_smtp_open_relay,omitempty"`
-	MailSmtpPort                 *int                    `json:"mail_smtp_port,omitempty"`
-	MailSmtpStarttls             *bool                   `json:"mail_smtp_starttls,omitempty"`
-	Name                         *string                 `json:"name,omitempty"`
-	OidcConfig                   *map[string]interface{} `json:"oidc_config,omitempty"`
-	PagespeedBudgetLoadMs        *int                    `json:"pagespeed_budget_load_ms,omitempty"`
-	PagespeedBudgetScore         *int                    `json:"pagespeed_budget_score,omitempty"`
-	PagespeedBudgetSizeKb        *int                    `json:"pagespeed_budget_size_kb,omitempty"`
-	PagespeedEnabled             *bool                   `json:"pagespeed_enabled,omitempty"`
-	PagespeedExcludedLocations   *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
-	PagespeedInterval            *int                    `json:"pagespeed_interval,omitempty"`
-	PingCount                    *int                    `json:"ping_count,omitempty"`
-	Port                         *int                    `json:"port,omitempty"`
-	ProjectId                    *int                    `json:"project_id,omitempty"`
-	ResponseAssertions           *[]interface{}          `json:"response_assertions,omitempty"`
-	RunbookUrl                   *string                 `json:"runbook_url,omitempty"`
-	ScheduleType                 *ScheduleType           `json:"schedule_type,omitempty"`
-	SslVerify                    *bool                   `json:"ssl_verify,omitempty"`
-	Timeout                      *int                    `json:"timeout,omitempty"`
-	TracerouteOnTimeout          *bool                   `json:"traceroute_on_timeout,omitempty"`
-	Type                         *string                 `json:"type,omitempty"`
-	Url                          *string                 `json:"url,omitempty"`
+
+	// HttpHeaders Complete header set. For a stored name, null, '' or '********' keeps the stored value; names left out are removed; {} removes all.
+	HttpHeaders                *map[string]interface{} `json:"http_headers,omitempty"`
+	HttpMethod                 *string                 `json:"http_method,omitempty"`
+	Interval                   *int                    `json:"interval,omitempty"`
+	IsActive                   *bool                   `json:"is_active,omitempty"`
+	MailBlacklistServers       *string                 `json:"mail_blacklist_servers,omitempty"`
+	MailCheckBlacklist         *bool                   `json:"mail_check_blacklist,omitempty"`
+	MailCheckDkim              *bool                   `json:"mail_check_dkim,omitempty"`
+	MailCheckDmarc             *bool                   `json:"mail_check_dmarc,omitempty"`
+	MailCheckPtr               *bool                   `json:"mail_check_ptr,omitempty"`
+	MailCheckSpf               *bool                   `json:"mail_check_spf,omitempty"`
+	MailDkimSelectors          *string                 `json:"mail_dkim_selectors,omitempty"`
+	MailDomain                 *string                 `json:"mail_domain,omitempty"`
+	MailImapEnabled            *bool                   `json:"mail_imap_enabled,omitempty"`
+	MailImapPort               *int                    `json:"mail_imap_port,omitempty"`
+	MailImapSsl                *bool                   `json:"mail_imap_ssl,omitempty"`
+	MailPop3Enabled            *bool                   `json:"mail_pop3_enabled,omitempty"`
+	MailPop3Port               *int                    `json:"mail_pop3_port,omitempty"`
+	MailPop3Ssl                *bool                   `json:"mail_pop3_ssl,omitempty"`
+	MailSmtpEnabled            *bool                   `json:"mail_smtp_enabled,omitempty"`
+	MailSmtpOpenRelay          *bool                   `json:"mail_smtp_open_relay,omitempty"`
+	MailSmtpPort               *int                    `json:"mail_smtp_port,omitempty"`
+	MailSmtpStarttls           *bool                   `json:"mail_smtp_starttls,omitempty"`
+	Name                       *string                 `json:"name,omitempty"`
+	OidcConfig                 *map[string]interface{} `json:"oidc_config,omitempty"`
+	PagespeedBudgetLoadMs      *int                    `json:"pagespeed_budget_load_ms,omitempty"`
+	PagespeedBudgetScore       *int                    `json:"pagespeed_budget_score,omitempty"`
+	PagespeedBudgetSizeKb      *int                    `json:"pagespeed_budget_size_kb,omitempty"`
+	PagespeedEnabled           *bool                   `json:"pagespeed_enabled,omitempty"`
+	PagespeedExcludedLocations *[]int                  `json:"pagespeed_excluded_locations,omitempty"`
+	PagespeedInterval          *int                    `json:"pagespeed_interval,omitempty"`
+	PingCount                  *int                    `json:"ping_count,omitempty"`
+	Port                       *int                    `json:"port,omitempty"`
+	ProjectId                  *int                    `json:"project_id,omitempty"`
+	ResponseAssertions         *[]interface{}          `json:"response_assertions,omitempty"`
+	RunbookUrl                 *string                 `json:"runbook_url,omitempty"`
+	ScheduleType               *ScheduleType           `json:"schedule_type,omitempty"`
+	SslVerify                  *bool                   `json:"ssl_verify,omitempty"`
+	Timeout                    *int                    `json:"timeout,omitempty"`
+	TracerouteOnTimeout        *bool                   `json:"traceroute_on_timeout,omitempty"`
+	Type                       *string                 `json:"type,omitempty"`
+	Url                        *string                 `json:"url,omitempty"`
 }
 
 // CloudIncident defines model for CloudIncident.
@@ -1173,6 +1354,34 @@ type CloudProviderStatusItem struct {
 	Summary               *string                   `json:"summary,omitempty"`
 }
 
+// CloudStatusEvent defines model for CloudStatusEvent.
+type CloudStatusEvent struct {
+	IncidentRefs *[]CloudStatusIncidentRef `json:"incident_refs,omitempty"`
+	NewStatus    string                    `json:"new_status"`
+	ObservedAt   string                    `json:"observed_at"`
+	OldStatus    *string                   `json:"old_status,omitempty"`
+	ReportedAt   *string                   `json:"reported_at,omitempty"`
+	Source       string                    `json:"source"`
+	Summary      *string                   `json:"summary,omitempty"`
+}
+
+// CloudStatusHistoryResponse defines model for CloudStatusHistoryResponse.
+type CloudStatusHistoryResponse struct {
+	Days      int                `json:"days"`
+	Events    []CloudStatusEvent `json:"events"`
+	Provider  string             `json:"provider"`
+	Truncated bool               `json:"truncated"`
+}
+
+// CloudStatusIncidentRef defines model for CloudStatusIncidentRef.
+type CloudStatusIncidentRef struct {
+	CreatedAt     *string `json:"created_at,omitempty"`
+	FirstUpdateAt *string `json:"first_update_at,omitempty"`
+	Id            *string `json:"id,omitempty"`
+	Name          *string `json:"name,omitempty"`
+	Url           *string `json:"url,omitempty"`
+}
+
 // CloudSubscriptionUpsert defines model for CloudSubscriptionUpsert.
 type CloudSubscriptionUpsert struct {
 	NotifyOnDegraded *bool  `json:"notify_on_degraded,omitempty"`
@@ -1183,25 +1392,27 @@ type CloudSubscriptionUpsert struct {
 
 // ComponentCreate defines model for ComponentCreate.
 type ComponentCreate struct {
-	AgentId       *int    `json:"agent_id,omitempty"`
-	CheckId       *int    `json:"check_id,omitempty"`
-	Description   *string `json:"description,omitempty"`
-	GeoLocationId *int    `json:"geo_location_id,omitempty"`
-	GroupId       *int    `json:"group_id,omitempty"`
-	Name          *string `json:"name,omitempty"`
-	ShowLatency   *bool   `json:"show_latency,omitempty"`
-	ShowUptime    *bool   `json:"show_uptime,omitempty"`
-	Status        *string `json:"status,omitempty"`
+	AgentId             *int    `json:"agent_id,omitempty"`
+	CheckId             *int    `json:"check_id,omitempty"`
+	Description         *string `json:"description,omitempty"`
+	GeoLocationId       *int    `json:"geo_location_id,omitempty"`
+	GroupId             *int    `json:"group_id,omitempty"`
+	Name                *string `json:"name,omitempty"`
+	ShowIncidentHistory *bool   `json:"show_incident_history,omitempty"`
+	ShowLatency         *bool   `json:"show_latency,omitempty"`
+	ShowUptime          *bool   `json:"show_uptime,omitempty"`
+	Status              *string `json:"status,omitempty"`
 }
 
 // ComponentEdit defines model for ComponentEdit.
 type ComponentEdit struct {
-	Description *string `json:"description,omitempty"`
-	GroupId     *int    `json:"group_id,omitempty"`
-	Name        *string `json:"name,omitempty"`
-	ShowLatency *bool   `json:"show_latency,omitempty"`
-	ShowUptime  *bool   `json:"show_uptime,omitempty"`
-	Status      *string `json:"status,omitempty"`
+	Description         *string `json:"description,omitempty"`
+	GroupId             *int    `json:"group_id,omitempty"`
+	Name                *string `json:"name,omitempty"`
+	ShowIncidentHistory *bool   `json:"show_incident_history,omitempty"`
+	ShowLatency         *bool   `json:"show_latency,omitempty"`
+	ShowUptime          *bool   `json:"show_uptime,omitempty"`
+	Status              *string `json:"status,omitempty"`
 }
 
 // ComponentOrder defines model for ComponentOrder.
@@ -1772,7 +1983,7 @@ type OncallScheduleLayerResponse struct {
 
 // OncallScheduleOverrideResponse defines model for OncallScheduleOverrideResponse.
 type OncallScheduleOverrideResponse struct {
-	CreatedById int     `json:"created_by_id"`
+	CreatedById *int    `json:"created_by_id,omitempty"`
 	EndTime     *string `json:"end_time,omitempty"`
 	Id          int     `json:"id"`
 	Reason      *string `json:"reason,omitempty"`
@@ -1798,7 +2009,7 @@ type OncallScheduleParticipantResponse struct {
 // OncallScheduleResponse defines model for OncallScheduleResponse.
 type OncallScheduleResponse struct {
 	CreatedAt      *string                              `json:"created_at,omitempty"`
-	CreatedById    int                                  `json:"created_by_id"`
+	CreatedById    *int                                 `json:"created_by_id,omitempty"`
 	CurrentOncall  *OncallScheduleCurrentUserResponse   `json:"current_oncall,omitempty"`
 	Id             int                                  `json:"id"`
 	IsActive       bool                                 `json:"is_active"`
@@ -2185,7 +2396,7 @@ type PlaybookCreate struct {
 // PlaybookResponse defines model for PlaybookResponse.
 type PlaybookResponse struct {
 	CreatedAt                    string                  `json:"created_at"`
-	CreatedById                  int                     `json:"created_by_id"`
+	CreatedById                  *int                    `json:"created_by_id,omitempty"`
 	Description                  *string                 `json:"description"`
 	Id                           int                     `json:"id"`
 	IsActive                     bool                    `json:"is_active"`
@@ -2303,14 +2514,17 @@ type ProjectUpdate struct {
 
 // ReportGenerateRequest defines model for ReportGenerateRequest.
 type ReportGenerateRequest struct {
-	Format        *string   `json:"format,omitempty"`
-	Period        *string   `json:"period,omitempty"`
-	Scope         string    `json:"scope"`
-	ScopeCheckIds *[]int    `json:"scope_check_ids,omitempty"`
-	ScopeId       int       `json:"scope_id"`
-	Sections      *[]string `json:"sections,omitempty"`
-	Timezone      *string   `json:"timezone,omitempty"`
+	Format        *string                      `json:"format,omitempty"`
+	Period        *ReportGenerateRequestPeriod `json:"period,omitempty"`
+	Scope         string                       `json:"scope"`
+	ScopeCheckIds *[]int                       `json:"scope_check_ids,omitempty"`
+	ScopeId       int                          `json:"scope_id"`
+	Sections      *[]string                    `json:"sections,omitempty"`
+	Timezone      *string                      `json:"timezone,omitempty"`
 }
+
+// ReportGenerateRequestPeriod defines model for ReportGenerateRequest.Period.
+type ReportGenerateRequestPeriod string
 
 // ReportResponse defines model for ReportResponse.
 type ReportResponse struct {
@@ -2388,6 +2602,7 @@ type SLOResponse struct {
 	IsActive                bool     `json:"is_active"`
 	LastComputedAt          *string  `json:"last_computed_at,omitempty"`
 	LatencyThresholdMs      *int     `json:"latency_threshold_ms,omitempty"`
+	MeetsTarget             *bool    `json:"meets_target,omitempty"`
 	NotifyOnBudgetExhausted bool     `json:"notify_on_budget_exhausted"`
 	NotifyOnBudgetWarn      bool     `json:"notify_on_budget_warn"`
 	SliType                 string   `json:"sli_type"`
@@ -2464,18 +2679,21 @@ type ScheduleUpdate struct {
 
 // ScheduledReportCreate defines model for ScheduledReportCreate.
 type ScheduledReportCreate struct {
-	EmailRecipients string    `json:"email_recipients"`
-	Format          *string   `json:"format,omitempty"`
-	Name            string    `json:"name"`
-	Period          *string   `json:"period,omitempty"`
-	Schedule        string    `json:"schedule"`
-	Scope           string    `json:"scope"`
-	ScopeCheckIds   *[]int    `json:"scope_check_ids,omitempty"`
-	ScopeId         int       `json:"scope_id"`
-	Sections        *[]string `json:"sections,omitempty"`
-	SendHour        *int      `json:"send_hour,omitempty"`
-	SendWeekday     *int      `json:"send_weekday,omitempty"`
+	EmailRecipients string                       `json:"email_recipients"`
+	Format          *string                      `json:"format,omitempty"`
+	Name            string                       `json:"name"`
+	Period          *ScheduledReportCreatePeriod `json:"period,omitempty"`
+	Schedule        string                       `json:"schedule"`
+	Scope           string                       `json:"scope"`
+	ScopeCheckIds   *[]int                       `json:"scope_check_ids,omitempty"`
+	ScopeId         int                          `json:"scope_id"`
+	Sections        *[]string                    `json:"sections,omitempty"`
+	SendHour        *int                         `json:"send_hour,omitempty"`
+	SendWeekday     *int                         `json:"send_weekday,omitempty"`
 }
+
+// ScheduledReportCreatePeriod defines model for ScheduledReportCreate.Period.
+type ScheduledReportCreatePeriod string
 
 // ScheduledReportResponse defines model for ScheduledReportResponse.
 type ScheduledReportResponse struct {
@@ -2500,19 +2718,22 @@ type ScheduledReportResponse struct {
 
 // ScheduledReportUpdate defines model for ScheduledReportUpdate.
 type ScheduledReportUpdate struct {
-	EmailRecipients *string   `json:"email_recipients,omitempty"`
-	Format          *string   `json:"format,omitempty"`
-	IsActive        *bool     `json:"is_active,omitempty"`
-	Name            *string   `json:"name,omitempty"`
-	Period          *string   `json:"period,omitempty"`
-	Schedule        *string   `json:"schedule,omitempty"`
-	Scope           *string   `json:"scope,omitempty"`
-	ScopeCheckIds   *[]int    `json:"scope_check_ids,omitempty"`
-	ScopeId         *int      `json:"scope_id,omitempty"`
-	Sections        *[]string `json:"sections,omitempty"`
-	SendHour        *int      `json:"send_hour,omitempty"`
-	SendWeekday     *int      `json:"send_weekday,omitempty"`
+	EmailRecipients *string                      `json:"email_recipients,omitempty"`
+	Format          *string                      `json:"format,omitempty"`
+	IsActive        *bool                        `json:"is_active,omitempty"`
+	Name            *string                      `json:"name,omitempty"`
+	Period          *ScheduledReportUpdatePeriod `json:"period,omitempty"`
+	Schedule        *string                      `json:"schedule,omitempty"`
+	Scope           *string                      `json:"scope,omitempty"`
+	ScopeCheckIds   *[]int                       `json:"scope_check_ids,omitempty"`
+	ScopeId         *int                         `json:"scope_id,omitempty"`
+	Sections        *[]string                    `json:"sections,omitempty"`
+	SendHour        *int                         `json:"send_hour,omitempty"`
+	SendWeekday     *int                         `json:"send_weekday,omitempty"`
 }
+
+// ScheduledReportUpdatePeriod defines model for ScheduledReportUpdate.Period.
+type ScheduledReportUpdatePeriod string
 
 // ServiceCreate defines model for ServiceCreate.
 type ServiceCreate struct {
@@ -2634,18 +2855,21 @@ type ServiceUpdate struct {
 
 // StatusPageCreate defines model for StatusPageCreate.
 type StatusPageCreate struct {
-	AccentColor          *string `json:"accent_color,omitempty"`
-	CheckIds             *[]int  `json:"check_ids,omitempty"`
-	CustomDomain         *string `json:"custom_domain,omitempty"`
-	Description          *string `json:"description,omitempty"`
-	InboundMinSeverity   *string `json:"inbound_min_severity,omitempty"`
-	IsPublic             *bool   `json:"is_public,omitempty"`
-	LogoUrl              *string `json:"logo_url,omitempty"`
-	Name                 string  `json:"name"`
-	OrganizationId       *int    `json:"organization_id,omitempty"`
-	ShowInboundIncidents *bool   `json:"show_inbound_incidents,omitempty"`
-	Slug                 string  `json:"slug"`
-	Theme                *string `json:"theme,omitempty"`
+	AccentColor           *string `json:"accent_color,omitempty"`
+	CheckIds              *[]int  `json:"check_ids,omitempty"`
+	CustomDomain          *string `json:"custom_domain,omitempty"`
+	Description           *string `json:"description,omitempty"`
+	InboundIntegrationIds *[]int  `json:"inbound_integration_ids,omitempty"`
+	InboundMinSeverity    *string `json:"inbound_min_severity,omitempty"`
+	IsPublic              *bool   `json:"is_public,omitempty"`
+	LogoUrl               *string `json:"logo_url,omitempty"`
+	Name                  string  `json:"name"`
+	OrganizationId        *int    `json:"organization_id,omitempty"`
+	ShowInboundIncidents  *bool   `json:"show_inbound_incidents,omitempty"`
+	Slug                  string  `json:"slug"`
+	SupportLabel          *string `json:"support_label,omitempty"`
+	SupportUrl            *string `json:"support_url,omitempty"`
+	Theme                 *string `json:"theme,omitempty"`
 }
 
 // StatusPageResponse defines model for StatusPageResponse.
@@ -2659,6 +2883,7 @@ type StatusPageResponse struct {
 	CustomDomainWarning    *string `json:"custom_domain_warning,omitempty"`
 	Description            *string `json:"description"`
 	Id                     int     `json:"id"`
+	InboundIntegrationIds  *[]int  `json:"inbound_integration_ids,omitempty"`
 	InboundMinSeverity     *string `json:"inbound_min_severity,omitempty"`
 	IsActive               bool    `json:"is_active"`
 	IsPublic               bool    `json:"is_public"`
@@ -2667,6 +2892,8 @@ type StatusPageResponse struct {
 	OrganizationId         *int    `json:"organization_id,omitempty"`
 	ShowInboundIncidents   *bool   `json:"show_inbound_incidents,omitempty"`
 	Slug                   string  `json:"slug"`
+	SupportLabel           *string `json:"support_label,omitempty"`
+	SupportUrl             *string `json:"support_url,omitempty"`
 	Theme                  *string `json:"theme,omitempty"`
 	UpdatedAt              string  `json:"updated_at"`
 	UserId                 int     `json:"user_id"`
@@ -2674,19 +2901,22 @@ type StatusPageResponse struct {
 
 // StatusPageUpdate defines model for StatusPageUpdate.
 type StatusPageUpdate struct {
-	AccentColor          *string `json:"accent_color,omitempty"`
-	CheckIds             *[]int  `json:"check_ids,omitempty"`
-	CustomDomain         *string `json:"custom_domain,omitempty"`
-	Description          *string `json:"description,omitempty"`
-	InboundMinSeverity   *string `json:"inbound_min_severity,omitempty"`
-	IsActive             *bool   `json:"is_active,omitempty"`
-	IsPublic             *bool   `json:"is_public,omitempty"`
-	LogoUrl              *string `json:"logo_url,omitempty"`
-	Name                 *string `json:"name,omitempty"`
-	OrganizationId       *int    `json:"organization_id,omitempty"`
-	ShowInboundIncidents *bool   `json:"show_inbound_incidents,omitempty"`
-	Slug                 *string `json:"slug,omitempty"`
-	Theme                *string `json:"theme,omitempty"`
+	AccentColor           *string `json:"accent_color,omitempty"`
+	CheckIds              *[]int  `json:"check_ids,omitempty"`
+	CustomDomain          *string `json:"custom_domain,omitempty"`
+	Description           *string `json:"description,omitempty"`
+	InboundIntegrationIds *[]int  `json:"inbound_integration_ids,omitempty"`
+	InboundMinSeverity    *string `json:"inbound_min_severity,omitempty"`
+	IsActive              *bool   `json:"is_active,omitempty"`
+	IsPublic              *bool   `json:"is_public,omitempty"`
+	LogoUrl               *string `json:"logo_url,omitempty"`
+	Name                  *string `json:"name,omitempty"`
+	OrganizationId        *int    `json:"organization_id,omitempty"`
+	ShowInboundIncidents  *bool   `json:"show_inbound_incidents,omitempty"`
+	Slug                  *string `json:"slug,omitempty"`
+	SupportLabel          *string `json:"support_label,omitempty"`
+	SupportUrl            *string `json:"support_url,omitempty"`
+	Theme                 *string `json:"theme,omitempty"`
 }
 
 // TeamCreate defines model for TeamCreate.
@@ -2699,7 +2929,7 @@ type TeamCreate struct {
 // TeamDetailResponse defines model for TeamDetailResponse.
 type TeamDetailResponse struct {
 	CreatedAt           *string              `json:"created_at,omitempty"`
-	CreatedById         int                  `json:"created_by_id"`
+	CreatedById         *int                 `json:"created_by_id,omitempty"`
 	Description         *string              `json:"description,omitempty"`
 	Id                  int                  `json:"id"`
 	IntegrationKeyCount int                  `json:"integration_key_count"`
@@ -2730,7 +2960,7 @@ type TeamMemberResponse struct {
 // TeamResponse defines model for TeamResponse.
 type TeamResponse struct {
 	CreatedAt      *string `json:"created_at,omitempty"`
-	CreatedById    int     `json:"created_by_id"`
+	CreatedById    *int    `json:"created_by_id,omitempty"`
 	Description    *string `json:"description,omitempty"`
 	Id             int     `json:"id"`
 	IsActive       bool    `json:"is_active"`
@@ -2750,7 +2980,7 @@ type TeamUpdate struct {
 // TeamWithCountsResponse defines model for TeamWithCountsResponse.
 type TeamWithCountsResponse struct {
 	CreatedAt           *string `json:"created_at,omitempty"`
-	CreatedById         int     `json:"created_by_id"`
+	CreatedById         *int    `json:"created_by_id,omitempty"`
 	Description         *string `json:"description,omitempty"`
 	Id                  int     `json:"id"`
 	IntegrationKeyCount int     `json:"integration_key_count"`
@@ -2794,6 +3024,7 @@ type UserResponse struct {
 	Email                   openapi_types.Email     `json:"email"`
 	FullName                *string                 `json:"full_name,omitempty"`
 	HasCompletedOnboarding  *bool                   `json:"has_completed_onboarding,omitempty"`
+	HasPasswordLogin        *bool                   `json:"has_password_login,omitempty"`
 	Id                      int                     `json:"id"`
 	IsActive                bool                    `json:"is_active"`
 	IsMfaEnabled            *bool                   `json:"is_mfa_enabled,omitempty"`
@@ -2959,6 +3190,11 @@ type GetCheckTimeseriesRangeParams struct {
 	MaxPoints *int   `form:"max_points,omitempty" json:"max_points,omitempty"`
 }
 
+// GetCloudStatusHistoryParams defines parameters for GetCloudStatusHistory.
+type GetCloudStatusHistoryParams struct {
+	Days *int `form:"days,omitempty" json:"days,omitempty"`
+}
+
 // ListIncidentsParams defines parameters for ListIncidents.
 type ListIncidentsParams struct {
 	Period         *string `form:"period,omitempty" json:"period,omitempty"`
@@ -2989,6 +3225,16 @@ type ListChannelsParams struct {
 
 	// IncludeOrg Include organization-scoped channels
 	IncludeOrg *bool `form:"include_org,omitempty" json:"include_org,omitempty"`
+}
+
+// DeleteChannelParams defines parameters for DeleteChannel.
+type DeleteChannelParams struct {
+	AcknowledgeZeroRoutes *bool `form:"acknowledge_zero_routes,omitempty" json:"acknowledge_zero_routes,omitempty"`
+}
+
+// UpdateChannelParams defines parameters for UpdateChannel.
+type UpdateChannelParams struct {
+	AcknowledgeZeroRoutes *bool `form:"acknowledge_zero_routes,omitempty" json:"acknowledge_zero_routes,omitempty"`
 }
 
 // DeleteOrganizationParams defines parameters for DeleteOrganization.
@@ -3054,6 +3300,18 @@ type GetIncidentAnalyticsParams struct {
 type ListMembersParams struct {
 	// IncludePending Include pending invitations
 	IncludePending *bool `form:"include_pending,omitempty" json:"include_pending,omitempty"`
+}
+
+// RemoveMemberParams defines parameters for RemoveMember.
+type RemoveMemberParams struct {
+	// Force Superadmin only: remove the payer anyway (audited)
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
+}
+
+// UpdateMemberRoleParams defines parameters for UpdateMemberRole.
+type UpdateMemberRoleParams struct {
+	// Force Superadmin only: demote the payer anyway (audited)
+	Force *bool `form:"force,omitempty" json:"force,omitempty"`
 }
 
 // GetOncallHealthParams defines parameters for GetOncallHealth.
@@ -3985,10 +4243,17 @@ type ClientInterface interface {
 
 	// RunCheckNow Run a check immediately
 	//
-	// Queue an immediate execution of a check. Rate limited to 5/minute.
+	// Queue an immediate execution of a check. Rate limited to 5/minute. Returns a run_id: poll GET /api/checks/{check_id}/runs/{run_id} until its status is succeeded, failed or timeout. While plan interval limits are enforced, a run is refused with 429 and Retry-After until the plan's minimum interval has passed since the check last ran. Checks run by geo locations or private agents run once on every location that runs them, within about a minute; a new request for such a check is refused with 429 and Retry-After while one is pending and until max(60 s, the plan's minimum interval) has passed since the last request. An organization can make at most 30 run-now requests a minute.
 	//
 	// Corresponds with POST /api/checks/{check_id}/run-now (the `RunCheckNow` operationId).
 	RunCheckNow(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCheckRun Get a run-now result
+	//
+	// Status of a run started with POST /api/checks/{check_id}/run-now: queued, running, or the terminal succeeded (result set), failed or timeout (error set). Rate limited to 30/minute.
+	//
+	// Corresponds with GET /api/checks/{check_id}/runs/{run_id} (the `GetCheckRun` operationId).
+	GetCheckRun(ctx context.Context, checkId int, runId string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetCheckSla Get SLA report
 	//
@@ -4125,6 +4390,13 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/cloud-status/{provider} (the `GetCloudStatusDetail` operationId).
 	GetCloudStatusDetail(ctx context.Context, provider string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetCloudStatusHistory Status history of a cloud provider
+	//
+	// Status changes of a built-in cloud provider over the last `days` days, newest first. `observed_at` is when SysChecks saw the change; `reported_at` is the vendor's first written update of its earliest open incident, when the status page exposes it.
+	//
+	// Corresponds with GET /api/cloud-status/{provider}/history (the `GetCloudStatusHistory` operationId).
+	GetCloudStatusHistory(ctx context.Context, provider string, params *GetCloudStatusHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// EventStream Event Stream
 	//
@@ -4268,7 +4540,7 @@ type ClientInterface interface {
 	// Delete a notification channel.
 	//
 	// Corresponds with DELETE /api/notification-channels/{channel_id} (the `DeleteChannel` operationId).
-	DeleteChannel(ctx context.Context, channelId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+	DeleteChannel(ctx context.Context, channelId int, params *DeleteChannelParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetChannel Get Channel
 	//
@@ -4284,7 +4556,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
-	UpdateChannelWithBody(ctx context.Context, channelId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateChannelWithBody(ctx context.Context, channelId int, params *UpdateChannelParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateChannel Update Channel
 	//
@@ -4293,7 +4565,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
-	UpdateChannel(ctx context.Context, channelId int, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateChannel(ctx context.Context, channelId int, params *UpdateChannelParams, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// TestChannel Test Channel
 	//
@@ -4807,7 +5079,7 @@ type ClientInterface interface {
 	// Remove a member from the organization.
 	//
 	// Corresponds with DELETE /api/organizations/{org_id}/members/{user_id} (the `RemoveMember` operationId).
-	RemoveMember(ctx context.Context, orgId int, userId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+	RemoveMember(ctx context.Context, orgId int, userId int, params *RemoveMemberParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateMemberRoleWithBody Update Member Role
 	//
@@ -4816,7 +5088,7 @@ type ClientInterface interface {
 	// Takes any type of body and a specified content type.
 	//
 	// Corresponds with PUT /api/organizations/{org_id}/members/{user_id} (the `UpdateMemberRole` operationId).
-	UpdateMemberRoleWithBody(ctx context.Context, orgId int, userId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateMemberRoleWithBody(ctx context.Context, orgId int, userId int, params *UpdateMemberRoleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateMemberRole Update Member Role
 	//
@@ -4825,7 +5097,7 @@ type ClientInterface interface {
 	// Takes a body of the `application/json` content type.
 	//
 	// Corresponds with PUT /api/organizations/{org_id}/members/{user_id} (the `UpdateMemberRole` operationId).
-	UpdateMemberRole(ctx context.Context, orgId int, userId int, body UpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+	UpdateMemberRole(ctx context.Context, orgId int, userId int, params *UpdateMemberRoleParams, body UpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetOncallHandoff Get Oncall Handoff
 	//
@@ -7091,11 +7363,28 @@ func (c *Client) GetRegionPercentiles(ctx context.Context, checkId int, params *
 
 // RunCheckNow Run a check immediately
 //
-// Queue an immediate execution of a check. Rate limited to 5/minute.
+// Queue an immediate execution of a check. Rate limited to 5/minute. Returns a run_id: poll GET /api/checks/{check_id}/runs/{run_id} until its status is succeeded, failed or timeout. While plan interval limits are enforced, a run is refused with 429 and Retry-After until the plan's minimum interval has passed since the check last ran. Checks run by geo locations or private agents run once on every location that runs them, within about a minute; a new request for such a check is refused with 429 and Retry-After while one is pending and until max(60 s, the plan's minimum interval) has passed since the last request. An organization can make at most 30 run-now requests a minute.
 //
 // Corresponds with POST /api/checks/{check_id}/run-now (the `RunCheckNow` operationId).
 func (c *Client) RunCheckNow(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewRunCheckNowRequest(c.Server, checkId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetCheckRun Get a run-now result
+//
+// Status of a run started with POST /api/checks/{check_id}/run-now: queued, running, or the terminal succeeded (result set), failed or timeout (error set). Rate limited to 30/minute.
+//
+// Corresponds with GET /api/checks/{check_id}/runs/{run_id} (the `GetCheckRun` operationId).
+func (c *Client) GetCheckRun(ctx context.Context, checkId int, runId string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCheckRunRequest(c.Server, checkId, runId)
 	if err != nil {
 		return nil, err
 	}
@@ -7422,6 +7711,23 @@ func (c *Client) GetCloudStatusDetail(ctx context.Context, provider string, reqE
 	return c.Client.Do(req)
 }
 
+// GetCloudStatusHistory Status history of a cloud provider
+//
+// Status changes of a built-in cloud provider over the last `days` days, newest first. `observed_at` is when SysChecks saw the change; `reported_at` is the vendor's first written update of its earliest open incident, when the status page exposes it.
+//
+// Corresponds with GET /api/cloud-status/{provider}/history (the `GetCloudStatusHistory` operationId).
+func (c *Client) GetCloudStatusHistory(ctx context.Context, provider string, params *GetCloudStatusHistoryParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetCloudStatusHistoryRequest(c.Server, provider, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // EventStream Event Stream
 //
 // SSE endpoint. Subscribes to user's org channels via Redis Pub/Sub.
@@ -7734,8 +8040,8 @@ func (c *Client) CreateChannel(ctx context.Context, body CreateChannelJSONReques
 // Delete a notification channel.
 //
 // Corresponds with DELETE /api/notification-channels/{channel_id} (the `DeleteChannel` operationId).
-func (c *Client) DeleteChannel(ctx context.Context, channelId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteChannelRequest(c.Server, channelId)
+func (c *Client) DeleteChannel(ctx context.Context, channelId int, params *DeleteChannelParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteChannelRequest(c.Server, channelId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -7770,8 +8076,8 @@ func (c *Client) GetChannel(ctx context.Context, channelId int, reqEditors ...Re
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
-func (c *Client) UpdateChannelWithBody(ctx context.Context, channelId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateChannelRequestWithBody(c.Server, channelId, contentType, body)
+func (c *Client) UpdateChannelWithBody(ctx context.Context, channelId int, params *UpdateChannelParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateChannelRequestWithBody(c.Server, channelId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -7789,8 +8095,8 @@ func (c *Client) UpdateChannelWithBody(ctx context.Context, channelId int, conte
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
-func (c *Client) UpdateChannel(ctx context.Context, channelId int, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateChannelRequest(c.Server, channelId, body)
+func (c *Client) UpdateChannel(ctx context.Context, channelId int, params *UpdateChannelParams, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateChannelRequest(c.Server, channelId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -9033,8 +9339,8 @@ func (c *Client) ListMembers(ctx context.Context, orgId int, params *ListMembers
 // Remove a member from the organization.
 //
 // Corresponds with DELETE /api/organizations/{org_id}/members/{user_id} (the `RemoveMember` operationId).
-func (c *Client) RemoveMember(ctx context.Context, orgId int, userId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewRemoveMemberRequest(c.Server, orgId, userId)
+func (c *Client) RemoveMember(ctx context.Context, orgId int, userId int, params *RemoveMemberParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveMemberRequest(c.Server, orgId, userId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -9052,8 +9358,8 @@ func (c *Client) RemoveMember(ctx context.Context, orgId int, userId int, reqEdi
 // Takes any type of body and a specified content type.
 //
 // Corresponds with PUT /api/organizations/{org_id}/members/{user_id} (the `UpdateMemberRole` operationId).
-func (c *Client) UpdateMemberRoleWithBody(ctx context.Context, orgId int, userId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateMemberRoleRequestWithBody(c.Server, orgId, userId, contentType, body)
+func (c *Client) UpdateMemberRoleWithBody(ctx context.Context, orgId int, userId int, params *UpdateMemberRoleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMemberRoleRequestWithBody(c.Server, orgId, userId, params, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -9071,8 +9377,8 @@ func (c *Client) UpdateMemberRoleWithBody(ctx context.Context, orgId int, userId
 // Takes a body of the `application/json` content type.
 //
 // Corresponds with PUT /api/organizations/{org_id}/members/{user_id} (the `UpdateMemberRole` operationId).
-func (c *Client) UpdateMemberRole(ctx context.Context, orgId int, userId int, body UpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateMemberRoleRequest(c.Server, orgId, userId, body)
+func (c *Client) UpdateMemberRole(ctx context.Context, orgId int, userId int, params *UpdateMemberRoleParams, body UpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateMemberRoleRequest(c.Server, orgId, userId, params, body)
 	if err != nil {
 		return nil, err
 	}
@@ -14412,6 +14718,47 @@ func NewRunCheckNowRequest(server string, checkId int) (*http.Request, error) {
 	return req, nil
 }
 
+// NewGetCheckRunRequest constructs an http.Request for the GetCheckRun method
+func NewGetCheckRunRequest(server string, checkId int, runId string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "check_id", checkId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "run_id", runId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/checks/%s/runs/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetCheckSlaRequest constructs an http.Request for the GetCheckSla method
 func NewGetCheckSlaRequest(server string, checkId int) (*http.Request, error) {
 	var err error
@@ -15112,6 +15459,67 @@ func NewGetCloudStatusDetailRequest(server string, provider string) (*http.Reque
 	return req, nil
 }
 
+// NewGetCloudStatusHistoryRequest constructs an http.Request for the GetCloudStatusHistory method
+func NewGetCloudStatusHistoryRequest(server string, provider string, params *GetCloudStatusHistoryParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "provider", provider, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/cloud-status/%s/history", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Days != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "days", *params.Days, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewEventStreamRequest constructs an http.Request for the EventStream method
 func NewEventStreamRequest(server string) (*http.Request, error) {
 	var err error
@@ -15783,7 +16191,7 @@ func NewCreateChannelRequestWithBody(server string, contentType string, body io.
 }
 
 // NewDeleteChannelRequest constructs an http.Request for the DeleteChannel method
-func NewDeleteChannelRequest(server string, channelId int) (*http.Request, error) {
+func NewDeleteChannelRequest(server string, channelId int, params *DeleteChannelParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -15806,6 +16214,33 @@ func NewDeleteChannelRequest(server string, channelId int) (*http.Request, error
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AcknowledgeZeroRoutes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "acknowledge_zero_routes", *params.AcknowledgeZeroRoutes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -15851,18 +16286,18 @@ func NewGetChannelRequest(server string, channelId int) (*http.Request, error) {
 }
 
 // NewUpdateChannelRequest calls the generic UpdateChannel builder with application/json body
-func NewUpdateChannelRequest(server string, channelId int, body UpdateChannelJSONRequestBody) (*http.Request, error) {
+func NewUpdateChannelRequest(server string, channelId int, params *UpdateChannelParams, body UpdateChannelJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateChannelRequestWithBody(server, channelId, "application/json", bodyReader)
+	return NewUpdateChannelRequestWithBody(server, channelId, params, "application/json", bodyReader)
 }
 
 // NewUpdateChannelRequestWithBody constructs an http.Request for the UpdateChannel method, with any body, and a specified content type
-func NewUpdateChannelRequestWithBody(server string, channelId int, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateChannelRequestWithBody(server string, channelId int, params *UpdateChannelParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -15885,6 +16320,33 @@ func NewUpdateChannelRequestWithBody(server string, channelId int, contentType s
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.AcknowledgeZeroRoutes != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "acknowledge_zero_routes", *params.AcknowledgeZeroRoutes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -18763,7 +19225,7 @@ func NewListMembersRequest(server string, orgId int, params *ListMembersParams) 
 }
 
 // NewRemoveMemberRequest constructs an http.Request for the RemoveMember method
-func NewRemoveMemberRequest(server string, orgId int, userId int) (*http.Request, error) {
+func NewRemoveMemberRequest(server string, orgId int, userId int, params *RemoveMemberParams) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -18793,6 +19255,33 @@ func NewRemoveMemberRequest(server string, orgId int, userId int) (*http.Request
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
@@ -18804,18 +19293,18 @@ func NewRemoveMemberRequest(server string, orgId int, userId int) (*http.Request
 }
 
 // NewUpdateMemberRoleRequest calls the generic UpdateMemberRole builder with application/json body
-func NewUpdateMemberRoleRequest(server string, orgId int, userId int, body UpdateMemberRoleJSONRequestBody) (*http.Request, error) {
+func NewUpdateMemberRoleRequest(server string, orgId int, userId int, params *UpdateMemberRoleParams, body UpdateMemberRoleJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
 	buf, err := json.Marshal(body)
 	if err != nil {
 		return nil, err
 	}
 	bodyReader = bytes.NewReader(buf)
-	return NewUpdateMemberRoleRequestWithBody(server, orgId, userId, "application/json", bodyReader)
+	return NewUpdateMemberRoleRequestWithBody(server, orgId, userId, params, "application/json", bodyReader)
 }
 
 // NewUpdateMemberRoleRequestWithBody constructs an http.Request for the UpdateMemberRole method, with any body, and a specified content type
-func NewUpdateMemberRoleRequestWithBody(server string, orgId int, userId int, contentType string, body io.Reader) (*http.Request, error) {
+func NewUpdateMemberRoleRequestWithBody(server string, orgId int, userId int, params *UpdateMemberRoleParams, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -18845,6 +19334,33 @@ func NewUpdateMemberRoleRequestWithBody(server string, orgId int, userId int, co
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.Force != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "force", *params.Force, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
@@ -26198,12 +26714,21 @@ type ClientWithResponsesInterface interface {
 
 	// RunCheckNowWithResponse Run a check immediately
 	//
-	// Queue an immediate execution of a check. Rate limited to 5/minute.
+	// Queue an immediate execution of a check. Rate limited to 5/minute. Returns a run_id: poll GET /api/checks/{check_id}/runs/{run_id} until its status is succeeded, failed or timeout. While plan interval limits are enforced, a run is refused with 429 and Retry-After until the plan's minimum interval has passed since the check last ran. Checks run by geo locations or private agents run once on every location that runs them, within about a minute; a new request for such a check is refused with 429 and Retry-After while one is pending and until max(60 s, the plan's minimum interval) has passed since the last request. An organization can make at most 30 run-now requests a minute.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with POST /api/checks/{check_id}/run-now (the `RunCheckNow` operationId).
 	RunCheckNowWithResponse(ctx context.Context, checkId int, reqEditors ...RequestEditorFn) (*RunCheckNowResponse, error)
+
+	// GetCheckRunWithResponse Get a run-now result
+	//
+	// Status of a run started with POST /api/checks/{check_id}/run-now: queued, running, or the terminal succeeded (result set), failed or timeout (error set). Rate limited to 30/minute.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/checks/{check_id}/runs/{run_id} (the `GetCheckRun` operationId).
+	GetCheckRunWithResponse(ctx context.Context, checkId int, runId string, reqEditors ...RequestEditorFn) (*GetCheckRunResponse, error)
 
 	// GetCheckSlaWithResponse Get SLA report
 	//
@@ -26364,6 +26889,15 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/cloud-status/{provider} (the `GetCloudStatusDetail` operationId).
 	GetCloudStatusDetailWithResponse(ctx context.Context, provider string, reqEditors ...RequestEditorFn) (*GetCloudStatusDetailResponse, error)
+
+	// GetCloudStatusHistoryWithResponse Status history of a cloud provider
+	//
+	// Status changes of a built-in cloud provider over the last `days` days, newest first. `observed_at` is when SysChecks saw the change; `reported_at` is the vendor's first written update of its earliest open incident, when the status page exposes it.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/cloud-status/{provider}/history (the `GetCloudStatusHistory` operationId).
+	GetCloudStatusHistoryWithResponse(ctx context.Context, provider string, params *GetCloudStatusHistoryParams, reqEditors ...RequestEditorFn) (*GetCloudStatusHistoryResponse, error)
 
 	// EventStreamWithResponse Event Stream
 	//
@@ -26531,7 +27065,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/notification-channels/{channel_id} (the `DeleteChannel` operationId).
-	DeleteChannelWithResponse(ctx context.Context, channelId int, reqEditors ...RequestEditorFn) (*DeleteChannelResponse, error)
+	DeleteChannelWithResponse(ctx context.Context, channelId int, params *DeleteChannelParams, reqEditors ...RequestEditorFn) (*DeleteChannelResponse, error)
 
 	// GetChannelWithResponse Get Channel
 	//
@@ -26549,7 +27083,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
-	UpdateChannelWithBodyWithResponse(ctx context.Context, channelId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateChannelResponse, error)
+	UpdateChannelWithBodyWithResponse(ctx context.Context, channelId int, params *UpdateChannelParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateChannelResponse, error)
 
 	// UpdateChannelWithResponse Update Channel
 	//
@@ -26558,7 +27092,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
-	UpdateChannelWithResponse(ctx context.Context, channelId int, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateChannelResponse, error)
+	UpdateChannelWithResponse(ctx context.Context, channelId int, params *UpdateChannelParams, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateChannelResponse, error)
 
 	// TestChannelWithResponse Test Channel
 	//
@@ -27162,7 +27696,7 @@ type ClientWithResponsesInterface interface {
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with DELETE /api/organizations/{org_id}/members/{user_id} (the `RemoveMember` operationId).
-	RemoveMemberWithResponse(ctx context.Context, orgId int, userId int, reqEditors ...RequestEditorFn) (*RemoveMemberResponse, error)
+	RemoveMemberWithResponse(ctx context.Context, orgId int, userId int, params *RemoveMemberParams, reqEditors ...RequestEditorFn) (*RemoveMemberResponse, error)
 
 	// UpdateMemberRoleWithBodyWithResponse Update Member Role
 	//
@@ -27171,7 +27705,7 @@ type ClientWithResponsesInterface interface {
 	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/organizations/{org_id}/members/{user_id} (the `UpdateMemberRole` operationId).
-	UpdateMemberRoleWithBodyWithResponse(ctx context.Context, orgId int, userId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMemberRoleResponse, error)
+	UpdateMemberRoleWithBodyWithResponse(ctx context.Context, orgId int, userId int, params *UpdateMemberRoleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMemberRoleResponse, error)
 
 	// UpdateMemberRoleWithResponse Update Member Role
 	//
@@ -27180,7 +27714,7 @@ type ClientWithResponsesInterface interface {
 	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with PUT /api/organizations/{org_id}/members/{user_id} (the `UpdateMemberRole` operationId).
-	UpdateMemberRoleWithResponse(ctx context.Context, orgId int, userId int, body UpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMemberRoleResponse, error)
+	UpdateMemberRoleWithResponse(ctx context.Context, orgId int, userId int, params *UpdateMemberRoleParams, body UpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMemberRoleResponse, error)
 
 	// GetOncallHandoffWithResponse Get Oncall Handoff
 	//
@@ -30693,13 +31227,13 @@ type RunCheckNowResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
 	// JSON200 the response for an HTTP 200 `application/json` response
-	JSON200 *interface{}
+	JSON200 *CheckRunNowResponse
 	// JSON422 the response for an HTTP 422 `application/json` response
 	JSON422 *HTTPValidationError
 }
 
 // GetJSON200 returns the response for an HTTP 200 `application/json` response
-func (r RunCheckNowResponse) GetJSON200() *interface{} {
+func (r RunCheckNowResponse) GetJSON200() *CheckRunNowResponse {
 	return r.JSON200
 }
 
@@ -30731,6 +31265,54 @@ func (r RunCheckNowResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r RunCheckNowResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCheckRunResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CheckRunResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCheckRunResponse) GetJSON200() *CheckRunResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetCheckRunResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCheckRunResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCheckRunResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCheckRunResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCheckRunResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -31437,6 +32019,54 @@ func (r GetCloudStatusDetailResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r GetCloudStatusDetailResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetCloudStatusHistoryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *CloudStatusHistoryResponse
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetCloudStatusHistoryResponse) GetJSON200() *CloudStatusHistoryResponse {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetCloudStatusHistoryResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetCloudStatusHistoryResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetCloudStatusHistoryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetCloudStatusHistoryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetCloudStatusHistoryResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -42640,7 +43270,7 @@ func (c *ClientWithResponses) GetRegionPercentilesWithResponse(ctx context.Conte
 
 // RunCheckNowWithResponse Run a check immediately
 //
-// Queue an immediate execution of a check. Rate limited to 5/minute.
+// Queue an immediate execution of a check. Rate limited to 5/minute. Returns a run_id: poll GET /api/checks/{check_id}/runs/{run_id} until its status is succeeded, failed or timeout. While plan interval limits are enforced, a run is refused with 429 and Retry-After until the plan's minimum interval has passed since the check last ran. Checks run by geo locations or private agents run once on every location that runs them, within about a minute; a new request for such a check is refused with 429 and Retry-After while one is pending and until max(60 s, the plan's minimum interval) has passed since the last request. An organization can make at most 30 run-now requests a minute.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -42651,6 +43281,21 @@ func (c *ClientWithResponses) RunCheckNowWithResponse(ctx context.Context, check
 		return nil, err
 	}
 	return ParseRunCheckNowResponse(rsp)
+}
+
+// GetCheckRunWithResponse Get a run-now result
+//
+// Status of a run started with POST /api/checks/{check_id}/run-now: queued, running, or the terminal succeeded (result set), failed or timeout (error set). Rate limited to 30/minute.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/checks/{check_id}/runs/{run_id} (the `GetCheckRun` operationId).
+func (c *ClientWithResponses) GetCheckRunWithResponse(ctx context.Context, checkId int, runId string, reqEditors ...RequestEditorFn) (*GetCheckRunResponse, error) {
+	rsp, err := c.GetCheckRun(ctx, checkId, runId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCheckRunResponse(rsp)
 }
 
 // GetCheckSlaWithResponse Get SLA report
@@ -42921,6 +43566,21 @@ func (c *ClientWithResponses) GetCloudStatusDetailWithResponse(ctx context.Conte
 	return ParseGetCloudStatusDetailResponse(rsp)
 }
 
+// GetCloudStatusHistoryWithResponse Status history of a cloud provider
+//
+// Status changes of a built-in cloud provider over the last `days` days, newest first. `observed_at` is when SysChecks saw the change; `reported_at` is the vendor's first written update of its earliest open incident, when the status page exposes it.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/cloud-status/{provider}/history (the `GetCloudStatusHistory` operationId).
+func (c *ClientWithResponses) GetCloudStatusHistoryWithResponse(ctx context.Context, provider string, params *GetCloudStatusHistoryParams, reqEditors ...RequestEditorFn) (*GetCloudStatusHistoryResponse, error) {
+	rsp, err := c.GetCloudStatusHistory(ctx, provider, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetCloudStatusHistoryResponse(rsp)
+}
+
 // EventStreamWithResponse Event Stream
 //
 // SSE endpoint. Subscribes to user's org channels via Redis Pub/Sub.
@@ -43189,8 +43849,8 @@ func (c *ClientWithResponses) CreateChannelWithResponse(ctx context.Context, bod
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/notification-channels/{channel_id} (the `DeleteChannel` operationId).
-func (c *ClientWithResponses) DeleteChannelWithResponse(ctx context.Context, channelId int, reqEditors ...RequestEditorFn) (*DeleteChannelResponse, error) {
-	rsp, err := c.DeleteChannel(ctx, channelId, reqEditors...)
+func (c *ClientWithResponses) DeleteChannelWithResponse(ctx context.Context, channelId int, params *DeleteChannelParams, reqEditors ...RequestEditorFn) (*DeleteChannelResponse, error) {
+	rsp, err := c.DeleteChannel(ctx, channelId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -43219,8 +43879,8 @@ func (c *ClientWithResponses) GetChannelWithResponse(ctx context.Context, channe
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
-func (c *ClientWithResponses) UpdateChannelWithBodyWithResponse(ctx context.Context, channelId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateChannelResponse, error) {
-	rsp, err := c.UpdateChannelWithBody(ctx, channelId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateChannelWithBodyWithResponse(ctx context.Context, channelId int, params *UpdateChannelParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateChannelResponse, error) {
+	rsp, err := c.UpdateChannelWithBody(ctx, channelId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -43234,8 +43894,8 @@ func (c *ClientWithResponses) UpdateChannelWithBodyWithResponse(ctx context.Cont
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/notification-channels/{channel_id} (the `UpdateChannel` operationId).
-func (c *ClientWithResponses) UpdateChannelWithResponse(ctx context.Context, channelId int, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateChannelResponse, error) {
-	rsp, err := c.UpdateChannel(ctx, channelId, body, reqEditors...)
+func (c *ClientWithResponses) UpdateChannelWithResponse(ctx context.Context, channelId int, params *UpdateChannelParams, body UpdateChannelJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateChannelResponse, error) {
+	rsp, err := c.UpdateChannel(ctx, channelId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -44276,8 +44936,8 @@ func (c *ClientWithResponses) ListMembersWithResponse(ctx context.Context, orgId
 // Returns a wrapper object for the known response body format(s).
 //
 // Corresponds with DELETE /api/organizations/{org_id}/members/{user_id} (the `RemoveMember` operationId).
-func (c *ClientWithResponses) RemoveMemberWithResponse(ctx context.Context, orgId int, userId int, reqEditors ...RequestEditorFn) (*RemoveMemberResponse, error) {
-	rsp, err := c.RemoveMember(ctx, orgId, userId, reqEditors...)
+func (c *ClientWithResponses) RemoveMemberWithResponse(ctx context.Context, orgId int, userId int, params *RemoveMemberParams, reqEditors ...RequestEditorFn) (*RemoveMemberResponse, error) {
+	rsp, err := c.RemoveMember(ctx, orgId, userId, params, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -44291,8 +44951,8 @@ func (c *ClientWithResponses) RemoveMemberWithResponse(ctx context.Context, orgI
 // Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/organizations/{org_id}/members/{user_id} (the `UpdateMemberRole` operationId).
-func (c *ClientWithResponses) UpdateMemberRoleWithBodyWithResponse(ctx context.Context, orgId int, userId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMemberRoleResponse, error) {
-	rsp, err := c.UpdateMemberRoleWithBody(ctx, orgId, userId, contentType, body, reqEditors...)
+func (c *ClientWithResponses) UpdateMemberRoleWithBodyWithResponse(ctx context.Context, orgId int, userId int, params *UpdateMemberRoleParams, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateMemberRoleResponse, error) {
+	rsp, err := c.UpdateMemberRoleWithBody(ctx, orgId, userId, params, contentType, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -44306,8 +44966,8 @@ func (c *ClientWithResponses) UpdateMemberRoleWithBodyWithResponse(ctx context.C
 // Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
 //
 // Corresponds with PUT /api/organizations/{org_id}/members/{user_id} (the `UpdateMemberRole` operationId).
-func (c *ClientWithResponses) UpdateMemberRoleWithResponse(ctx context.Context, orgId int, userId int, body UpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMemberRoleResponse, error) {
-	rsp, err := c.UpdateMemberRole(ctx, orgId, userId, body, reqEditors...)
+func (c *ClientWithResponses) UpdateMemberRoleWithResponse(ctx context.Context, orgId int, userId int, params *UpdateMemberRoleParams, body UpdateMemberRoleJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateMemberRoleResponse, error) {
+	rsp, err := c.UpdateMemberRole(ctx, orgId, userId, params, body, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -48381,7 +49041,43 @@ func ParseRunCheckNowResponse(rsp *http.Response) (*RunCheckNowResponse, error) 
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest interface{}
+		var dest CheckRunNowResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	case rsp.StatusCode == 429:
+		break // No content-type
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCheckRunResponse parses an HTTP response from a GetCheckRunWithResponse call
+func ParseGetCheckRunResponse(rsp *http.Response) (*GetCheckRunResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCheckRunResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CheckRunResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -48863,6 +49559,39 @@ func ParseGetCloudStatusDetailResponse(rsp *http.Response) (*GetCloudStatusDetai
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
 		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetCloudStatusHistoryResponse parses an HTTP response from a GetCloudStatusHistoryWithResponse call
+func ParseGetCloudStatusHistoryResponse(rsp *http.Response) (*GetCloudStatusHistoryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetCloudStatusHistoryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest CloudStatusHistoryResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
