@@ -25,6 +25,7 @@ const (
 	AuditActionAdminUserDelete              AuditAction = "admin.user_delete"
 	AuditActionAdminUserUpdate              AuditAction = "admin.user_update"
 	AuditActionAgentRegistrationTokenCreate AuditAction = "agent.registration_token_create"
+	AuditActionAgentRegistrationTokenRevoke AuditAction = "agent.registration_token_revoke"
 	AuditActionAuthLogin                    AuditAction = "auth.login"
 	AuditActionAuthLogout                   AuditAction = "auth.logout"
 	AuditActionAuthPasswordChange           AuditAction = "auth.password_change"
@@ -36,6 +37,9 @@ const (
 	AuditActionCheckPause                   AuditAction = "check.pause"
 	AuditActionCheckResume                  AuditAction = "check.resume"
 	AuditActionCheckUpdate                  AuditAction = "check.update"
+	AuditActionEscalationPolicyCreate       AuditAction = "escalation_policy.create"
+	AuditActionEscalationPolicyDelete       AuditAction = "escalation_policy.delete"
+	AuditActionEscalationPolicyUpdate       AuditAction = "escalation_policy.update"
 	AuditActionImportApply                  AuditAction = "import.apply"
 	AuditActionImportRevealKeys             AuditAction = "import.reveal_keys"
 	AuditActionImportScan                   AuditAction = "import.scan"
@@ -50,6 +54,20 @@ const (
 	AuditActionMemberLeave                  AuditAction = "member.leave"
 	AuditActionMemberRemove                 AuditAction = "member.remove"
 	AuditActionMemberRoleChange             AuditAction = "member.role_change"
+	AuditActionMetricsKeyCreate             AuditAction = "metrics_key.create"
+	AuditActionMetricsKeyRevoke             AuditAction = "metrics_key.revoke"
+	AuditActionMetricsKeyRotate             AuditAction = "metrics_key.rotate"
+	AuditActionOncallCoverAccept            AuditAction = "oncall.cover_accept"
+	AuditActionOncallCoverCancel            AuditAction = "oncall.cover_cancel"
+	AuditActionOncallCoverDecline           AuditAction = "oncall.cover_decline"
+	AuditActionOncallCoverEmergency         AuditAction = "oncall.cover_emergency"
+	AuditActionOncallCoverEscalate          AuditAction = "oncall.cover_escalate"
+	AuditActionOncallCoverRequest           AuditAction = "oncall.cover_request"
+	AuditActionOncallOverrideCreate         AuditAction = "oncall.override_create"
+	AuditActionOncallOverrideDelete         AuditAction = "oncall.override_delete"
+	AuditActionOncallScheduleCreate         AuditAction = "oncall.schedule_create"
+	AuditActionOncallScheduleDelete         AuditAction = "oncall.schedule_delete"
+	AuditActionOncallScheduleUpdate         AuditAction = "oncall.schedule_update"
 	AuditActionOrgCreate                    AuditAction = "org.create"
 	AuditActionOrgDelete                    AuditAction = "org.delete"
 	AuditActionOrgPlanChange                AuditAction = "org.plan_change"
@@ -57,12 +75,26 @@ const (
 	AuditActionOrgTransferComplete          AuditAction = "org.transfer_complete"
 	AuditActionOrgTransferRequest           AuditAction = "org.transfer_request"
 	AuditActionOrgUpdate                    AuditAction = "org.update"
+	AuditActionPlaybookCreate               AuditAction = "playbook.create"
+	AuditActionPlaybookDelete               AuditAction = "playbook.delete"
+	AuditActionPlaybookRun                  AuditAction = "playbook.run"
+	AuditActionPlaybookUpdate               AuditAction = "playbook.update"
+	AuditActionPostmortemCreate             AuditAction = "postmortem.create"
+	AuditActionPostmortemDelete             AuditAction = "postmortem.delete"
+	AuditActionPostmortemShare              AuditAction = "postmortem.share"
+	AuditActionPostmortemUpdate             AuditAction = "postmortem.update"
 	AuditActionProjectCreate                AuditAction = "project.create"
 	AuditActionProjectDelete                AuditAction = "project.delete"
 	AuditActionProjectMemberAdd             AuditAction = "project.member_add"
 	AuditActionProjectMemberRemove          AuditAction = "project.member_remove"
 	AuditActionProjectMemberRoleChange      AuditAction = "project.member_role_change"
 	AuditActionProjectUpdate                AuditAction = "project.update"
+	AuditActionServiceCreate                AuditAction = "service.create"
+	AuditActionServiceDelete                AuditAction = "service.delete"
+	AuditActionServiceUpdate                AuditAction = "service.update"
+	AuditActionSloCreate                    AuditAction = "slo.create"
+	AuditActionSloDelete                    AuditAction = "slo.delete"
+	AuditActionSloUpdate                    AuditAction = "slo.update"
 	AuditActionStatusPageCreate             AuditAction = "status_page.create"
 	AuditActionStatusPageDelete             AuditAction = "status_page.delete"
 	AuditActionStatusPageUpdate             AuditAction = "status_page.update"
@@ -73,6 +105,10 @@ const (
 	AuditActionTeamMemberRoleChange         AuditAction = "team.member_role_change"
 	AuditActionTeamUpdate                   AuditAction = "team.update"
 	AuditActionUserSupportAction            AuditAction = "user.support_action"
+	AuditActionWarRoomClose                 AuditAction = "war_room.close"
+	AuditActionWarRoomCreate                AuditAction = "war_room.create"
+	AuditActionWarRoomDelete                AuditAction = "war_room.delete"
+	AuditActionWarRoomUpdate                AuditAction = "war_room.update"
 )
 
 // Valid indicates whether the value is a known member of the AuditAction enum.
@@ -89,6 +125,8 @@ func (e AuditAction) Valid() bool {
 	case AuditActionAdminUserUpdate:
 		return true
 	case AuditActionAgentRegistrationTokenCreate:
+		return true
+	case AuditActionAgentRegistrationTokenRevoke:
 		return true
 	case AuditActionAuthLogin:
 		return true
@@ -111,6 +149,12 @@ func (e AuditAction) Valid() bool {
 	case AuditActionCheckResume:
 		return true
 	case AuditActionCheckUpdate:
+		return true
+	case AuditActionEscalationPolicyCreate:
+		return true
+	case AuditActionEscalationPolicyDelete:
+		return true
+	case AuditActionEscalationPolicyUpdate:
 		return true
 	case AuditActionImportApply:
 		return true
@@ -140,6 +184,34 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditActionMemberRoleChange:
 		return true
+	case AuditActionMetricsKeyCreate:
+		return true
+	case AuditActionMetricsKeyRevoke:
+		return true
+	case AuditActionMetricsKeyRotate:
+		return true
+	case AuditActionOncallCoverAccept:
+		return true
+	case AuditActionOncallCoverCancel:
+		return true
+	case AuditActionOncallCoverDecline:
+		return true
+	case AuditActionOncallCoverEmergency:
+		return true
+	case AuditActionOncallCoverEscalate:
+		return true
+	case AuditActionOncallCoverRequest:
+		return true
+	case AuditActionOncallOverrideCreate:
+		return true
+	case AuditActionOncallOverrideDelete:
+		return true
+	case AuditActionOncallScheduleCreate:
+		return true
+	case AuditActionOncallScheduleDelete:
+		return true
+	case AuditActionOncallScheduleUpdate:
+		return true
 	case AuditActionOrgCreate:
 		return true
 	case AuditActionOrgDelete:
@@ -154,6 +226,22 @@ func (e AuditAction) Valid() bool {
 		return true
 	case AuditActionOrgUpdate:
 		return true
+	case AuditActionPlaybookCreate:
+		return true
+	case AuditActionPlaybookDelete:
+		return true
+	case AuditActionPlaybookRun:
+		return true
+	case AuditActionPlaybookUpdate:
+		return true
+	case AuditActionPostmortemCreate:
+		return true
+	case AuditActionPostmortemDelete:
+		return true
+	case AuditActionPostmortemShare:
+		return true
+	case AuditActionPostmortemUpdate:
+		return true
 	case AuditActionProjectCreate:
 		return true
 	case AuditActionProjectDelete:
@@ -165,6 +253,18 @@ func (e AuditAction) Valid() bool {
 	case AuditActionProjectMemberRoleChange:
 		return true
 	case AuditActionProjectUpdate:
+		return true
+	case AuditActionServiceCreate:
+		return true
+	case AuditActionServiceDelete:
+		return true
+	case AuditActionServiceUpdate:
+		return true
+	case AuditActionSloCreate:
+		return true
+	case AuditActionSloDelete:
+		return true
+	case AuditActionSloUpdate:
 		return true
 	case AuditActionStatusPageCreate:
 		return true
@@ -185,6 +285,14 @@ func (e AuditAction) Valid() bool {
 	case AuditActionTeamUpdate:
 		return true
 	case AuditActionUserSupportAction:
+		return true
+	case AuditActionWarRoomClose:
+		return true
+	case AuditActionWarRoomCreate:
+		return true
+	case AuditActionWarRoomDelete:
+		return true
+	case AuditActionWarRoomUpdate:
 		return true
 	default:
 		return false
@@ -665,6 +773,24 @@ func (e UserRole) Valid() bool {
 	}
 }
 
+// Defines values for ExportPostmortemParamsAudience.
+const (
+	Customer ExportPostmortemParamsAudience = "customer"
+	Internal ExportPostmortemParamsAudience = "internal"
+)
+
+// Valid indicates whether the value is a known member of the ExportPostmortemParamsAudience enum.
+func (e ExportPostmortemParamsAudience) Valid() bool {
+	switch e {
+	case Customer:
+		return true
+	case Internal:
+		return true
+	default:
+		return false
+	}
+}
+
 // ActionItemUpdate defines model for ActionItemUpdate.
 type ActionItemUpdate struct {
 	AssigneeUserId *int                `json:"assignee_user_id,omitempty"`
@@ -694,6 +820,11 @@ type AgentSourceState struct {
 	Key       string  `json:"key"`
 	Stale     bool    `json:"stale"`
 	UpdatedAt *string `json:"updated_at,omitempty"`
+}
+
+// ApprovalIn defines model for ApprovalIn.
+type ApprovalIn struct {
+	Approved bool `json:"approved"`
 }
 
 // AuditAction Actions that can be logged in audit trail.
@@ -941,6 +1072,7 @@ type CheckCreate struct {
 	ResponseAssertions           *[]interface{}          `json:"response_assertions,omitempty"`
 	RunbookUrl                   *string                 `json:"runbook_url,omitempty"`
 	ScheduleType                 *ScheduleType           `json:"schedule_type,omitempty"`
+	ServiceId                    *int                    `json:"service_id,omitempty"`
 	SslVerify                    *bool                   `json:"ssl_verify,omitempty"`
 	Timeout                      *int                    `json:"timeout,omitempty"`
 	TracerouteOnTimeout          *bool                   `json:"traceroute_on_timeout,omitempty"`
@@ -1013,6 +1145,7 @@ type CheckResponse struct {
 	ContentMatchSelector         *string                 `json:"content_match_selector,omitempty"`
 	ContentMatchText             *string                 `json:"content_match_text,omitempty"`
 	ContentMatchType             *string                 `json:"content_match_type,omitempty"`
+	ContentUnstable              *bool                   `json:"content_unstable,omitempty"`
 	CreatedAt                    string                  `json:"created_at"`
 	CronExpression               *string                 `json:"cron_expression,omitempty"`
 	CronTimezone                 *string                 `json:"cron_timezone,omitempty"`
@@ -1145,6 +1278,7 @@ type CheckResponse struct {
 	ScheduleType               *ScheduleType           `json:"schedule_type,omitempty"`
 	SecurityHeadersGrade       *string                 `json:"security_headers_grade,omitempty"`
 	SecurityHeadersScore       *int                    `json:"security_headers_score,omitempty"`
+	ServiceId                  *int                    `json:"service_id,omitempty"`
 	SslAlertChannelIds         *string                 `json:"ssl_alert_channel_ids,omitempty"`
 	SslAlertDays               *string                 `json:"ssl_alert_days,omitempty"`
 	SslAlertEnabled            *bool                   `json:"ssl_alert_enabled,omitempty"`
@@ -1327,6 +1461,7 @@ type CheckUpdate struct {
 	ResponseAssertions         *[]interface{}          `json:"response_assertions,omitempty"`
 	RunbookUrl                 *string                 `json:"runbook_url,omitempty"`
 	ScheduleType               *ScheduleType           `json:"schedule_type,omitempty"`
+	ServiceId                  *int                    `json:"service_id,omitempty"`
 	SslVerify                  *bool                   `json:"ssl_verify,omitempty"`
 	Timeout                    *int                    `json:"timeout,omitempty"`
 	TracerouteOnTimeout        *bool                   `json:"traceroute_on_timeout,omitempty"`
@@ -1388,6 +1523,11 @@ type CloudSubscriptionUpsert struct {
 	NotifyOnOutage   *bool  `json:"notify_on_outage,omitempty"`
 	NotifyOnRecovery *bool  `json:"notify_on_recovery,omitempty"`
 	Provider         string `json:"provider"`
+}
+
+// CommentIn defines model for CommentIn.
+type CommentIn struct {
+	Text string `json:"text"`
 }
 
 // ComponentCreate defines model for ComponentCreate.
@@ -1468,11 +1608,17 @@ type ContactMethodVerifyResponse struct {
 	Success bool   `json:"success"`
 }
 
-// CoverRequestCreate defines model for CoverRequestCreate.
+// CoverRequestCreate A planned request names its window. An urgent one ("I'm unavailable") does not: it covers
+// the caller's current shift from now until it ends (at most 24 hours), and the times are
+// ignored. `target_user_ids` asks only those people (empty: everyone who could cover);
+// `emergency` (urgent only) tells the team leads or admins at once.
 type CoverRequestCreate struct {
-	EndTime   string  `json:"end_time"`
-	Message   *string `json:"message,omitempty"`
-	StartTime string  `json:"start_time"`
+	Emergency     *bool   `json:"emergency,omitempty"`
+	EndTime       *string `json:"end_time,omitempty"`
+	Message       *string `json:"message,omitempty"`
+	StartTime     *string `json:"start_time,omitempty"`
+	TargetUserIds *[]int  `json:"target_user_ids,omitempty"`
+	Urgent        *bool   `json:"urgent,omitempty"`
 }
 
 // CreateChangeEventBody defines model for CreateChangeEventBody.
@@ -1654,6 +1800,11 @@ type IntegrationKeyCreate struct {
 // IntegrationKeyUpdate defines model for IntegrationKeyUpdate.
 type IntegrationKeyUpdate struct {
 	AlertTimeoutSeconds *int `json:"alert_timeout_seconds,omitempty"`
+}
+
+// JiraTicketCreate defines model for JiraTicketCreate.
+type JiraTicketCreate struct {
+	ChannelId int `json:"channel_id"`
 }
 
 // LayerCreate defines model for LayerCreate.
@@ -2408,6 +2559,7 @@ type PlaybookResponse struct {
 	TriggerConditions            *map[string]interface{} `json:"trigger_conditions"`
 	TriggerType                  string                  `json:"trigger_type"`
 	UpdatedAt                    string                  `json:"updated_at"`
+	WarRoomsTurnedOn             *bool                   `json:"war_rooms_turned_on,omitempty"`
 }
 
 // PlaybookStepSchema defines model for PlaybookStepSchema.
@@ -2449,17 +2601,20 @@ type PostmortemCreate struct {
 
 // PostmortemUpdate defines model for PostmortemUpdate.
 type PostmortemUpdate struct {
-	ActionItems *[]interface{} `json:"action_items,omitempty"`
-	Impact      *string        `json:"impact,omitempty"`
-	RootCause   *string        `json:"root_cause,omitempty"`
-	Status      *string        `json:"status,omitempty"`
-	Summary     *string        `json:"summary,omitempty"`
-	Title       *string        `json:"title,omitempty"`
+	ActionItems    *[]interface{} `json:"action_items,omitempty"`
+	Impact         *string        `json:"impact,omitempty"`
+	LessonsLearned *string        `json:"lessons_learned,omitempty"`
+	Resolution     *string        `json:"resolution,omitempty"`
+	RootCause      *string        `json:"root_cause,omitempty"`
+	Status         *string        `json:"status,omitempty"`
+	Summary        *string        `json:"summary,omitempty"`
+	Title          *string        `json:"title,omitempty"`
 }
 
 // ProjectCreate defines model for ProjectCreate.
 type ProjectCreate struct {
-	Name string `json:"name"`
+	Description *string `json:"description,omitempty"`
+	Name        string  `json:"name"`
 }
 
 // ProjectMembershipCreate defines model for ProjectMembershipCreate.
@@ -2512,6 +2667,11 @@ type ProjectUpdate struct {
 	Name                 *string `json:"name,omitempty"`
 }
 
+// PublishRequest defines model for PublishRequest.
+type PublishRequest struct {
+	NotifySubscribers *bool `json:"notify_subscribers,omitempty"`
+}
+
 // ReportGenerateRequest defines model for ReportGenerateRequest.
 type ReportGenerateRequest struct {
 	Format        *string                      `json:"format,omitempty"`
@@ -2554,6 +2714,12 @@ type ResourceAssign struct {
 	PolicyIds         *[]int `json:"policy_ids,omitempty"`
 	ProjectIds        *[]int `json:"project_ids,omitempty"`
 	ScheduleIds       *[]int `json:"schedule_ids,omitempty"`
+}
+
+// ReviewRequest defines model for ReviewRequest.
+type ReviewRequest struct {
+	Message *string `json:"message,omitempty"`
+	UserIds []int   `json:"user_ids"`
 }
 
 // RoleAssignRequest defines model for RoleAssignRequest.
@@ -2735,6 +2901,15 @@ type ScheduledReportUpdate struct {
 // ScheduledReportUpdatePeriod defines model for ScheduledReportUpdate.Period.
 type ScheduledReportUpdatePeriod string
 
+// ServiceCheckRef defines model for ServiceCheckRef.
+type ServiceCheckRef struct {
+	Id       int     `json:"id"`
+	IsActive *bool   `json:"is_active,omitempty"`
+	Name     string  `json:"name"`
+	Status   *string `json:"status,omitempty"`
+	Type     *string `json:"type,omitempty"`
+}
+
 // ServiceCreate defines model for ServiceCreate.
 type ServiceCreate struct {
 	Description            *string                 `json:"description,omitempty"`
@@ -2760,6 +2935,7 @@ type ServiceDependencyRef struct {
 
 // ServiceDetailResponse defines model for ServiceDetailResponse.
 type ServiceDetailResponse struct {
+	Checks               *[]ServiceCheckRef                 `json:"checks,omitempty"`
 	ChecksCount          int                                `json:"checks_count"`
 	CreatedAt            *string                            `json:"created_at,omitempty"`
 	Dependencies         *[]ServiceDependencyRef            `json:"dependencies,omitempty"`
@@ -2866,10 +3042,12 @@ type StatusPageCreate struct {
 	Name                  string  `json:"name"`
 	OrganizationId        *int    `json:"organization_id,omitempty"`
 	ShowInboundIncidents  *bool   `json:"show_inbound_incidents,omitempty"`
-	Slug                  string  `json:"slug"`
-	SupportLabel          *string `json:"support_label,omitempty"`
-	SupportUrl            *string `json:"support_url,omitempty"`
-	Theme                 *string `json:"theme,omitempty"`
+
+	// Slug Use 1-63 lowercase letters, digits and hyphens for the slug, for example my-services (no capitals, spaces or underscores, no hyphen at the start or end, no double hyphens).
+	Slug         string  `json:"slug"`
+	SupportLabel *string `json:"support_label,omitempty"`
+	SupportUrl   *string `json:"support_url,omitempty"`
+	Theme        *string `json:"theme,omitempty"`
 }
 
 // StatusPageResponse defines model for StatusPageResponse.
@@ -2913,10 +3091,12 @@ type StatusPageUpdate struct {
 	Name                  *string `json:"name,omitempty"`
 	OrganizationId        *int    `json:"organization_id,omitempty"`
 	ShowInboundIncidents  *bool   `json:"show_inbound_incidents,omitempty"`
-	Slug                  *string `json:"slug,omitempty"`
-	SupportLabel          *string `json:"support_label,omitempty"`
-	SupportUrl            *string `json:"support_url,omitempty"`
-	Theme                 *string `json:"theme,omitempty"`
+
+	// Slug Use 1-63 lowercase letters, digits and hyphens for the slug, for example my-services (no capitals, spaces or underscores, no hyphen at the start or end, no double hyphens).
+	Slug         *string `json:"slug,omitempty"`
+	SupportLabel *string `json:"support_label,omitempty"`
+	SupportUrl   *string `json:"support_url,omitempty"`
+	Theme        *string `json:"theme,omitempty"`
 }
 
 // TeamCreate defines model for TeamCreate.
@@ -3101,14 +3281,15 @@ type WarRoomUpdate struct {
 
 // ListChecksParams defines parameters for ListChecks.
 type ListChecksParams struct {
-	Status *bool   `form:"status,omitempty" json:"status,omitempty"`
-	SortBy *string `form:"sort_by,omitempty" json:"sort_by,omitempty"`
-	Order  *string `form:"order,omitempty" json:"order,omitempty"`
-	UserId *int    `form:"user_id,omitempty" json:"user_id,omitempty"`
-	OrgId  *int    `form:"org_id,omitempty" json:"org_id,omitempty"`
-	OrgIds *string `form:"org_ids,omitempty" json:"org_ids,omitempty"`
-	Limit  *int    `form:"limit,omitempty" json:"limit,omitempty"`
-	Offset *int    `form:"offset,omitempty" json:"offset,omitempty"`
+	Status    *bool   `form:"status,omitempty" json:"status,omitempty"`
+	SortBy    *string `form:"sort_by,omitempty" json:"sort_by,omitempty"`
+	Order     *string `form:"order,omitempty" json:"order,omitempty"`
+	UserId    *int    `form:"user_id,omitempty" json:"user_id,omitempty"`
+	OrgId     *int    `form:"org_id,omitempty" json:"org_id,omitempty"`
+	OrgIds    *string `form:"org_ids,omitempty" json:"org_ids,omitempty"`
+	ProjectId *int    `form:"project_id,omitempty" json:"project_id,omitempty"`
+	Limit     *int    `form:"limit,omitempty" json:"limit,omitempty"`
+	Offset    *int    `form:"offset,omitempty" json:"offset,omitempty"`
 }
 
 // GetCheckAgentEventsParams defines parameters for GetCheckAgentEvents.
@@ -3357,8 +3538,12 @@ type ListPostmortemsParams struct {
 
 // ExportPostmortemParams defines parameters for ExportPostmortem.
 type ExportPostmortemParams struct {
-	Format string `form:"format" json:"format"`
+	Format   string                          `form:"format" json:"format"`
+	Audience *ExportPostmortemParamsAudience `form:"audience,omitempty" json:"audience,omitempty"`
 }
+
+// ExportPostmortemParamsAudience defines parameters for ExportPostmortem.
+type ExportPostmortemParamsAudience string
 
 // ListOrganizationProjectsParams defines parameters for ListOrganizationProjects.
 type ListOrganizationProjectsParams struct {
@@ -3504,6 +3689,9 @@ type UpdateOrganizationJSONRequestBody = OrganizationUpdate
 // UpdateActionItemJSONRequestBody defines body for UpdateActionItem for application/json ContentType.
 type UpdateActionItemJSONRequestBody = ActionItemUpdate
 
+// CreateJiraTicketJSONRequestBody defines body for CreateJiraTicket for application/json ContentType.
+type CreateJiraTicketJSONRequestBody = JiraTicketCreate
+
 // UpsertCloudSubscriptionJSONRequestBody defines body for UpsertCloudSubscription for application/json ContentType.
 type UpsertCloudSubscriptionJSONRequestBody = CloudSubscriptionUpsert
 
@@ -3572,6 +3760,18 @@ type CreatePostmortemJSONRequestBody = PostmortemCreate
 
 // UpdatePostmortemJSONRequestBody defines body for UpdatePostmortem for application/json ContentType.
 type UpdatePostmortemJSONRequestBody = PostmortemUpdate
+
+// AddCommentJSONRequestBody defines body for AddComment for application/json ContentType.
+type AddCommentJSONRequestBody = CommentIn
+
+// RequestReviewJSONRequestBody defines body for RequestReview for application/json ContentType.
+type RequestReviewJSONRequestBody = ReviewRequest
+
+// SetApprovalJSONRequestBody defines body for SetApproval for application/json ContentType.
+type SetApprovalJSONRequestBody = ApprovalIn
+
+// PublishOnStatusPageJSONRequestBody defines body for PublishOnStatusPage for application/json ContentType.
+type PublishOnStatusPageJSONRequestBody = PublishRequest
 
 // CreateOrganizationProjectJSONRequestBody defines body for CreateOrganizationProject for application/json ContentType.
 type CreateOrganizationProjectJSONRequestBody = ProjectCreate
@@ -4685,6 +4885,24 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/organizations/{org_id}/action-items/{item_id} (the `UpdateActionItem` operationId).
 	UpdateActionItem(ctx context.Context, orgId int, itemId int, body UpdateActionItemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateJiraTicketWithBody Create Jira Ticket
+	//
+	// Create a Jira ticket from the item with one of the organization's Jira channels, once.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/organizations/{org_id}/action-items/{item_id}/jira (the `CreateJiraTicket` operationId).
+	CreateJiraTicketWithBody(ctx context.Context, orgId int, itemId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateJiraTicket Create Jira Ticket
+	//
+	// Create a Jira ticket from the item with one of the organization's Jira channels, once.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/organizations/{org_id}/action-items/{item_id}/jira (the `CreateJiraTicket` operationId).
+	CreateJiraTicket(ctx context.Context, orgId int, itemId int, body CreateJiraTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ListOrgAgents List Org Agents
 	//
 	// List private agents belonging to this organization.
@@ -4698,6 +4916,24 @@ type ClientInterface interface {
 	//
 	// Corresponds with POST /api/organizations/{org_id}/agents/registration-token (the `CreateOrgAgentRegistrationToken` operationId).
 	CreateOrgAgentRegistrationToken(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListOrgAgentRegistrationTokens List Org Agent Registration Tokens
+	//
+	// Unused, unexpired registration tokens of this organization (never the token itself).
+	//
+	// Corresponds with GET /api/organizations/{org_id}/agents/registration-tokens (the `ListOrgAgentRegistrationTokens` operationId).
+	ListOrgAgentRegistrationTokens(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RevokeOrgAgentRegistrationToken Revoke Org Agent Registration Token
+	//
+	// Revoke an unused, unexpired registration token of this organization.
+	//
+	// The row is deleted with one conditional statement, so a token an agent redeems at the same
+	// moment is either registered or revoked, never both. A used or expired token is 404: it can
+	// no longer register anything.
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/agents/registration-tokens/{token_id} (the `RevokeOrgAgentRegistrationToken` operationId).
+	RevokeOrgAgentRegistrationToken(ctx context.Context, orgId int, tokenId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteOrgAgent Delete Org Agent
 	//
@@ -5249,7 +5485,9 @@ type ClientInterface interface {
 
 	// MarkUnavailable Mark Unavailable
 	//
-	// Hand the caller's current shift to the next participant, until the shift ends (max 24h).
+	// Removed: it handed the shift over without the other person's consent. Kept as a URL so old
+	// app builds get a readable 409 and change nothing; current clients send an urgent cover
+	// request (POST .../cover-requests with urgent=true).
 	//
 	// Corresponds with POST /api/organizations/{org_id}/oncall-schedules/{schedule_id}/unavailable (the `MarkUnavailable` operationId).
 	MarkUnavailable(ctx context.Context, orgId int, scheduleId int, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5386,12 +5624,118 @@ type ClientInterface interface {
 	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id} (the `UpdatePostmortem` operationId).
 	UpdatePostmortem(ctx context.Context, orgId int, pmId int, body UpdatePostmortemJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// AddCommentWithBody Add Comment
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/comments (the `AddComment` operationId).
+	AddCommentWithBody(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// AddComment Add Comment
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/comments (the `AddComment` operationId).
+	AddComment(ctx context.Context, orgId int, pmId int, body AddCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteComment Delete Comment
+	//
+	// Your own comment; an admin may delete any.
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/comments/{comment_id} (the `DeleteComment` operationId).
+	DeleteComment(ctx context.Context, orgId int, pmId int, commentId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CustomerPreview Customer Preview
+	//
+	// Exactly what customers will see, before anything is published.
+	//
+	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/customer-preview (the `CustomerPreview` operationId).
+	CustomerPreview(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// ExportPostmortem Export Postmortem
 	//
-	// Export postmortem as PDF or Markdown.
+	// Export postmortem as PDF or Markdown; for customers without anything internal.
 	//
 	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/export (the `ExportPostmortem` operationId).
 	ExportPostmortem(ctx context.Context, orgId int, pmId int, params *ExportPostmortemParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetReview Get Review
+	//
+	// Reviewers with their approvals, and the comments.
+	//
+	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/review (the `GetReview` operationId).
+	GetReview(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RequestReviewWithBody Request Review
+	//
+	// Ask members to review; asking the same person again starts their approval over.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/review (the `RequestReview` operationId).
+	RequestReviewWithBody(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RequestReview Request Review
+	//
+	// Ask members to review; asking the same person again starts their approval over.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/review (the `RequestReview` operationId).
+	RequestReview(ctx context.Context, orgId int, pmId int, body RequestReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetApprovalWithBody Set Approval
+	//
+	// Approve the text as it is now, or take the approval back. Only for people asked to review.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/review (the `SetApproval` operationId).
+	SetApprovalWithBody(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// SetApproval Set Approval
+	//
+	// Approve the text as it is now, or take the approval back. Only for people asked to review.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/review (the `SetApproval` operationId).
+	SetApproval(ctx context.Context, orgId int, pmId int, body SetApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveReviewer Remove Reviewer
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/review/{user_id} (the `RemoveReviewer` operationId).
+	RemoveReviewer(ctx context.Context, orgId int, pmId int, userId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListPublications List Publications
+	//
+	// Status pages this postmortem is published on.
+	//
+	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/status-pages (the `ListPublications` operationId).
+	ListPublications(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// RemoveFromStatusPage Remove From Status Page
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `RemoveFromStatusPage` operationId).
+	RemoveFromStatusPage(ctx context.Context, orgId int, pmId int, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublishOnStatusPageWithBody Publish On Status Page
+	//
+	// Publish the version for customers, or replace it with the current text.
+	//
+	// Takes any type of body and a specified content type.
+	//
+	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `PublishOnStatusPage` operationId).
+	PublishOnStatusPageWithBody(ctx context.Context, orgId int, pmId int, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublishOnStatusPage Publish On Status Page
+	//
+	// Publish the version for customers, or replace it with the current text.
+	//
+	// Takes a body of the `application/json` content type.
+	//
+	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `PublishOnStatusPage` operationId).
+	PublishOnStatusPage(ctx context.Context, orgId int, pmId int, pageId int, body PublishOnStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListOrganizationProjects List Organization Projects
 	//
@@ -6125,6 +6469,16 @@ type ClientInterface interface {
 	//
 	// Corresponds with GET /api/status-pages/private/{slug}/incidents (the `GetPrivateIncidents` operationId).
 	GetPrivateIncidents(ctx context.Context, slug string, params *GetPrivateIncidentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPrivatePostmortems Get Private Postmortems
+	//
+	// Corresponds with GET /api/status-pages/private/{slug}/postmortems (the `GetPrivatePostmortems` operationId).
+	GetPrivatePostmortems(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetPrivatePostmortem Get Private Postmortem
+	//
+	// Corresponds with GET /api/status-pages/private/{slug}/postmortems/{publication_id} (the `GetPrivatePostmortem` operationId).
+	GetPrivatePostmortem(ctx context.Context, slug string, publicationId int, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetPrivateUptime Get Private Uptime
 	//
@@ -8365,6 +8719,44 @@ func (c *Client) UpdateActionItem(ctx context.Context, orgId int, itemId int, bo
 	return c.Client.Do(req)
 }
 
+// CreateJiraTicketWithBody Create Jira Ticket
+//
+// Create a Jira ticket from the item with one of the organization's Jira channels, once.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/organizations/{org_id}/action-items/{item_id}/jira (the `CreateJiraTicket` operationId).
+func (c *Client) CreateJiraTicketWithBody(ctx context.Context, orgId int, itemId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateJiraTicketRequestWithBody(c.Server, orgId, itemId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CreateJiraTicket Create Jira Ticket
+//
+// Create a Jira ticket from the item with one of the organization's Jira channels, once.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/organizations/{org_id}/action-items/{item_id}/jira (the `CreateJiraTicket` operationId).
+func (c *Client) CreateJiraTicket(ctx context.Context, orgId int, itemId int, body CreateJiraTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateJiraTicketRequest(c.Server, orgId, itemId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ListOrgAgents List Org Agents
 //
 // List private agents belonging to this organization.
@@ -8389,6 +8781,44 @@ func (c *Client) ListOrgAgents(ctx context.Context, orgId int, reqEditors ...Req
 // Corresponds with POST /api/organizations/{org_id}/agents/registration-token (the `CreateOrgAgentRegistrationToken` operationId).
 func (c *Client) CreateOrgAgentRegistrationToken(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateOrgAgentRegistrationTokenRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListOrgAgentRegistrationTokens List Org Agent Registration Tokens
+//
+// Unused, unexpired registration tokens of this organization (never the token itself).
+//
+// Corresponds with GET /api/organizations/{org_id}/agents/registration-tokens (the `ListOrgAgentRegistrationTokens` operationId).
+func (c *Client) ListOrgAgentRegistrationTokens(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListOrgAgentRegistrationTokensRequest(c.Server, orgId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RevokeOrgAgentRegistrationToken Revoke Org Agent Registration Token
+//
+// Revoke an unused, unexpired registration token of this organization.
+//
+// The row is deleted with one conditional statement, so a token an agent redeems at the same
+// moment is either registered or revoked, never both. A used or expired token is 404: it can
+// no longer register anything.
+//
+// Corresponds with DELETE /api/organizations/{org_id}/agents/registration-tokens/{token_id} (the `RevokeOrgAgentRegistrationToken` operationId).
+func (c *Client) RevokeOrgAgentRegistrationToken(ctx context.Context, orgId int, tokenId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRevokeOrgAgentRegistrationTokenRequest(c.Server, orgId, tokenId)
 	if err != nil {
 		return nil, err
 	}
@@ -9779,7 +10209,9 @@ func (c *Client) GetScheduleTimeline(ctx context.Context, orgId int, scheduleId 
 
 // MarkUnavailable Mark Unavailable
 //
-// Hand the caller's current shift to the next participant, until the shift ends (max 24h).
+// Removed: it handed the shift over without the other person's consent. Kept as a URL so old
+// app builds get a readable 409 and change nothing; current clients send an urgent cover
+// request (POST .../cover-requests with urgent=true).
 //
 // Corresponds with POST /api/organizations/{org_id}/oncall-schedules/{schedule_id}/unavailable (the `MarkUnavailable` operationId).
 func (c *Client) MarkUnavailable(ctx context.Context, orgId int, scheduleId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -10146,13 +10578,259 @@ func (c *Client) UpdatePostmortem(ctx context.Context, orgId int, pmId int, body
 	return c.Client.Do(req)
 }
 
+// AddCommentWithBody Add Comment
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/comments (the `AddComment` operationId).
+func (c *Client) AddCommentWithBody(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddCommentRequestWithBody(c.Server, orgId, pmId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// AddComment Add Comment
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/comments (the `AddComment` operationId).
+func (c *Client) AddComment(ctx context.Context, orgId int, pmId int, body AddCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewAddCommentRequest(c.Server, orgId, pmId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// DeleteComment Delete Comment
+//
+// Your own comment; an admin may delete any.
+//
+// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/comments/{comment_id} (the `DeleteComment` operationId).
+func (c *Client) DeleteComment(ctx context.Context, orgId int, pmId int, commentId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteCommentRequest(c.Server, orgId, pmId, commentId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// CustomerPreview Customer Preview
+//
+// Exactly what customers will see, before anything is published.
+//
+// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/customer-preview (the `CustomerPreview` operationId).
+func (c *Client) CustomerPreview(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCustomerPreviewRequest(c.Server, orgId, pmId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // ExportPostmortem Export Postmortem
 //
-// Export postmortem as PDF or Markdown.
+// Export postmortem as PDF or Markdown; for customers without anything internal.
 //
 // Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/export (the `ExportPostmortem` operationId).
 func (c *Client) ExportPostmortem(ctx context.Context, orgId int, pmId int, params *ExportPostmortemParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewExportPostmortemRequest(c.Server, orgId, pmId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetReview Get Review
+//
+// Reviewers with their approvals, and the comments.
+//
+// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/review (the `GetReview` operationId).
+func (c *Client) GetReview(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetReviewRequest(c.Server, orgId, pmId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RequestReviewWithBody Request Review
+//
+// Ask members to review; asking the same person again starts their approval over.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/review (the `RequestReview` operationId).
+func (c *Client) RequestReviewWithBody(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestReviewRequestWithBody(c.Server, orgId, pmId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RequestReview Request Review
+//
+// Ask members to review; asking the same person again starts their approval over.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/review (the `RequestReview` operationId).
+func (c *Client) RequestReview(ctx context.Context, orgId int, pmId int, body RequestReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRequestReviewRequest(c.Server, orgId, pmId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetApprovalWithBody Set Approval
+//
+// Approve the text as it is now, or take the approval back. Only for people asked to review.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/review (the `SetApproval` operationId).
+func (c *Client) SetApprovalWithBody(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetApprovalRequestWithBody(c.Server, orgId, pmId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// SetApproval Set Approval
+//
+// Approve the text as it is now, or take the approval back. Only for people asked to review.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/review (the `SetApproval` operationId).
+func (c *Client) SetApproval(ctx context.Context, orgId int, pmId int, body SetApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewSetApprovalRequest(c.Server, orgId, pmId, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveReviewer Remove Reviewer
+//
+// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/review/{user_id} (the `RemoveReviewer` operationId).
+func (c *Client) RemoveReviewer(ctx context.Context, orgId int, pmId int, userId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveReviewerRequest(c.Server, orgId, pmId, userId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// ListPublications List Publications
+//
+// Status pages this postmortem is published on.
+//
+// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/status-pages (the `ListPublications` operationId).
+func (c *Client) ListPublications(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListPublicationsRequest(c.Server, orgId, pmId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// RemoveFromStatusPage Remove From Status Page
+//
+// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `RemoveFromStatusPage` operationId).
+func (c *Client) RemoveFromStatusPage(ctx context.Context, orgId int, pmId int, pageId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewRemoveFromStatusPageRequest(c.Server, orgId, pmId, pageId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublishOnStatusPageWithBody Publish On Status Page
+//
+// Publish the version for customers, or replace it with the current text.
+//
+// Takes any type of body and a specified content type.
+//
+// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `PublishOnStatusPage` operationId).
+func (c *Client) PublishOnStatusPageWithBody(ctx context.Context, orgId int, pmId int, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublishOnStatusPageRequestWithBody(c.Server, orgId, pmId, pageId, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// PublishOnStatusPage Publish On Status Page
+//
+// Publish the version for customers, or replace it with the current text.
+//
+// Takes a body of the `application/json` content type.
+//
+// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `PublishOnStatusPage` operationId).
+func (c *Client) PublishOnStatusPage(ctx context.Context, orgId int, pmId int, pageId int, body PublishOnStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublishOnStatusPageRequest(c.Server, orgId, pmId, pageId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -11946,6 +12624,36 @@ func (c *Client) GetPrivateIncidents(ctx context.Context, slug string, params *G
 	return c.Client.Do(req)
 }
 
+// GetPrivatePostmortems Get Private Postmortems
+//
+// Corresponds with GET /api/status-pages/private/{slug}/postmortems (the `GetPrivatePostmortems` operationId).
+func (c *Client) GetPrivatePostmortems(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPrivatePostmortemsRequest(c.Server, slug)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+// GetPrivatePostmortem Get Private Postmortem
+//
+// Corresponds with GET /api/status-pages/private/{slug}/postmortems/{publication_id} (the `GetPrivatePostmortem` operationId).
+func (c *Client) GetPrivatePostmortem(ctx context.Context, slug string, publicationId int, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetPrivatePostmortemRequest(c.Server, slug, publicationId)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // GetPrivateUptime Get Private Uptime
 //
 // Corresponds with GET /api/status-pages/private/{slug}/uptime (the `GetPrivateUptime` operationId).
@@ -12795,6 +13503,18 @@ func NewListChecksRequest(server string, params *ListChecksParams) (*http.Reques
 		if params.OrgIds != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "org_ids", *params.OrgIds, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.ProjectId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "project_id", *params.ProjectId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -16872,6 +17592,60 @@ func NewUpdateActionItemRequestWithBody(server string, orgId int, itemId int, co
 	return req, nil
 }
 
+// NewCreateJiraTicketRequest calls the generic CreateJiraTicket builder with application/json body
+func NewCreateJiraTicketRequest(server string, orgId int, itemId int, body CreateJiraTicketJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateJiraTicketRequestWithBody(server, orgId, itemId, "application/json", bodyReader)
+}
+
+// NewCreateJiraTicketRequestWithBody constructs an http.Request for the CreateJiraTicket method, with any body, and a specified content type
+func NewCreateJiraTicketRequestWithBody(server string, orgId int, itemId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "item_id", itemId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/action-items/%s/jira", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
 // NewListOrgAgentsRequest constructs an http.Request for the ListOrgAgents method
 func NewListOrgAgentsRequest(server string, orgId int) (*http.Request, error) {
 	var err error
@@ -16933,6 +17707,81 @@ func NewCreateOrgAgentRegistrationTokenRequest(server string, orgId int) (*http.
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListOrgAgentRegistrationTokensRequest constructs an http.Request for the ListOrgAgentRegistrationTokens method
+func NewListOrgAgentRegistrationTokensRequest(server string, orgId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/agents/registration-tokens", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRevokeOrgAgentRegistrationTokenRequest constructs an http.Request for the RevokeOrgAgentRegistrationToken method
+func NewRevokeOrgAgentRegistrationTokenRequest(server string, orgId int, tokenId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "token_id", tokenId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/agents/registration-tokens/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
 	if err != nil {
 		return nil, err
 	}
@@ -21237,6 +22086,149 @@ func NewUpdatePostmortemRequestWithBody(server string, orgId int, pmId int, cont
 	return req, nil
 }
 
+// NewAddCommentRequest calls the generic AddComment builder with application/json body
+func NewAddCommentRequest(server string, orgId int, pmId int, body AddCommentJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewAddCommentRequestWithBody(server, orgId, pmId, "application/json", bodyReader)
+}
+
+// NewAddCommentRequestWithBody constructs an http.Request for the AddComment method, with any body, and a specified content type
+func NewAddCommentRequestWithBody(server string, orgId int, pmId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/comments", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewDeleteCommentRequest constructs an http.Request for the DeleteComment method
+func NewDeleteCommentRequest(server string, orgId int, pmId int, commentId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "comment_id", commentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/comments/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCustomerPreviewRequest constructs an http.Request for the CustomerPreview method
+func NewCustomerPreviewRequest(server string, orgId int, pmId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/customer-preview", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewExportPostmortemRequest constructs an http.Request for the ExportPostmortem method
 func NewExportPostmortemRequest(server string, orgId int, pmId int, params *ExportPostmortemParams) (*http.Request, error) {
 	var err error
@@ -21287,6 +22279,18 @@ func NewExportPostmortemRequest(server string, orgId int, pmId int, params *Expo
 			}
 		}
 
+		if params.Audience != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "audience", *params.Audience, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -21297,6 +22301,353 @@ func NewExportPostmortemRequest(server string, orgId int, pmId int, params *Expo
 	if err != nil {
 		return nil, err
 	}
+
+	return req, nil
+}
+
+// NewGetReviewRequest constructs an http.Request for the GetReview method
+func NewGetReviewRequest(server string, orgId int, pmId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/review", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRequestReviewRequest calls the generic RequestReview builder with application/json body
+func NewRequestReviewRequest(server string, orgId int, pmId int, body RequestReviewJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRequestReviewRequestWithBody(server, orgId, pmId, "application/json", bodyReader)
+}
+
+// NewRequestReviewRequestWithBody constructs an http.Request for the RequestReview method, with any body, and a specified content type
+func NewRequestReviewRequestWithBody(server string, orgId int, pmId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/review", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewSetApprovalRequest calls the generic SetApproval builder with application/json body
+func NewSetApprovalRequest(server string, orgId int, pmId int, body SetApprovalJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewSetApprovalRequestWithBody(server, orgId, pmId, "application/json", bodyReader)
+}
+
+// NewSetApprovalRequestWithBody constructs an http.Request for the SetApproval method, with any body, and a specified content type
+func NewSetApprovalRequestWithBody(server string, orgId int, pmId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/review", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRemoveReviewerRequest constructs an http.Request for the RemoveReviewer method
+func NewRemoveReviewerRequest(server string, orgId int, pmId int, userId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "user_id", userId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/review/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListPublicationsRequest constructs an http.Request for the ListPublications method
+func NewListPublicationsRequest(server string, orgId int, pmId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/status-pages", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRemoveFromStatusPageRequest constructs an http.Request for the RemoveFromStatusPage method
+func NewRemoveFromStatusPageRequest(server string, orgId int, pmId int, pageId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/status-pages/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPublishOnStatusPageRequest calls the generic PublishOnStatusPage builder with application/json body
+func NewPublishOnStatusPageRequest(server string, orgId int, pmId int, pageId int, body PublishOnStatusPageJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublishOnStatusPageRequestWithBody(server, orgId, pmId, pageId, "application/json", bodyReader)
+}
+
+// NewPublishOnStatusPageRequestWithBody constructs an http.Request for the PublishOnStatusPage method, with any body, and a specified content type
+func NewPublishOnStatusPageRequestWithBody(server string, orgId int, pmId int, pageId int, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "org_id", orgId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "pm_id", pmId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam2 string
+
+	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "page_id", pageId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/organizations/%s/postmortems/%s/status-pages/%s", pathParam0, pathParam1, pathParam2)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -24828,6 +26179,81 @@ func NewGetPrivateIncidentsRequest(server string, slug string, params *GetPrivat
 	return req, nil
 }
 
+// NewGetPrivatePostmortemsRequest constructs an http.Request for the GetPrivatePostmortems method
+func NewGetPrivatePostmortemsRequest(server string, slug string) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/private/%s/postmortems", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetPrivatePostmortemRequest constructs an http.Request for the GetPrivatePostmortem method
+func NewGetPrivatePostmortemRequest(server string, slug string, publicationId int) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "slug", slug, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "publication_id", publicationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "integer", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/api/status-pages/private/%s/postmortems/%s", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
 // NewGetPrivateUptimeRequest constructs an http.Request for the GetPrivateUptime method
 func NewGetPrivateUptimeRequest(server string, slug string) (*http.Request, error) {
 	var err error
@@ -27228,6 +28654,24 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/organizations/{org_id}/action-items/{item_id} (the `UpdateActionItem` operationId).
 	UpdateActionItemWithResponse(ctx context.Context, orgId int, itemId int, body UpdateActionItemJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateActionItemResponse, error)
 
+	// CreateJiraTicketWithBodyWithResponse Create Jira Ticket
+	//
+	// Create a Jira ticket from the item with one of the organization's Jira channels, once.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{org_id}/action-items/{item_id}/jira (the `CreateJiraTicket` operationId).
+	CreateJiraTicketWithBodyWithResponse(ctx context.Context, orgId int, itemId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateJiraTicketResponse, error)
+
+	// CreateJiraTicketWithResponse Create Jira Ticket
+	//
+	// Create a Jira ticket from the item with one of the organization's Jira channels, once.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{org_id}/action-items/{item_id}/jira (the `CreateJiraTicket` operationId).
+	CreateJiraTicketWithResponse(ctx context.Context, orgId int, itemId int, body CreateJiraTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateJiraTicketResponse, error)
+
 	// ListOrgAgentsWithResponse List Org Agents
 	//
 	// List private agents belonging to this organization.
@@ -27245,6 +28689,28 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with POST /api/organizations/{org_id}/agents/registration-token (the `CreateOrgAgentRegistrationToken` operationId).
 	CreateOrgAgentRegistrationTokenWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*CreateOrgAgentRegistrationTokenResponse, error)
+
+	// ListOrgAgentRegistrationTokensWithResponse List Org Agent Registration Tokens
+	//
+	// Unused, unexpired registration tokens of this organization (never the token itself).
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/organizations/{org_id}/agents/registration-tokens (the `ListOrgAgentRegistrationTokens` operationId).
+	ListOrgAgentRegistrationTokensWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*ListOrgAgentRegistrationTokensResponse, error)
+
+	// RevokeOrgAgentRegistrationTokenWithResponse Revoke Org Agent Registration Token
+	//
+	// Revoke an unused, unexpired registration token of this organization.
+	//
+	// The row is deleted with one conditional statement, so a token an agent redeems at the same
+	// moment is either registered or revoked, never both. A used or expired token is 404: it can
+	// no longer register anything.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/agents/registration-tokens/{token_id} (the `RevokeOrgAgentRegistrationToken` operationId).
+	RevokeOrgAgentRegistrationTokenWithResponse(ctx context.Context, orgId int, tokenId int, reqEditors ...RequestEditorFn) (*RevokeOrgAgentRegistrationTokenResponse, error)
 
 	// DeleteOrgAgentWithResponse Delete Org Agent
 	//
@@ -27890,7 +29356,9 @@ type ClientWithResponsesInterface interface {
 
 	// MarkUnavailableWithResponse Mark Unavailable
 	//
-	// Hand the caller's current shift to the next participant, until the shift ends (max 24h).
+	// Removed: it handed the shift over without the other person's consent. Kept as a URL so old
+	// app builds get a readable 409 and change nothing; current clients send an urgent cover
+	// request (POST .../cover-requests with urgent=true).
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -28053,14 +29521,132 @@ type ClientWithResponsesInterface interface {
 	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id} (the `UpdatePostmortem` operationId).
 	UpdatePostmortemWithResponse(ctx context.Context, orgId int, pmId int, body UpdatePostmortemJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdatePostmortemResponse, error)
 
+	// AddCommentWithBodyWithResponse Add Comment
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/comments (the `AddComment` operationId).
+	AddCommentWithBodyWithResponse(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddCommentResponse, error)
+
+	// AddCommentWithResponse Add Comment
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/comments (the `AddComment` operationId).
+	AddCommentWithResponse(ctx context.Context, orgId int, pmId int, body AddCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*AddCommentResponse, error)
+
+	// DeleteCommentWithResponse Delete Comment
+	//
+	// Your own comment; an admin may delete any.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/comments/{comment_id} (the `DeleteComment` operationId).
+	DeleteCommentWithResponse(ctx context.Context, orgId int, pmId int, commentId int, reqEditors ...RequestEditorFn) (*DeleteCommentResponse, error)
+
+	// CustomerPreviewWithResponse Customer Preview
+	//
+	// Exactly what customers will see, before anything is published.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/customer-preview (the `CustomerPreview` operationId).
+	CustomerPreviewWithResponse(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*CustomerPreviewResponse, error)
+
 	// ExportPostmortemWithResponse Export Postmortem
 	//
-	// Export postmortem as PDF or Markdown.
+	// Export postmortem as PDF or Markdown; for customers without anything internal.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
 	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/export (the `ExportPostmortem` operationId).
 	ExportPostmortemWithResponse(ctx context.Context, orgId int, pmId int, params *ExportPostmortemParams, reqEditors ...RequestEditorFn) (*ExportPostmortemResponse, error)
+
+	// GetReviewWithResponse Get Review
+	//
+	// Reviewers with their approvals, and the comments.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/review (the `GetReview` operationId).
+	GetReviewWithResponse(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*GetReviewResponse, error)
+
+	// RequestReviewWithBodyWithResponse Request Review
+	//
+	// Ask members to review; asking the same person again starts their approval over.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/review (the `RequestReview` operationId).
+	RequestReviewWithBodyWithResponse(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestReviewResponse, error)
+
+	// RequestReviewWithResponse Request Review
+	//
+	// Ask members to review; asking the same person again starts their approval over.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/review (the `RequestReview` operationId).
+	RequestReviewWithResponse(ctx context.Context, orgId int, pmId int, body RequestReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestReviewResponse, error)
+
+	// SetApprovalWithBodyWithResponse Set Approval
+	//
+	// Approve the text as it is now, or take the approval back. Only for people asked to review.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/review (the `SetApproval` operationId).
+	SetApprovalWithBodyWithResponse(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetApprovalResponse, error)
+
+	// SetApprovalWithResponse Set Approval
+	//
+	// Approve the text as it is now, or take the approval back. Only for people asked to review.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/review (the `SetApproval` operationId).
+	SetApprovalWithResponse(ctx context.Context, orgId int, pmId int, body SetApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*SetApprovalResponse, error)
+
+	// RemoveReviewerWithResponse Remove Reviewer
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/review/{user_id} (the `RemoveReviewer` operationId).
+	RemoveReviewerWithResponse(ctx context.Context, orgId int, pmId int, userId int, reqEditors ...RequestEditorFn) (*RemoveReviewerResponse, error)
+
+	// ListPublicationsWithResponse List Publications
+	//
+	// Status pages this postmortem is published on.
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/status-pages (the `ListPublications` operationId).
+	ListPublicationsWithResponse(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*ListPublicationsResponse, error)
+
+	// RemoveFromStatusPageWithResponse Remove From Status Page
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `RemoveFromStatusPage` operationId).
+	RemoveFromStatusPageWithResponse(ctx context.Context, orgId int, pmId int, pageId int, reqEditors ...RequestEditorFn) (*RemoveFromStatusPageResponse, error)
+
+	// PublishOnStatusPageWithBodyWithResponse Publish On Status Page
+	//
+	// Publish the version for customers, or replace it with the current text.
+	//
+	// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `PublishOnStatusPage` operationId).
+	PublishOnStatusPageWithBodyWithResponse(ctx context.Context, orgId int, pmId int, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublishOnStatusPageResponse, error)
+
+	// PublishOnStatusPageWithResponse Publish On Status Page
+	//
+	// Publish the version for customers, or replace it with the current text.
+	//
+	// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `PublishOnStatusPage` operationId).
+	PublishOnStatusPageWithResponse(ctx context.Context, orgId int, pmId int, pageId int, body PublishOnStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*PublishOnStatusPageResponse, error)
 
 	// ListOrganizationProjectsWithResponse List Organization Projects
 	//
@@ -28890,6 +30476,20 @@ type ClientWithResponsesInterface interface {
 	//
 	// Corresponds with GET /api/status-pages/private/{slug}/incidents (the `GetPrivateIncidents` operationId).
 	GetPrivateIncidentsWithResponse(ctx context.Context, slug string, params *GetPrivateIncidentsParams, reqEditors ...RequestEditorFn) (*GetPrivateIncidentsResponse, error)
+
+	// GetPrivatePostmortemsWithResponse Get Private Postmortems
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status-pages/private/{slug}/postmortems (the `GetPrivatePostmortems` operationId).
+	GetPrivatePostmortemsWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetPrivatePostmortemsResponse, error)
+
+	// GetPrivatePostmortemWithResponse Get Private Postmortem
+	//
+	// Returns a wrapper object for the known response body format(s).
+	//
+	// Corresponds with GET /api/status-pages/private/{slug}/postmortems/{publication_id} (the `GetPrivatePostmortem` operationId).
+	GetPrivatePostmortemWithResponse(ctx context.Context, slug string, publicationId int, reqEditors ...RequestEditorFn) (*GetPrivatePostmortemResponse, error)
 
 	// GetPrivateUptimeWithResponse Get Private Uptime
 	//
@@ -33361,6 +34961,54 @@ func (r UpdateActionItemResponse) ContentType() string {
 	return ""
 }
 
+type CreateJiraTicketResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CreateJiraTicketResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CreateJiraTicketResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CreateJiraTicketResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateJiraTicketResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateJiraTicketResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateJiraTicketResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ListOrgAgentsResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -33451,6 +35099,95 @@ func (r CreateOrgAgentRegistrationTokenResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateOrgAgentRegistrationTokenResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListOrgAgentRegistrationTokensResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListOrgAgentRegistrationTokensResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListOrgAgentRegistrationTokensResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListOrgAgentRegistrationTokensResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListOrgAgentRegistrationTokensResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListOrgAgentRegistrationTokensResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListOrgAgentRegistrationTokensResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RevokeOrgAgentRegistrationTokenResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RevokeOrgAgentRegistrationTokenResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r RevokeOrgAgentRegistrationTokenResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RevokeOrgAgentRegistrationTokenResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RevokeOrgAgentRegistrationTokenResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RevokeOrgAgentRegistrationTokenResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -37385,6 +39122,150 @@ func (r UpdatePostmortemResponse) ContentType() string {
 	return ""
 }
 
+type AddCommentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r AddCommentResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r AddCommentResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r AddCommentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r AddCommentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r AddCommentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r AddCommentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteCommentResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r DeleteCommentResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r DeleteCommentResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r DeleteCommentResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteCommentResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteCommentResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteCommentResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CustomerPreviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r CustomerPreviewResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r CustomerPreviewResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r CustomerPreviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r CustomerPreviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CustomerPreviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CustomerPreviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type ExportPostmortemResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -37427,6 +39308,335 @@ func (r ExportPostmortemResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r ExportPostmortemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetReviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetReviewResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetReviewResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetReviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetReviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetReviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetReviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RequestReviewResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RequestReviewResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RequestReviewResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r RequestReviewResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RequestReviewResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RequestReviewResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RequestReviewResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type SetApprovalResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r SetApprovalResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r SetApprovalResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r SetApprovalResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r SetApprovalResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r SetApprovalResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r SetApprovalResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveReviewerResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r RemoveReviewerResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RemoveReviewerResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveReviewerResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveReviewerResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveReviewerResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveReviewerResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListPublicationsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r ListPublicationsResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r ListPublicationsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r ListPublicationsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r ListPublicationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListPublicationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListPublicationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type RemoveFromStatusPageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r RemoveFromStatusPageResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r RemoveFromStatusPageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r RemoveFromStatusPageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r RemoveFromStatusPageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r RemoveFromStatusPageResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type PublishOnStatusPageResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r PublishOnStatusPageResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r PublishOnStatusPageResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r PublishOnStatusPageResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r PublishOnStatusPageResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublishOnStatusPageResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r PublishOnStatusPageResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -41059,6 +43269,102 @@ func (r GetPrivateIncidentsResponse) ContentType() string {
 	return ""
 }
 
+type GetPrivatePostmortemsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPrivatePostmortemsResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetPrivatePostmortemsResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPrivatePostmortemsResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPrivatePostmortemsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPrivatePostmortemsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPrivatePostmortemsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetPrivatePostmortemResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	// JSON200 the response for an HTTP 200 `application/json` response
+	JSON200 *interface{}
+	// JSON422 the response for an HTTP 422 `application/json` response
+	JSON422 *HTTPValidationError
+}
+
+// GetJSON200 returns the response for an HTTP 200 `application/json` response
+func (r GetPrivatePostmortemResponse) GetJSON200() *interface{} {
+	return r.JSON200
+}
+
+// GetJSON422 returns the response for an HTTP 422 `application/json` response
+func (r GetPrivatePostmortemResponse) GetJSON422() *HTTPValidationError {
+	return r.JSON422
+}
+
+// GetBody returns the raw response body bytes
+func (r GetPrivatePostmortemResponse) GetBody() []byte {
+	return r.Body
+}
+
+// Status returns HTTPResponse.Status
+func (r GetPrivatePostmortemResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetPrivatePostmortemResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetPrivatePostmortemResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetPrivateUptimeResponse struct {
 	Body         []byte
 	HTTPResponse *http.Response
@@ -44120,6 +46426,36 @@ func (c *ClientWithResponses) UpdateActionItemWithResponse(ctx context.Context, 
 	return ParseUpdateActionItemResponse(rsp)
 }
 
+// CreateJiraTicketWithBodyWithResponse Create Jira Ticket
+//
+// Create a Jira ticket from the item with one of the organization's Jira channels, once.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{org_id}/action-items/{item_id}/jira (the `CreateJiraTicket` operationId).
+func (c *ClientWithResponses) CreateJiraTicketWithBodyWithResponse(ctx context.Context, orgId int, itemId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateJiraTicketResponse, error) {
+	rsp, err := c.CreateJiraTicketWithBody(ctx, orgId, itemId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateJiraTicketResponse(rsp)
+}
+
+// CreateJiraTicketWithResponse Create Jira Ticket
+//
+// Create a Jira ticket from the item with one of the organization's Jira channels, once.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{org_id}/action-items/{item_id}/jira (the `CreateJiraTicket` operationId).
+func (c *ClientWithResponses) CreateJiraTicketWithResponse(ctx context.Context, orgId int, itemId int, body CreateJiraTicketJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateJiraTicketResponse, error) {
+	rsp, err := c.CreateJiraTicket(ctx, orgId, itemId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateJiraTicketResponse(rsp)
+}
+
 // ListOrgAgentsWithResponse List Org Agents
 //
 // List private agents belonging to this organization.
@@ -44148,6 +46484,40 @@ func (c *ClientWithResponses) CreateOrgAgentRegistrationTokenWithResponse(ctx co
 		return nil, err
 	}
 	return ParseCreateOrgAgentRegistrationTokenResponse(rsp)
+}
+
+// ListOrgAgentRegistrationTokensWithResponse List Org Agent Registration Tokens
+//
+// Unused, unexpired registration tokens of this organization (never the token itself).
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/organizations/{org_id}/agents/registration-tokens (the `ListOrgAgentRegistrationTokens` operationId).
+func (c *ClientWithResponses) ListOrgAgentRegistrationTokensWithResponse(ctx context.Context, orgId int, reqEditors ...RequestEditorFn) (*ListOrgAgentRegistrationTokensResponse, error) {
+	rsp, err := c.ListOrgAgentRegistrationTokens(ctx, orgId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListOrgAgentRegistrationTokensResponse(rsp)
+}
+
+// RevokeOrgAgentRegistrationTokenWithResponse Revoke Org Agent Registration Token
+//
+// Revoke an unused, unexpired registration token of this organization.
+//
+// The row is deleted with one conditional statement, so a token an agent redeems at the same
+// moment is either registered or revoked, never both. A used or expired token is 404: it can
+// no longer register anything.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/organizations/{org_id}/agents/registration-tokens/{token_id} (the `RevokeOrgAgentRegistrationToken` operationId).
+func (c *ClientWithResponses) RevokeOrgAgentRegistrationTokenWithResponse(ctx context.Context, orgId int, tokenId int, reqEditors ...RequestEditorFn) (*RevokeOrgAgentRegistrationTokenResponse, error) {
+	rsp, err := c.RevokeOrgAgentRegistrationToken(ctx, orgId, tokenId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRevokeOrgAgentRegistrationTokenResponse(rsp)
 }
 
 // DeleteOrgAgentWithResponse Delete Org Agent
@@ -45292,7 +47662,9 @@ func (c *ClientWithResponses) GetScheduleTimelineWithResponse(ctx context.Contex
 
 // MarkUnavailableWithResponse Mark Unavailable
 //
-// Hand the caller's current shift to the next participant, until the shift ends (max 24h).
+// Removed: it handed the shift over without the other person's consent. Kept as a URL so old
+// app builds get a readable 409 and change nothing; current clients send an urgent cover
+// request (POST .../cover-requests with urgent=true).
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45593,9 +47965,65 @@ func (c *ClientWithResponses) UpdatePostmortemWithResponse(ctx context.Context, 
 	return ParseUpdatePostmortemResponse(rsp)
 }
 
+// AddCommentWithBodyWithResponse Add Comment
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/comments (the `AddComment` operationId).
+func (c *ClientWithResponses) AddCommentWithBodyWithResponse(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*AddCommentResponse, error) {
+	rsp, err := c.AddCommentWithBody(ctx, orgId, pmId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddCommentResponse(rsp)
+}
+
+// AddCommentWithResponse Add Comment
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/comments (the `AddComment` operationId).
+func (c *ClientWithResponses) AddCommentWithResponse(ctx context.Context, orgId int, pmId int, body AddCommentJSONRequestBody, reqEditors ...RequestEditorFn) (*AddCommentResponse, error) {
+	rsp, err := c.AddComment(ctx, orgId, pmId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseAddCommentResponse(rsp)
+}
+
+// DeleteCommentWithResponse Delete Comment
+//
+// Your own comment; an admin may delete any.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/comments/{comment_id} (the `DeleteComment` operationId).
+func (c *ClientWithResponses) DeleteCommentWithResponse(ctx context.Context, orgId int, pmId int, commentId int, reqEditors ...RequestEditorFn) (*DeleteCommentResponse, error) {
+	rsp, err := c.DeleteComment(ctx, orgId, pmId, commentId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteCommentResponse(rsp)
+}
+
+// CustomerPreviewWithResponse Customer Preview
+//
+// Exactly what customers will see, before anything is published.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/customer-preview (the `CustomerPreview` operationId).
+func (c *ClientWithResponses) CustomerPreviewWithResponse(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*CustomerPreviewResponse, error) {
+	rsp, err := c.CustomerPreview(ctx, orgId, pmId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCustomerPreviewResponse(rsp)
+}
+
 // ExportPostmortemWithResponse Export Postmortem
 //
-// Export postmortem as PDF or Markdown.
+// Export postmortem as PDF or Markdown; for customers without anything internal.
 //
 // Returns a wrapper object for the known response body format(s).
 //
@@ -45606,6 +48034,152 @@ func (c *ClientWithResponses) ExportPostmortemWithResponse(ctx context.Context, 
 		return nil, err
 	}
 	return ParseExportPostmortemResponse(rsp)
+}
+
+// GetReviewWithResponse Get Review
+//
+// Reviewers with their approvals, and the comments.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/review (the `GetReview` operationId).
+func (c *ClientWithResponses) GetReviewWithResponse(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*GetReviewResponse, error) {
+	rsp, err := c.GetReview(ctx, orgId, pmId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetReviewResponse(rsp)
+}
+
+// RequestReviewWithBodyWithResponse Request Review
+//
+// Ask members to review; asking the same person again starts their approval over.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/review (the `RequestReview` operationId).
+func (c *ClientWithResponses) RequestReviewWithBodyWithResponse(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*RequestReviewResponse, error) {
+	rsp, err := c.RequestReviewWithBody(ctx, orgId, pmId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestReviewResponse(rsp)
+}
+
+// RequestReviewWithResponse Request Review
+//
+// Ask members to review; asking the same person again starts their approval over.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with POST /api/organizations/{org_id}/postmortems/{pm_id}/review (the `RequestReview` operationId).
+func (c *ClientWithResponses) RequestReviewWithResponse(ctx context.Context, orgId int, pmId int, body RequestReviewJSONRequestBody, reqEditors ...RequestEditorFn) (*RequestReviewResponse, error) {
+	rsp, err := c.RequestReview(ctx, orgId, pmId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRequestReviewResponse(rsp)
+}
+
+// SetApprovalWithBodyWithResponse Set Approval
+//
+// Approve the text as it is now, or take the approval back. Only for people asked to review.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/review (the `SetApproval` operationId).
+func (c *ClientWithResponses) SetApprovalWithBodyWithResponse(ctx context.Context, orgId int, pmId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*SetApprovalResponse, error) {
+	rsp, err := c.SetApprovalWithBody(ctx, orgId, pmId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetApprovalResponse(rsp)
+}
+
+// SetApprovalWithResponse Set Approval
+//
+// Approve the text as it is now, or take the approval back. Only for people asked to review.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/review (the `SetApproval` operationId).
+func (c *ClientWithResponses) SetApprovalWithResponse(ctx context.Context, orgId int, pmId int, body SetApprovalJSONRequestBody, reqEditors ...RequestEditorFn) (*SetApprovalResponse, error) {
+	rsp, err := c.SetApproval(ctx, orgId, pmId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseSetApprovalResponse(rsp)
+}
+
+// RemoveReviewerWithResponse Remove Reviewer
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/review/{user_id} (the `RemoveReviewer` operationId).
+func (c *ClientWithResponses) RemoveReviewerWithResponse(ctx context.Context, orgId int, pmId int, userId int, reqEditors ...RequestEditorFn) (*RemoveReviewerResponse, error) {
+	rsp, err := c.RemoveReviewer(ctx, orgId, pmId, userId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveReviewerResponse(rsp)
+}
+
+// ListPublicationsWithResponse List Publications
+//
+// Status pages this postmortem is published on.
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/organizations/{org_id}/postmortems/{pm_id}/status-pages (the `ListPublications` operationId).
+func (c *ClientWithResponses) ListPublicationsWithResponse(ctx context.Context, orgId int, pmId int, reqEditors ...RequestEditorFn) (*ListPublicationsResponse, error) {
+	rsp, err := c.ListPublications(ctx, orgId, pmId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListPublicationsResponse(rsp)
+}
+
+// RemoveFromStatusPageWithResponse Remove From Status Page
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with DELETE /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `RemoveFromStatusPage` operationId).
+func (c *ClientWithResponses) RemoveFromStatusPageWithResponse(ctx context.Context, orgId int, pmId int, pageId int, reqEditors ...RequestEditorFn) (*RemoveFromStatusPageResponse, error) {
+	rsp, err := c.RemoveFromStatusPage(ctx, orgId, pmId, pageId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseRemoveFromStatusPageResponse(rsp)
+}
+
+// PublishOnStatusPageWithBodyWithResponse Publish On Status Page
+//
+// Publish the version for customers, or replace it with the current text.
+//
+// Takes any type of body and a specified content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `PublishOnStatusPage` operationId).
+func (c *ClientWithResponses) PublishOnStatusPageWithBodyWithResponse(ctx context.Context, orgId int, pmId int, pageId int, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublishOnStatusPageResponse, error) {
+	rsp, err := c.PublishOnStatusPageWithBody(ctx, orgId, pmId, pageId, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublishOnStatusPageResponse(rsp)
+}
+
+// PublishOnStatusPageWithResponse Publish On Status Page
+//
+// Publish the version for customers, or replace it with the current text.
+//
+// Takes a body of the `application/json` content type, and returns a wrapper object for the known response body format(s).
+//
+// Corresponds with PUT /api/organizations/{org_id}/postmortems/{pm_id}/status-pages/{page_id} (the `PublishOnStatusPage` operationId).
+func (c *ClientWithResponses) PublishOnStatusPageWithResponse(ctx context.Context, orgId int, pmId int, pageId int, body PublishOnStatusPageJSONRequestBody, reqEditors ...RequestEditorFn) (*PublishOnStatusPageResponse, error) {
+	rsp, err := c.PublishOnStatusPage(ctx, orgId, pmId, pageId, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublishOnStatusPageResponse(rsp)
 }
 
 // ListOrganizationProjectsWithResponse List Organization Projects
@@ -47065,6 +49639,32 @@ func (c *ClientWithResponses) GetPrivateIncidentsWithResponse(ctx context.Contex
 		return nil, err
 	}
 	return ParseGetPrivateIncidentsResponse(rsp)
+}
+
+// GetPrivatePostmortemsWithResponse Get Private Postmortems
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status-pages/private/{slug}/postmortems (the `GetPrivatePostmortems` operationId).
+func (c *ClientWithResponses) GetPrivatePostmortemsWithResponse(ctx context.Context, slug string, reqEditors ...RequestEditorFn) (*GetPrivatePostmortemsResponse, error) {
+	rsp, err := c.GetPrivatePostmortems(ctx, slug, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPrivatePostmortemsResponse(rsp)
+}
+
+// GetPrivatePostmortemWithResponse Get Private Postmortem
+//
+// Returns a wrapper object for the known response body format(s).
+//
+// Corresponds with GET /api/status-pages/private/{slug}/postmortems/{publication_id} (the `GetPrivatePostmortem` operationId).
+func (c *ClientWithResponses) GetPrivatePostmortemWithResponse(ctx context.Context, slug string, publicationId int, reqEditors ...RequestEditorFn) (*GetPrivatePostmortemResponse, error) {
+	rsp, err := c.GetPrivatePostmortem(ctx, slug, publicationId, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetPrivatePostmortemResponse(rsp)
 }
 
 // GetPrivateUptimeWithResponse Get Private Uptime
@@ -50480,6 +53080,39 @@ func ParseUpdateActionItemResponse(rsp *http.Response) (*UpdateActionItemRespons
 	return response, nil
 }
 
+// ParseCreateJiraTicketResponse parses an HTTP response from a CreateJiraTicketWithResponse call
+func ParseCreateJiraTicketResponse(rsp *http.Response) (*CreateJiraTicketResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateJiraTicketResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseListOrgAgentsResponse parses an HTTP response from a ListOrgAgentsWithResponse call
 func ParseListOrgAgentsResponse(rsp *http.Response) (*ListOrgAgentsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -50533,6 +53166,68 @@ func ParseCreateOrgAgentRegistrationTokenResponse(rsp *http.Response) (*CreateOr
 			return nil, err
 		}
 		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListOrgAgentRegistrationTokensResponse parses an HTTP response from a ListOrgAgentRegistrationTokensWithResponse call
+func ParseListOrgAgentRegistrationTokensResponse(rsp *http.Response) (*ListOrgAgentRegistrationTokensResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListOrgAgentRegistrationTokensResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRevokeOrgAgentRegistrationTokenResponse parses an HTTP response from a RevokeOrgAgentRegistrationTokenWithResponse call
+func ParseRevokeOrgAgentRegistrationTokenResponse(rsp *http.Response) (*RevokeOrgAgentRegistrationTokenResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RevokeOrgAgentRegistrationTokenResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest HTTPValidationError
@@ -53253,6 +55948,105 @@ func ParseUpdatePostmortemResponse(rsp *http.Response) (*UpdatePostmortemRespons
 	return response, nil
 }
 
+// ParseAddCommentResponse parses an HTTP response from a AddCommentWithResponse call
+func ParseAddCommentResponse(rsp *http.Response) (*AddCommentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &AddCommentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteCommentResponse parses an HTTP response from a DeleteCommentWithResponse call
+func ParseDeleteCommentResponse(rsp *http.Response) (*DeleteCommentResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteCommentResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCustomerPreviewResponse parses an HTTP response from a CustomerPreviewWithResponse call
+func ParseCustomerPreviewResponse(rsp *http.Response) (*CustomerPreviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CustomerPreviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseExportPostmortemResponse parses an HTTP response from a ExportPostmortemWithResponse call
 func ParseExportPostmortemResponse(rsp *http.Response) (*ExportPostmortemResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -53262,6 +56056,233 @@ func ParseExportPostmortemResponse(rsp *http.Response) (*ExportPostmortemRespons
 	}
 
 	response := &ExportPostmortemResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetReviewResponse parses an HTTP response from a GetReviewWithResponse call
+func ParseGetReviewResponse(rsp *http.Response) (*GetReviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetReviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRequestReviewResponse parses an HTTP response from a RequestReviewWithResponse call
+func ParseRequestReviewResponse(rsp *http.Response) (*RequestReviewResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RequestReviewResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseSetApprovalResponse parses an HTTP response from a SetApprovalWithResponse call
+func ParseSetApprovalResponse(rsp *http.Response) (*SetApprovalResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &SetApprovalResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveReviewerResponse parses an HTTP response from a RemoveReviewerWithResponse call
+func ParseRemoveReviewerResponse(rsp *http.Response) (*RemoveReviewerResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveReviewerResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListPublicationsResponse parses an HTTP response from a ListPublicationsWithResponse call
+func ParseListPublicationsResponse(rsp *http.Response) (*ListPublicationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListPublicationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseRemoveFromStatusPageResponse parses an HTTP response from a RemoveFromStatusPageWithResponse call
+func ParseRemoveFromStatusPageResponse(rsp *http.Response) (*RemoveFromStatusPageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &RemoveFromStatusPageResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case rsp.StatusCode == 204:
+		break // No content-type
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublishOnStatusPageResponse parses an HTTP response from a PublishOnStatusPageWithResponse call
+func ParsePublishOnStatusPageResponse(rsp *http.Response) (*PublishOnStatusPageResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublishOnStatusPageResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
@@ -55751,6 +58772,72 @@ func ParseGetPrivateIncidentsResponse(rsp *http.Response) (*GetPrivateIncidentsR
 	}
 
 	response := &GetPrivateIncidentsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPrivatePostmortemsResponse parses an HTTP response from a GetPrivatePostmortemsWithResponse call
+func ParseGetPrivatePostmortemsResponse(rsp *http.Response) (*GetPrivatePostmortemsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPrivatePostmortemsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest interface{}
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest HTTPValidationError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetPrivatePostmortemResponse parses an HTTP response from a GetPrivatePostmortemWithResponse call
+func ParseGetPrivatePostmortemResponse(rsp *http.Response) (*GetPrivatePostmortemResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetPrivatePostmortemResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
 	}
