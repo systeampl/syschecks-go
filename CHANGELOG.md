@@ -6,6 +6,20 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+- Postmortems: review before publishing (`RequestReview`, `GetReview`, `SetApproval`, `AddComment`,
+  `DeleteComment`, `RemoveReviewer`), publishing on a status page (`PublishOnStatusPage`,
+  `ListPublications`, `RemoveFromStatusPage`), `CustomerPreview`, and `ExportPostmortemParams.Audience`.
+- `ActionItems.CreateJiraTicket` creates a Jira ticket from an action item.
+- `StatusPages.GetPrivatePostmortems` and `GetPrivatePostmortem`.
+- `Organizations.ListOrgAgentRegistrationTokens` and `RevokeOrgAgentRegistrationToken`.
+- `ListChecksParams` and the check, cover request, project and service models have the fields the
+  server added since 0.7.0.
+
+### Breaking Changes
+- `models.CoverRequestCreate`: `StartTime` and `EndTime` are now `*string`, because an urgent
+  request has no times.
+
 ## [0.7.0] - 2026-12-21
 
 Regenerated from the curated OpenAPI spec on `pawel-cygal/healtchecks` main

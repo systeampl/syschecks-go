@@ -14,6 +14,17 @@ var _ = json.RawMessage(nil)
 // ActionItems groups the ActionItems endpoints.
 type ActionItems struct{ c *models.ClientWithResponses }
 
+func (r *ActionItems) CreateJiraTicket(ctx context.Context, orgId int, itemId int, body models.CreateJiraTicketJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.CreateJiraTicketWithResponse(ctx, orgId, itemId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
 func (r *ActionItems) GetActionItemsSummary(ctx context.Context, orgId int) (json.RawMessage, error) {
 	resp, err := r.c.GetActionItemsSummaryWithResponse(ctx, orgId)
 	if err != nil {
@@ -1923,6 +1934,17 @@ func (r *Organizations) ListMembers(ctx context.Context, orgId int, params *mode
 	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
 }
 
+func (r *Organizations) ListOrgAgentRegistrationTokens(ctx context.Context, orgId int) (json.RawMessage, error) {
+	resp, err := r.c.ListOrgAgentRegistrationTokensWithResponse(ctx, orgId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
 func (r *Organizations) ListOrgAgents(ctx context.Context, orgId int) (json.RawMessage, error) {
 	resp, err := r.c.ListOrgAgentsWithResponse(ctx, orgId)
 	if err != nil {
@@ -1980,6 +2002,17 @@ func (r *Organizations) RemoveMember(ctx context.Context, orgId int, userId int,
 
 func (r *Organizations) RemoveProjectMember(ctx context.Context, orgId int, projectId int, userId int) (json.RawMessage, error) {
 	resp, err := r.c.RemoveProjectMemberWithResponse(ctx, orgId, projectId, userId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *Organizations) RevokeOrgAgentRegistrationToken(ctx context.Context, orgId int, tokenId int) (json.RawMessage, error) {
+	resp, err := r.c.RevokeOrgAgentRegistrationTokenWithResponse(ctx, orgId, tokenId)
 	if err != nil {
 		return nil, err
 	}
@@ -2171,8 +2204,41 @@ func (r *Playbooks) UpdatePlaybook(ctx context.Context, orgId int, playbookId in
 // Postmortems groups the Postmortems endpoints.
 type Postmortems struct{ c *models.ClientWithResponses }
 
+func (r *Postmortems) AddComment(ctx context.Context, orgId int, pmId int, body models.AddCommentJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.AddCommentWithResponse(ctx, orgId, pmId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
 func (r *Postmortems) CreatePostmortem(ctx context.Context, orgId int, body models.CreatePostmortemJSONRequestBody) (json.RawMessage, error) {
 	resp, err := r.c.CreatePostmortemWithResponse(ctx, orgId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *Postmortems) CustomerPreview(ctx context.Context, orgId int, pmId int) (json.RawMessage, error) {
+	resp, err := r.c.CustomerPreviewWithResponse(ctx, orgId, pmId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *Postmortems) DeleteComment(ctx context.Context, orgId int, pmId int, commentId int) (json.RawMessage, error) {
+	resp, err := r.c.DeleteCommentWithResponse(ctx, orgId, pmId, commentId)
 	if err != nil {
 		return nil, err
 	}
@@ -2215,8 +2281,85 @@ func (r *Postmortems) GetPostmortem(ctx context.Context, orgId int, pmId int) (j
 	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
 }
 
+func (r *Postmortems) GetReview(ctx context.Context, orgId int, pmId int) (json.RawMessage, error) {
+	resp, err := r.c.GetReviewWithResponse(ctx, orgId, pmId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
 func (r *Postmortems) ListPostmortems(ctx context.Context, orgId int, params *models.ListPostmortemsParams) (json.RawMessage, error) {
 	resp, err := r.c.ListPostmortemsWithResponse(ctx, orgId, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *Postmortems) ListPublications(ctx context.Context, orgId int, pmId int) (json.RawMessage, error) {
+	resp, err := r.c.ListPublicationsWithResponse(ctx, orgId, pmId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *Postmortems) PublishOnStatusPage(ctx context.Context, orgId int, pmId int, pageId int, body models.PublishOnStatusPageJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.PublishOnStatusPageWithResponse(ctx, orgId, pmId, pageId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *Postmortems) RemoveFromStatusPage(ctx context.Context, orgId int, pmId int, pageId int) (json.RawMessage, error) {
+	resp, err := r.c.RemoveFromStatusPageWithResponse(ctx, orgId, pmId, pageId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *Postmortems) RemoveReviewer(ctx context.Context, orgId int, pmId int, userId int) (json.RawMessage, error) {
+	resp, err := r.c.RemoveReviewerWithResponse(ctx, orgId, pmId, userId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *Postmortems) RequestReview(ctx context.Context, orgId int, pmId int, body models.RequestReviewJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.RequestReviewWithResponse(ctx, orgId, pmId, body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *Postmortems) SetApproval(ctx context.Context, orgId int, pmId int, body models.SetApprovalJSONRequestBody) (json.RawMessage, error) {
+	resp, err := r.c.SetApprovalWithResponse(ctx, orgId, pmId, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2658,6 +2801,28 @@ func (r *StatusPages) GetPrivateDailyStatus(ctx context.Context, slug string, pa
 
 func (r *StatusPages) GetPrivateIncidents(ctx context.Context, slug string, params *models.GetPrivateIncidentsParams) (json.RawMessage, error) {
 	resp, err := r.c.GetPrivateIncidentsWithResponse(ctx, slug, params)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *StatusPages) GetPrivatePostmortem(ctx context.Context, slug string, publicationId int) (json.RawMessage, error) {
+	resp, err := r.c.GetPrivatePostmortemWithResponse(ctx, slug, publicationId)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode() >= 200 && resp.StatusCode() < 300 {
+		return json.RawMessage(resp.Body), nil
+	}
+	return nil, newError(resp.StatusCode(), resp.Body, resp.HTTPResponse)
+}
+
+func (r *StatusPages) GetPrivatePostmortems(ctx context.Context, slug string) (json.RawMessage, error) {
+	resp, err := r.c.GetPrivatePostmortemsWithResponse(ctx, slug)
 	if err != nil {
 		return nil, err
 	}
